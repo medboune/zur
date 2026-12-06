@@ -41,14 +41,22 @@ if (existsSync("media-fetch/queries.json")) {
   await fs.rm("media-fetch/thumbs", { recursive: true, force: true });
   await fs.mkdir("media-fetch/thumbs", { recursive: true });
   const out = [];
-  for (const { id, q, limit } of queries) {
+  const info = (extra) => api({ action: "query", prop: "imageinfo", iiprop: "url|extmetadata|size|mime", iiurlwidth: "240",
+    iiextmetadatafilter: "Artist|LicenseShortName|ImageDescription|NonFree", ...extra });
+  for (const { id, q, limit, type } of queries) {
     try {
-      const j = await api({
-        action: "query", generator: "search", gsrnamespace: "6", gsrsearch: q, gsrlimit: String(limit || 6),
-        prop: "imageinfo", iiprop: "url|extmetadata|size|mime", iiurlwidth: "360",
-        iiextmetadatafilter: "Artist|LicenseShortName|ImageDescription|NonFree",
-      });
-      const pages = (j.query?.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+      let pages = [];
+      if (type === "cat") {
+        const cs = await api({ action: "query", list: "search", srnamespace: "14", srsearch: q, srlimit: "2" });
+        for (const c of cs.query?.search || []) {
+          const j = await info({ generator: "categorymembers", gcmtitle: c.title, gcmtype: "file", gcmlimit: String(limit || 8) });
+          for (const p of j.query?.pages || []) pages.push({ ...p, cat: c.title });
+          await sleep(200);
+        }
+      } else {
+        const j = await info({ generator: "search", gsrnamespace: "6", gsrsearch: q, gsrlimit: String(limit || 6) });
+        pages = (j.query?.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+      }
       let i = 0;
       for (const p of pages) {
         const info = p.imageinfo?.[0];
@@ -62,7 +70,7 @@ if (existsSync("media-fetch/queries.json")) {
           try { await fs.writeFile(`media-fetch/${thumb}`, await download(info.thumburl || info.url)); } catch (e) { console.log(String(e)); }
           await sleep(250);
         }
-        out.push({ id, q, i, title: p.title, free, license, artist: plain(m.Artist?.value).slice(0, 80),
+        out.push({ id, q, i, cat: p.cat || null, title: p.title, free, license, artist: plain(m.Artist?.value).slice(0, 80),
           w: info.width, h: info.height, desc: plain(m.ImageDescription?.value).slice(0, 220), thumb: free ? thumb : null });
       }
     } catch (e) { out.push({ id, q, error: String(e) }); }

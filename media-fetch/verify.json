@@ -1,182 +1,372 @@
 [
  {
-  "url": "https://zuronix.com/images/eq-cascade-microtech-summit-11000.jpg",
+  "url": "https://zuronix.com/equipment/nvidia-h200-nvl-141gb-pcie",
   "status": 200,
-  "type": "image/jpeg",
-  "bytes": 201088,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-edwards-next300d.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 140171,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-fanuc-lr-mate-200id.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 126033,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-hpe-proliant-dl360-gen10.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 260594,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-keithley-2400-sourcemeter.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 175043,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-nvidia-dgx-spark.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 198963,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-nvidia-h200-nvl-141gb-pcie.png",
-  "status": 404,
   "type": "text/html; charset=utf-8",
-  "bytes": 48847,
-  "title": "Page not found | Zuronix",
-  "imgs": [],
-  "hasRef": []
+  "bytes": 108727,
+  "title": "NVIDIA H200 NVL 141GB PCIe — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-nvidia-h200-nvl-141gb-pcie.jpg"
+  ],
+  "hasRef": [
+   "ZX-AEF3MM",
+   "ZX-AEF3MM",
+   "ZX-AEF3MM"
+  ]
  },
  {
-  "url": "https://zuronix.com/images/eq-nvidia-mma4z00-ns-800g-osfp.jpg",
+  "url": "https://zuronix.com/equipment/supermicro-as-8125gs-tnhr-hgx-h100",
   "status": 200,
-  "type": "image/jpeg",
-  "bytes": 140421,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-pfeiffer-hipace-300.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 108830,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-seagate-exos-28tb-recertified.png",
-  "status": 404,
   "type": "text/html; charset=utf-8",
-  "bytes": 48850,
-  "title": "Page not found | Zuronix",
-  "imgs": [],
-  "hasRef": []
+  "bytes": 110176,
+  "title": "Supermicro AS-8125GS-TNHR (HGX H100 8-GPU) — Refurbished, United Stat… | Zuronix",
+  "imgs": [
+   "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg"
+  ],
+  "hasRef": [
+   "ZX-TF5NHT",
+   "ZX-TF5NHT",
+   "ZX-TF5NHT"
+  ]
  },
  {
-  "url": "https://zuronix.com/images/eq-seagate-exos-x24-24tb.png",
-  "status": 404,
+  "url": "https://zuronix.com/equipment/nvidia-mma4z00-ns-800g-osfp-transceiver",
+  "status": 200,
   "type": "text/html; charset=utf-8",
-  "bytes": 48842,
-  "title": "Page not found | Zuronix",
-  "imgs": [],
-  "hasRef": []
+  "bytes": 109395,
+  "title": "NVIDIA MMA4Z00-NS 800G twin-port OSFP transceiver — New / unused, Uni… | Zuronix",
+  "imgs": [
+   "/images/eq-nvidia-mma4z00-ns-800g-osfp.jpg"
+  ],
+  "hasRef": [
+   "ZX-KTJHZA",
+   "ZX-KTJHZA",
+   "ZX-KTJHZA"
+  ]
  },
  {
-  "url": "https://zuronix.com/images/eq-siemens-cp-343-1.jpg",
+  "url": "https://zuronix.com/equipment/solidigm-d5-p5336-61-44tb-u2",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108372,
+  "title": "Solidigm D5-P5336 61.44TB U.2 NVMe SSD — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-solidigm-d5-p5336-61tb.jpg"
+  ],
+  "hasRef": [
+   "ZX-P9VB08",
+   "ZX-P9VB08",
+   "ZX-P9VB08"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/seagate-exos-x24-24tb-st24000nm002h",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108082,
+  "title": "Seagate Exos X24 24TB SATA — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-seagate-exos-x24-24tb.jpg"
+  ],
+  "hasRef": [
+   "ZX-AVD946",
+   "ZX-AVD946",
+   "ZX-AVD946"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/seagate-exos-28tb-recertified-st28000nm000c",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108677,
+  "title": "Seagate Exos 28TB (factory recertified) — Refurbished, United States | Zuronix",
+  "imgs": [
+   "/images/eq-seagate-exos-28tb-recertified.jpg"
+  ],
+  "hasRef": [
+   "ZX-B91YMR",
+   "ZX-B91YMR",
+   "ZX-B91YMR"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/sk-hynix-128gb-ddr5-4800-rdimm",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108345,
+  "title": "SK hynix 128GB DDR5-4800 RDIMM — Refurbished, United States | Zuronix",
+  "imgs": [
+   "/images/eq-sk-hynix-128gb-ddr5-rdimm.jpg"
+  ],
+  "hasRef": [
+   "ZX-R1SJSP",
+   "ZX-R1SJSP",
+   "ZX-R1SJSP"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/hpe-proliant-dl360-gen10",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 107951,
+  "title": "HPE ProLiant DL360 Gen10 — Refurbished, United States | Zuronix",
+  "imgs": [
+   "/images/eq-hpe-proliant-dl360-gen10.jpg"
+  ],
+  "hasRef": [
+   "ZX-N2M4AJ",
+   "ZX-N2M4AJ",
+   "ZX-N2M4AJ"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/nvidia-dgx-spark-gb10-128gb",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 107865,
+  "title": "NVIDIA DGX Spark (GB10, 128GB) — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-nvidia-dgx-spark.jpg"
+  ],
+  "hasRef": [
+   "ZX-5MXEKJ",
+   "ZX-5MXEKJ",
+   "ZX-5MXEKJ"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/siemens-s7-300-cpu-315-2-pn-dp-6es7315-2eh14-0ab0",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108752,
+  "title": "Siemens SIMATIC S7-300 CPU 315-2 PN/DP — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-siemens-s7-300-cpu-315-2-pn-dp.jpg"
+  ],
+  "hasRef": [
+   "ZX-VGRS9X",
+   "ZX-VGRS9X",
+   "ZX-VGRS9X"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/siemens-s7-1200-cpu-1214c-6es7214-1ag40-0xb0",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108401,
+  "title": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC — New / unused, United Sta… | Zuronix",
+  "imgs": [
+   "/images/eq-siemens-s7-1200-cpu-1214c.jpg"
+  ],
+  "hasRef": [
+   "ZX-EW3TK1",
+   "ZX-EW3TK1",
+   "ZX-EW3TK1"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/siemens-s7-1500-cpu-1515-2-pn-6es7515-2am02-0ab0",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108269,
+  "title": "Siemens SIMATIC S7-1500 CPU 1515-2 PN — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-siemens-s7-1500-cpu-1515-2-pn.jpg"
+  ],
+  "hasRef": [
+   "ZX-Y6Z1RC",
+   "ZX-Y6Z1RC",
+   "ZX-Y6Z1RC"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/siemens-cp-343-1-6gk7343-1ex30-0xe0",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108200,
+  "title": "Siemens SIMATIC NET CP 343-1 Ethernet module — New / unused, United S… | Zuronix",
+  "imgs": [
+   "/images/eq-siemens-cp-343-1.jpg"
+  ],
+  "hasRef": [
+   "ZX-G0RMKK",
+   "ZX-G0RMKK",
+   "ZX-G0RMKK"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/siemens-ktp700-basic-pn-6av2123-2gb03-0ax0",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 107881,
+  "title": "Siemens SIMATIC HMI KTP700 Basic PN — New / unused, United States | Zuronix",
+  "imgs": [
+   "/images/eq-siemens-ktp700-basic.jpg"
+  ],
+  "hasRef": [
+   "ZX-ZRE4CH",
+   "ZX-ZRE4CH",
+   "ZX-ZRE4CH"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/fanuc-lr-mate-200id-r-30ib-mate",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 107818,
+  "title": "FANUC LR Mate 200iD with R-30iB Mate controller — Used — tested, Unit… | Zuronix",
+  "imgs": [
+   "/images/eq-fanuc-lr-mate-200id.jpg"
+  ],
+  "hasRef": [
+   "ZX-EM5VBN",
+   "ZX-EM5VBN",
+   "ZX-EM5VBN"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/keithley-2400-sourcemeter",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 107930,
+  "title": "Keithley 2400 SourceMeter (SMU) — Used — tested, United States | Zuronix",
+  "imgs": [
+   "/images/eq-keithley-2400-sourcemeter.jpg"
+  ],
+  "hasRef": [
+   "ZX-G1AH0S",
+   "ZX-G1AH0S",
+   "ZX-G1AH0S"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/cascade-microtech-summit-11000-probe-station",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108395,
+  "title": "Cascade Microtech (FormFactor) Summit 11000 probe station — Used — un… | Zuronix",
+  "imgs": [
+   "/images/eq-cascade-microtech-summit-11000.jpg"
+  ],
+  "hasRef": [
+   "ZX-S7E3DD",
+   "ZX-S7E3DD",
+   "ZX-S7E3DD"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/pfeiffer-hipace-300-turbopump",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 107835,
+  "title": "Pfeiffer Vacuum HiPace 300 turbopump — Used — untested, United States | Zuronix",
+  "imgs": [
+   "/images/eq-pfeiffer-hipace-300.jpg"
+  ],
+  "hasRef": [
+   "ZX-C9PC30",
+   "ZX-C9PC30",
+   "ZX-C9PC30"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/edwards-next300d-turbopump",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 108546,
+  "title": "Edwards nEXT300D turbopump — Used — untested, United States | Zuronix",
+  "imgs": [
+   "/images/eq-edwards-next300d.jpg"
+  ],
+  "hasRef": [
+   "ZX-CB1EP0",
+   "ZX-CB1EP0",
+   "ZX-CB1EP0"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/equipment/tektronix-mso64b-6-series-b",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "bytes": 109306,
+  "title": "Tektronix MSO64B 6 Series B mixed signal oscilloscope — Used — tested… | Zuronix",
+  "imgs": [
+   "/images/eq-tektronix-mso64b.jpg"
+  ],
+  "hasRef": [
+   "ZX-582DA9",
+   "ZX-582DA9",
+   "ZX-582DA9"
+  ]
+ },
+ {
+  "url": "https://zuronix.com/images/eq-nvidia-h200-nvl-141gb-pcie.jpg",
   "status": 200,
   "type": "image/jpeg",
-  "bytes": 100043,
+  "bytes": 58645,
   "title": null,
   "imgs": [],
   "hasRef": []
  },
  {
-  "url": "https://zuronix.com/images/eq-siemens-ktp700-basic.jpg",
+  "url": "https://zuronix.com/images/eq-seagate-exos-28tb-recertified.jpg",
   "status": 200,
   "type": "image/jpeg",
-  "bytes": 225165,
+  "bytes": 115348,
   "title": null,
   "imgs": [],
   "hasRef": []
  },
  {
-  "url": "https://zuronix.com/images/eq-siemens-s7-1200-cpu-1214c.jpg",
+  "url": "https://zuronix.com/images/eq-seagate-exos-x24-24tb.jpg",
   "status": 200,
   "type": "image/jpeg",
-  "bytes": 197254,
+  "bytes": 91317,
   "title": null,
   "imgs": [],
   "hasRef": []
  },
  {
-  "url": "https://zuronix.com/images/eq-siemens-s7-1500-cpu-1515-2-pn.jpg",
+  "url": "https://zuronix.com/sitemap.xml",
   "status": 200,
-  "type": "image/jpeg",
-  "bytes": 171055,
+  "type": "application/xml",
+  "bytes": 11051,
   "title": null,
   "imgs": [],
   "hasRef": []
  },
  {
-  "url": "https://zuronix.com/images/eq-siemens-s7-300-cpu-315-2-pn-dp.jpg",
+  "url": "https://zuronix.com/equipment?cat=PLC",
   "status": 200,
-  "type": "image/jpeg",
-  "bytes": 264137,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
+  "type": "text/html; charset=utf-8",
+  "bytes": 126932,
+  "title": "Equipment Inventory — GPUs, Servers, Semiconductor &amp; Industrial Equipment | Zuronix",
+  "imgs": [
+   "/images/eq-siemens-s7-300-cpu-315-2-pn-dp.jpg",
+   "/images/eq-siemens-s7-1200-cpu-1214c.jpg",
+   "/images/eq-siemens-s7-1500-cpu-1515-2-pn.jpg",
+   "/images/eq-siemens-cp-343-1.jpg",
+   "/images/eq-siemens-ktp700-basic.jpg"
+  ],
+  "hasRef": [
+   "ZX-VGRS9X",
+   "ZX-EW3TK1",
+   "ZX-Y6Z1RC"
+  ]
  },
  {
-  "url": "https://zuronix.com/images/eq-sk-hynix-128gb-ddr5-rdimm.jpg",
+  "url": "https://zuronix.com/equipment?q=ZX-AEF3MM",
   "status": 200,
-  "type": "image/jpeg",
-  "bytes": 202739,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-solidigm-d5-p5336-61tb.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 192937,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/images/eq-tektronix-mso64b.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 243958,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
- },
- {
-  "url": "https://zuronix.com/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg",
-  "status": 200,
-  "type": "image/jpeg",
-  "bytes": 310456,
-  "title": null,
-  "imgs": [],
-  "hasRef": []
+  "type": "text/html; charset=utf-8",
+  "bytes": 89977,
+  "title": "Equipment Inventory — GPUs, Servers, Semiconductor &amp; Industrial Equipment | Zuronix",
+  "imgs": [
+   "/images/eq-nvidia-h200-nvl-141gb-pcie.jpg"
+  ],
+  "hasRef": [
+   "ZX-AEF3MM",
+   "ZX-AEF3MM",
+   "ZX-AEF3MM"
+  ]
  }
 ]

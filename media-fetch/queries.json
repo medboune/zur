@@ -1,0 +1,252 @@
+[
+ {
+  "id": "h200",
+  "q": "NVIDIA H200",
+  "limit": 6
+ },
+ {
+  "id": "hgx",
+  "q": "NVIDIA HGX H100",
+  "limit": 6
+ },
+ {
+  "id": "dgx",
+  "q": "NVIDIA DGX H100",
+  "limit": 6
+ },
+ {
+  "id": "dgxa",
+  "q": "NVIDIA DGX A100",
+  "limit": 6
+ },
+ {
+  "id": "rtxpro",
+  "q": "NVIDIA RTX PRO 6000",
+  "limit": 6
+ },
+ {
+  "id": "l4",
+  "q": "NVIDIA L4 GPU",
+  "limit": 6
+ },
+ {
+  "id": "cx6",
+  "q": "Mellanox ConnectX-6",
+  "limit": 6
+ },
+ {
+  "id": "cx",
+  "q": "Mellanox ConnectX network adapter",
+  "limit": 6
+ },
+ {
+  "id": "osfp",
+  "q": "OSFP transceiver",
+  "limit": 6
+ },
+ {
+  "id": "qsfp",
+  "q": "QSFP28 transceiver",
+  "limit": 6
+ },
+ {
+  "id": "u2ssd",
+  "q": "U.2 NVMe SSD",
+  "limit": 6
+ },
+ {
+  "id": "solidigm",
+  "q": "Solidigm SSD",
+  "limit": 6
+ },
+ {
+  "id": "eaton",
+  "q": "Eaton 93PM UPS",
+  "limit": 6
+ },
+ {
+  "id": "eatonups",
+  "q": "Eaton UPS data center",
+  "limit": 6
+ },
+ {
+  "id": "nexus",
+  "q": "Cisco Nexus 9300 switch",
+  "limit": 6
+ },
+ {
+  "id": "arista",
+  "q": "Arista 7050 switch",
+  "limit": 6
+ },
+ {
+  "id": "juniper",
+  "q": "Juniper QFX switch",
+  "limit": 6
+ },
+ {
+  "id": "r750",
+  "q": "Dell PowerEdge R750",
+  "limit": 6
+ },
+ {
+  "id": "r650",
+  "q": "Dell PowerEdge R650",
+  "limit": 6
+ },
+ {
+  "id": "dl360",
+  "q": "HPE ProLiant DL360",
+  "limit": 6
+ },
+ {
+  "id": "liebert",
+  "q": "Vertiv Liebert",
+  "limit": 6
+ },
+ {
+  "id": "apc",
+  "q": "APC Symmetra UPS",
+  "limit": 6
+ },
+ {
+  "id": "supermicro",
+  "q": "Supermicro GPU server",
+  "limit": 6
+ },
+ {
+  "id": "s7300",
+  "q": "Simatic S7-300 CPU",
+  "limit": 6
+ },
+ {
+  "id": "s71200",
+  "q": "Simatic S7-1200",
+  "limit": 6
+ },
+ {
+  "id": "et200",
+  "q": "Siemens ET 200",
+  "limit": 6
+ },
+ {
+  "id": "g120",
+  "q": "Sinamics G120",
+  "limit": 6
+ },
+ {
+  "id": "clx",
+  "q": "Allen-Bradley ControlLogix",
+  "limit": 6
+ },
+ {
+  "id": "pf",
+  "q": "Allen-Bradley PowerFlex",
+  "limit": 6
+ },
+ {
+  "id": "lrmate",
+  "q": "FANUC LR Mate",
+  "limit": 6
+ },
+ {
+  "id": "fanuc0i",
+  "q": "Fanuc 0i CNC control",
+  "limit": 6
+ },
+ {
+  "id": "sinumerik",
+  "q": "Sinumerik 840D",
+  "limit": 6
+ },
+ {
+  "id": "kuka",
+  "q": "KUKA KR QUANTEC",
+  "limit": 6
+ },
+ {
+  "id": "abb",
+  "q": "ABB IRB 6700",
+  "limit": 6
+ },
+ {
+  "id": "mazak",
+  "q": "Mazak Quick Turn lathe",
+  "limit": 6
+ },
+ {
+  "id": "okuma",
+  "q": "Okuma lathe",
+  "limit": 6
+ },
+ {
+  "id": "cummins",
+  "q": "Cummins diesel generator set",
+  "limit": 6
+ },
+ {
+  "id": "b1500",
+  "q": "Agilent B1500A",
+  "limit": 6
+ },
+ {
+  "id": "keithley",
+  "q": "Keithley 4200",
+  "limit": 6
+ },
+ {
+  "id": "edwards",
+  "q": "Edwards dry vacuum pump",
+  "limit": 6
+ },
+ {
+  "id": "tek",
+  "q": "Tektronix MSO oscilloscope",
+  "limit": 6
+ },
+ {
+  "id": "pna",
+  "q": "Agilent PNA network analyzer",
+  "limit": 6
+ },
+ {
+  "id": "probe",
+  "q": "Cascade Microtech probe station",
+  "limit": 6
+ },
+ {
+  "id": "mx61",
+  "q": "Olympus MX61 microscope",
+  "limit": 6
+ },
+ {
+  "id": "pfeiffer",
+  "q": "Pfeiffer HiPace turbopump",
+  "limit": 6
+ },
+ {
+  "id": "disco",
+  "q": "DISCO dicing saw",
+  "limit": 6
+ },
+ {
+  "id": "brooks",
+  "q": "Brooks Automation wafer robot",
+  "limit": 6
+ },
+ {
+  "id": "mxa",
+  "q": "Agilent MXA signal analyzer",
+  "limit": 6
+ },
+ {
+  "id": "hp8753",
+  "q": "Agilent 8753 network analyzer",
+  "limit": 6
+ },
+ {
+  "id": "rs",
+  "q": "Rohde Schwarz FSW",
+  "limit": 6
+ }
+]

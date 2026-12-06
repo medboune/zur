@@ -68,6 +68,9 @@ routes live under `src/app/api`, static assets are served from
   verification), `0f6aa536030ba9e266fb8a5dabc5c917.txt` (IndexNow key),
   `email/zuronix-mark.png` (used by the Zoho email signature),
   `email/zuronix-avatar.png`.
+- `public/images/eq-*.jpg` — representative listing photos (Wikimedia Commons,
+  free licences, padded to 4:3). Every new one gets a row in
+  `LISTING-PHOTO-CREDITS.md` and its credit in the listing's `imageCaption`.
 - Arabic owner docs: `HANDOVER-ar.md` (features), `DEPLOY-ar.md`,
   `DOMAIN-GO-LIVE-ar.md`, `STAGING-BACKUP-ar.md`.
 
@@ -122,6 +125,13 @@ routes live under `src/app/api`, static assets are served from
     (Workers Scripts edit, Workers Routes edit, D1). Use only for small,
     reviewed one-off changes, log the result to a temporary D1 table, then
     revert `cf:build` and drop the table in the next commit.
+  - Fetching outside files (e.g. Commons photos) or checking live URLs: push a
+    temporary branch with a push-triggered GitHub Actions workflow that does
+    the download/check and commits the result back to that branch; pull it,
+    copy what is needed to `main`, then delete the branch. Never on `main`.
+- Listings can be added straight into D1 (`Equipment` table): insert with
+  `isPublished = 0`, check the page and photo, then publish. References must
+  pass `checkReference()` in `src/lib/reference.ts`.
 - `gh`: the GraphQL API is blocked here; use `gh api repos/medboune/zur/...` (REST).
 
 ## 7. Current infrastructure state (verify before acting — it may have changed)

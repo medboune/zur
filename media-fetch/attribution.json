@@ -1,0 +1,173 @@
+[
+ {
+  "slug": "eq-nvidia-h200-nvl-141gb-pcie",
+  "file": "public/images/eq-nvidia-h200-nvl-141gb-pcie.png",
+  "title": "File:NVIDIA H100 (极客湾Geekerwan) 011.png",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_011.png",
+  "artist": "极客湾Geekerwan",
+  "license": "CC BY 3.0",
+  "bytes": 321613
+ },
+ {
+  "slug": "eq-nvidia-mma4z00-ns-800g-osfp",
+  "file": "public/images/eq-nvidia-mma4z00-ns-800g-osfp.jpg",
+  "title": "File:LR-Link 10GBASE-SR SFP+ transceiver.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:LR-Link_10GBASE-SR_SFP%2B_transceiver.jpg",
+  "artist": "Dmitry Nosachev",
+  "license": "CC BY-SA 4.0",
+  "bytes": 160471
+ },
+ {
+  "slug": "eq-solidigm-d5-p5336-61tb",
+  "file": "public/images/eq-solidigm-d5-p5336-61tb.jpg",
+  "title": "File:OCZ Z6300 NVMe flash SSD, U.2 (SFF-8639) form-factor.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD,_U.2_(SFF-8639)_form-factor.jpg",
+  "artist": "Dmitry Nosachev",
+  "license": "CC BY-SA 4.0",
+  "bytes": 212246
+ },
+ {
+  "slug": "eq-seagate-exos-x24-24tb",
+  "file": "public/images/eq-seagate-exos-x24-24tb.png",
+  "title": "File:Seagate EXOS X24 24 TB 20250325 HOF6267-HDR RAW-Export cens.png",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_X24_24_TB_20250325_HOF6267-HDR_RAW-Export_cens.png",
+  "artist": "PantheraLeo1359531",
+  "license": "CC BY 4.0",
+  "bytes": 1694097
+ },
+ {
+  "slug": "eq-seagate-exos-28tb-recertified",
+  "file": "public/images/eq-seagate-exos-28tb-recertified.png",
+  "title": "File:Seagate EXOS 28TB (recertified) 20250430 HOF9386 RAW-Export.png",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_28TB_(recertified)_20250430_HOF9386_RAW-Export.png",
+  "artist": "PantheraLeo1359531",
+  "license": "CC BY 4.0",
+  "bytes": 2211763
+ },
+ {
+  "slug": "eq-sk-hynix-128gb-ddr5-rdimm",
+  "file": "public/images/eq-sk-hynix-128gb-ddr5-rdimm.jpg",
+  "title": "File:SK Hynix DDR5 form factors.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:SK_Hynix_DDR5_form_factors.jpg",
+  "artist": "4300streetcar",
+  "license": "CC BY 4.0",
+  "bytes": 241973
+ },
+ {
+  "slug": "eq-hpe-proliant-dl360-gen10",
+  "file": "public/images/eq-hpe-proliant-dl360-gen10.jpg",
+  "title": "File:HPE ProLiant DL360 Gen10 nodes in MAM cluster.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:HPE_ProLiant_DL360_Gen10_nodes_in_MAM_cluster.jpg",
+  "artist": "Btrs",
+  "license": "CC BY-SA 4.0",
+  "bytes": 281558
+ },
+ {
+  "slug": "eq-nvidia-dgx-spark",
+  "file": "public/images/eq-nvidia-dgx-spark.jpg",
+  "title": "File:Nvidia DGX Spark oblique view dllu.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_Spark_oblique_view_dllu.jpg",
+  "artist": "Daniel Lu ( User:dllu )",
+  "license": "CC BY-SA 4.0",
+  "bytes": 228840
+ },
+ {
+  "slug": "eq-siemens-s7-300-cpu-315-2-pn-dp",
+  "file": "public/images/eq-siemens-s7-300-cpu-315-2-pn-dp.jpg",
+  "title": "File:S7300.JPG",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:S7300.JPG",
+  "artist": "Ulli1105",
+  "license": "CC BY-SA 2.5",
+  "bytes": 297187
+ },
+ {
+  "slug": "eq-siemens-s7-1200-cpu-1214c",
+  "file": "public/images/eq-siemens-s7-1200-cpu-1214c.jpg",
+  "title": "File:Simatic S7-1200.JPG",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+  "artist": "UlrichAAB",
+  "license": "CC BY-SA 3.0",
+  "bytes": 218073
+ },
+ {
+  "slug": "eq-siemens-s7-1500-cpu-1515-2-pn",
+  "file": "public/images/eq-siemens-s7-1500-cpu-1515-2-pn.jpg",
+  "title": "File:S71500.JPG",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:S71500.JPG",
+  "artist": "Palatinatian",
+  "license": "CC BY 3.0",
+  "bytes": 182119
+ },
+ {
+  "slug": "eq-siemens-cp-343-1",
+  "file": "public/images/eq-siemens-cp-343-1.jpg",
+  "title": "File:Siemens CP 343-1.JPG",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Siemens_CP_343-1.JPG",
+  "artist": "Alf van Beem",
+  "license": "CC0",
+  "bytes": 288021
+ },
+ {
+  "slug": "eq-siemens-ktp700-basic",
+  "file": "public/images/eq-siemens-ktp700-basic.jpg",
+  "title": "File:SIMATIC HMI.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:SIMATIC_HMI.jpg",
+  "artist": "ZianMan",
+  "license": "CC BY-SA 4.0",
+  "bytes": 241789
+ },
+ {
+  "slug": "eq-fanuc-lr-mate-200id",
+  "file": "public/images/eq-fanuc-lr-mate-200id.jpg",
+  "title": "File:LR-Mate200iD.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:LR-Mate200iD.jpg",
+  "artist": "BorbaZal",
+  "license": "CC BY-SA 4.0",
+  "bytes": 392652
+ },
+ {
+  "slug": "eq-keithley-2400-sourcemeter",
+  "file": "public/images/eq-keithley-2400-sourcemeter.jpg",
+  "title": "File:Keithley 2400 Source Measure Unit (16460720980).jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Keithley_2400_Source_Measure_Unit_(16460720980).jpg",
+  "artist": "Dave Jones from Australia",
+  "license": "CC BY 2.0",
+  "bytes": 188368
+ },
+ {
+  "slug": "eq-cascade-microtech-summit-11000",
+  "file": "public/images/eq-cascade-microtech-summit-11000.jpg",
+  "title": "File:Cascade Microtech probe station.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Cascade_Microtech_probe_station.jpg",
+  "artist": "Moxfyre",
+  "license": "CC BY-SA 4.0",
+  "bytes": 216219
+ },
+ {
+  "slug": "eq-pfeiffer-hipace-300",
+  "file": "public/images/eq-pfeiffer-hipace-300.jpg",
+  "title": "File:Pfeiffer turbopump.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Pfeiffer_turbopump.jpg",
+  "artist": "Moxfyre",
+  "license": "CC BY-SA 4.0",
+  "bytes": 298800
+ },
+ {
+  "slug": "eq-edwards-next300d",
+  "file": "public/images/eq-edwards-next300d.jpg",
+  "title": "File:Edwards turbopump.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Edwards_turbopump.jpg",
+  "artist": "Moxfyre",
+  "license": "CC BY-SA 4.0",
+  "bytes": 383589
+ },
+ {
+  "slug": "eq-tektronix-mso64b",
+  "file": "public/images/eq-tektronix-mso64b.jpg",
+  "title": "File:Defence & Aerospace SES 2025, Bangalore International Exhibition Centre 46.jpg",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Defence_%26_Aerospace_SES_2025,_Bangalore_International_Exhibition_Centre_46.jpg",
+  "artist": "Gpkp",
+  "license": "CC BY-SA 4.0",
+  "bytes": 549368
+ }
+]

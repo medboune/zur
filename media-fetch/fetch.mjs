@@ -102,3 +102,21 @@ if (existsSync("media-fetch/files.json")) {
   }
   await fs.writeFile("media-fetch/attribution.json", JSON.stringify(attribution, null, 1));
 }
+
+if (existsSync("media-fetch/urls.json")) {
+  const urls = JSON.parse(await fs.readFile("media-fetch/urls.json", "utf8"));
+  const out = [];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { headers: { "User-Agent": UA }, redirect: "manual" });
+      const body = new Uint8Array(await r.arrayBuffer());
+      const text = new TextDecoder().decode(body.slice(0, 400000));
+      const title = (text.match(/<title>([^<]*)<\/title>/i) || [])[1] || null;
+      const imgs = [...text.matchAll(/\/images\/eq-[a-z0-9-]+\.jpg|\/media\/equipment\/[a-z0-9.-]+\.jpg/g)].map((m) => m[0]);
+      out.push({ url: u, status: r.status, type: r.headers.get("content-type"), bytes: body.length, title, imgs: [...new Set(imgs)].slice(0, 5),
+        hasRef: (text.match(/ZX-[0-9A-Z]{6}/g) || []).slice(0, 3) });
+    } catch (e) { out.push({ url: u, error: String(e) }); }
+    await sleep(300);
+  }
+  await fs.writeFile("media-fetch/verify.json", JSON.stringify(out, null, 1));
+}

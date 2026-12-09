@@ -5,7 +5,9 @@
 #      itself once the two R2 API secrets exist, otherwise it skips quietly.
 #
 # One-time activation (full walkthrough in STAGING-BACKUP-ar.md):
-#   - Create the bucket:  npx wrangler r2 bucket create zuronix-backups
+#   - Bucket zuronix-backups: created 2026-12-09.
+#   - Until CF_API_TOKEN and CF_ACCOUNT_ID exist, the D1 job skips with a
+#     warning instead of failing (no daily failure email).
 #   - Create an API token (dashboard → My Profile → API Tokens) with
 #     D1:Edit + Workers R2 Storage:Edit permissions.
 #   - Add repository secrets (GitHub → Settings → Secrets and variables → Actions):
@@ -25,6 +27,9 @@ on:
   schedule:
     - cron: "23 2 * * *" # daily at 02:23 UTC
   workflow_dispatch: {} # manual "Run workflow" button
+  push: # runs once whenever this file changes, to prove the workflow still works
+    branches: [main]
+    paths: [".github/workflows/backup.yml"]
 
 permissions: {} # no access to the repository contents is needed
 
@@ -32,11 +37,19 @@ jobs:
   d1-export:
     name: D1 database → SQL file in R2
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
     steps:
+      # Until the two secrets exist the job ends green with a warning, so the
+      # daily "workflow failed" email only arrives for real backup failures.
+      - name: Not configured notice
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: |
+          echo "::warning title=D1 backup not active::Add the CF_API_TOKEN and CF_ACCOUNT_ID repository secrets to enable the daily D1 backup (see the header of this file)."
+          echo "### D1 backup skipped: CF_API_TOKEN / CF_ACCOUNT_ID secrets are not set" >> "$GITHUB_STEP_SUMMARY"
       - name: Export production D1 and upload to the backup bucket
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: |
           set -euo pipefail
           STAMP="$(date -u +%F)"

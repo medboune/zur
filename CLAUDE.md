@@ -145,8 +145,11 @@ routes live under `src/app/api`, static assets are served from
 - Zone setting "Always Use HTTPS" is off; the middleware performs the
   redirect instead.
 - Daily backup workflow `.github/workflows/backup.yml` (D1 export → R2
-  `zuronix-backups`) exists; whether its repository secrets and bucket are
-  configured is **unverified** — check the Actions tab before relying on it.
+  `zuronix-backups`). Bucket created 2026-12-09. Repository secrets
+  `CF_API_TOKEN` / `CF_ACCOUNT_ID` were **not set** as of 2026-12-09, so the
+  D1 job skips with a warning (no failure email) and no D1 backup is being
+  made — the owner must add them. D1 Time Travel is the only restore path
+  until then.
 
 **Domain and email**
 - `zuronix.com` DNS is on Cloudflare. Registration expires **2026-12-13** and

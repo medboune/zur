@@ -1,0 +1,25 @@
+name: rdap-check
+on:
+  push:
+    branches: [media-fetch]
+    paths: [".github/workflows/rdap.yml"]
+permissions:
+  contents: write
+jobs:
+  rdap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Registry RDAP lookup
+        run: |
+          mkdir -p media-fetch
+          curl -sS -m 30 -H 'Accept: application/rdap+json' https://rdap.verisign.com/com/v1/domain/zuronix.com -o media-fetch/rdap-zuronix.json || echo '{"error":"fetch failed"}' > media-fetch/rdap-zuronix.json
+          jq '{ldhName, status, events, registrar: [.entities[]? | select(.roles[]? == "registrar") | .vcardArray[1][]? | select(.[0]=="fn") | .[3]]}' media-fetch/rdap-zuronix.json > media-fetch/rdap-summary.json || cp media-fetch/rdap-zuronix.json media-fetch/rdap-summary.json
+          cat media-fetch/rdap-summary.json
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media-fetch/rdap-*.json
+          git commit -m "RDAP lookup result" || exit 0
+          git push

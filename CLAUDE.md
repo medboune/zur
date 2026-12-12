@@ -142,8 +142,20 @@ routes live under `src/app/api`, static assets are served from
   removed, workers.dev and previews disabled. Not deleted yet — owner decision.
 - A stray route `ww.zuronix.com/*` → `zur` exists (typo, harmless). Remove
   only with the owner's OK.
-- Zone setting "Always Use HTTPS" is off; the middleware performs the
-  redirect instead.
+- Zone security (set 2026-12-11, Free plan): SSL mode **Full (strict)**
+  (safe: no real origin, everything is the Worker), minimum TLS 1.2,
+  TLS 1.3 + ECH on, 0-RTT off, Always Use HTTPS **on** (the middleware
+  redirect is a second layer), HSTS 1 year + includeSubDomains, **no
+  preload** (preload is a one-way door — owner decision), Cloudflare
+  Managed Free WAF ruleset deployed, Certificate Transparency alerts on,
+  security.txt served by Cloudflare (contact info@, expires 2027-12-11 —
+  renew it). Bot Fight Mode and AI-crawler blocking are **off** on purpose
+  (they break the GitHub Actions live checks and hide the site from AI
+  search); owner decision.
+- App headers (`src/middleware.ts`): CSP limited to non-breaking
+  directives (frame-ancestors, base-uri, form-action, object-src,
+  upgrade-insecure-requests), HSTS matching the zone, X-Robots-Tag noindex
+  on /admin and /api. Server Action allowedOrigins = our own hosts only.
 - Daily backup workflow `.github/workflows/backup.yml` (D1 export → R2
   `zuronix-backups`). Bucket created 2026-12-09. Repository secrets
   `CF_API_TOKEN` / `CF_ACCOUNT_ID` were **not set** as of 2026-12-09, so the
@@ -160,14 +172,18 @@ routes live under `src/app/api`, static assets are served from
   so DNS must stay on Cloudflare. The Namecheap account no longer holds it.
 - The registrant contact email must be verified (ICANN) or Cloudflare
   suspends the domain — check the Registrations page if it shows
-  "Email Verification Required". DNSSEC: not enabled as of 2026-12-11
-  (one click in the zone's DNS settings now that the registrar is
-  Cloudflare; owner approval first).
-- Mailbox: Zoho Mail (US) for `info@zuronix.com`. SPF includes
-  `zohomail.com`; DKIM selector `zuronix` (2048-bit); DMARC `p=quarantine`
-  with Cloudflare DMARC reporting. Deliverability tested 10/10.
-- Pending DNS cleanup, owner approval needed: stale SRV `_autodiscover._tcp`,
-  unused DKIM selector `zmail`.
+  "Email Verification Required". Registrar lock on, WHOIS redaction on.
+  DNSSEC enabled from the registrar page on 2026-12-11 (was "Pending";
+  Cloudflare publishes the DS record itself — confirm it shows Active).
+- Mailbox: Zoho Mail (US) for `info@zuronix.com`. SPF
+  `include:zohomail.com ~all`; DKIM selector `zuronix` (2048-bit); DMARC
+  `p=quarantine` with Cloudflare DMARC reporting (no report received yet as
+  of 2026-12-11). Deliverability tested 10/10.
+- Proposed, awaiting the owner's explicit OK (an automated attempt was
+  refused): SPF `-all`, DMARC `p=reject`, CAA records for Cloudflare's CAs
+  (letsencrypt.org, pki.goog, ssl.com; issue + issuewild) + iodef.
+- Pending DNS cleanup, owner approval needed: stale SRV `_autodiscover._tcp`
+  (the `zmail` DKIM record is already gone).
 - Zoho: sender display name "Zuronix"; default signature "Zuronix Sales"
   loads its logo from `https://zuronix.com/email/zuronix-mark.png`.
 - Site notification email (Resend) still uses the sender
@@ -203,7 +219,7 @@ routes live under `src/app/api`, static assets are served from
 
 ## 9. Backlog (owner-approved ideas, not started unless noted)
 
-1. ~~Domain renewal~~ Done 2026-12-11: transferred to Cloudflare Registrar (expires 2027-12-13). Remaining: registrant email verified, DNSSEC enabled.
+1. ~~Domain renewal~~ Done 2026-12-11: transferred to Cloudflare Registrar (expires 2027-12-13). Remaining: registrant email verified; confirm DNSSEC Active; email DNS hardening (see §7).
 2. Bing Webmaster Tools + recheck Google indexing of `/equipment` and the
    homepage title.
 3. Confirm the daily D1 → R2 backup actually runs; activate it if not.

@@ -217,6 +217,45 @@ routes live under `src/app/api`, static assets are served from
   URLs. Dates in D1 are stored as ISO text.
 - Verify every change on the live site before saying it is done.
 
+### 8.1 Listing procedure (owner's standing instructions, 2026-12-12)
+
+Follow this for every task that adds or edits a product listing:
+
+1. **Check first.** Search the live site and the `Equipment` table (slug,
+   part number, model) so the product is not duplicated and no existing
+   page contradicts the new information.
+2. **Research from reliable sources**, manufacturer first, then well-known
+   suppliers/distributors. Keep each source URL and the date you reviewed
+   it (the owner gets them in the report; source names do not go into the
+   public page if they are suppliers).
+3. **Verify** part number, configuration, condition, quantity, price,
+   location and last availability check, and classify every availability
+   claim as exactly one of:
+   - **Supplier-confirmed** — a supplier confirmed stock in writing, with a
+     recent date;
+   - **Publicly listed** — seen in a public listing, needs confirmation;
+   - **Unknown / unconfirmed.**
+4. **Never invent** a price, quantity, stock, photo, serial number, test
+   status, warranty or lead time. Never present an item as available or as
+   Zuronix inventory without proper evidence.
+5. **Complete page:** name, part number, specs, condition, quantity,
+   location, verification date, price or "Request a quote", and whatever
+   warranty/shipping facts are actually known. Say plainly what is
+   unconfirmed instead of guessing.
+6. **Photos:** real photos of the product or photos that genuinely match
+   it (same model/family), with licence and credit; representative photos
+   labelled as such. Manufacturer and supplier photos are copyrighted —
+   use them only with permission.
+7. **Findability:** improve titles, meta descriptions, navigation and
+   on-site search so visitors and AI agents can find the product and its
+   specs — accurate, professional wording only.
+8. **Review after publishing** on mobile and desktop widths: links,
+   images, price, condition, quantity, no contradictions.
+9. **Report:** before editing, send the owner a short summary of what will
+   change and what each change rests on; then make the change, then report
+   the page URL, the changes, the sources (with review dates) and what
+   remains unconfirmed.
+
 ## 9. Backlog (owner-approved ideas, not started unless noted)
 
 1. ~~Domain renewal~~ Done 2026-12-11: transferred to Cloudflare Registrar (expires 2027-12-13). Remaining: registrant email verified; confirm DNSSEC Active; email DNS hardening (see §7).

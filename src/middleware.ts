@@ -6,21 +6,32 @@ import type { NextRequest } from "next/server";
  * Static assets get their own headers via public/_headers (Workers
  * static assets natively supports that file).
  *
- * Deliberately NOT set here:
- * - Content-Security-Policy: Next.js inline bootstrap scripts would break
- *   without a nonce infrastructure; the other headers below provide the
- *   meaningful protection for this site's threat model.
- * - Strict-Transport-Security is kept to 180 days without includeSubDomains
- *   until the domain setup is final, then it can be raised.
+ * Content-Security-Policy: only the directives that cannot break page
+ * rendering are enforced (no script-src/style-src — Next.js inline bootstrap
+ * scripts and the Cloudflare Web Analytics beacon would need a nonce
+ * setup first). What it does enforce: no framing, no <base> hijacking, forms
+ * may only post to this site, no plugins, and any http:// sub-resource is
+ * upgraded to https://.
+ *
+ * Strict-Transport-Security matches the zone-level HSTS setting in
+ * Cloudflare (1 year, includeSubDomains, no preload) so both layers agree.
  */
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Permissions-Policy":
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
   "Cross-Origin-Opener-Policy": "same-origin",
-  "Strict-Transport-Security": "max-age=15552000",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Content-Security-Policy":
+    "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
 };
+
+/** Private areas: never indexed or cached by search engines. */
+function isPrivatePath(pathname: string): boolean {
+  return pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/");
+}
 
 /** Scheme the visitor actually used, as reported by Cloudflare's edge. */
 function visitorScheme(request: NextRequest): string | null {
@@ -54,6 +65,9 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.next();
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
     response.headers.set(key, value);
+  }
+  if (isPrivatePath(request.nextUrl.pathname)) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
   return response;
 }

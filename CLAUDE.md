@@ -152,12 +152,17 @@ routes live under `src/app/api`, static assets are served from
   until then.
 
 **Domain and email**
-- `zuronix.com` DNS is on Cloudflare; the domain is registered at
-  **Namecheap** (with Namecheap Domain Privacy), expiring **2026-12-14**.
-  Namecheap auto-renew is ON (owner's card on file; Namecheap attempts it
-  30 days before expiry). As of 2026-12-10 it is not confirmed whether that
-  renewal succeeded — check the expiry date in Namecheap's Domain List.
-  Do not start a transfer to Cloudflare close to expiry; renew first.
+- `zuronix.com` is registered at **Cloudflare Registrar** (transferred from
+  Namecheap on 2026-12-11, at cost) in the same account as the zone and the
+  Worker. Expires **2027-12-13**; auto-renew ON (first attempt ~30 days
+  before expiry). Registrar transfers out are blocked until about 2027-02-10
+  (ICANN 60-day lock). Cloudflare Registrar requires Cloudflare nameservers,
+  so DNS must stay on Cloudflare. The Namecheap account no longer holds it.
+- The registrant contact email must be verified (ICANN) or Cloudflare
+  suspends the domain — check the Registrations page if it shows
+  "Email Verification Required". DNSSEC: not enabled as of 2026-12-11
+  (one click in the zone's DNS settings now that the registrar is
+  Cloudflare; owner approval first).
 - Mailbox: Zoho Mail (US) for `info@zuronix.com`. SPF includes
   `zohomail.com`; DKIM selector `zuronix` (2048-bit); DMARC `p=quarantine`
   with Cloudflare DMARC reporting. Deliverability tested 10/10.
@@ -198,7 +203,7 @@ routes live under `src/app/api`, static assets are served from
 
 ## 9. Backlog (owner-approved ideas, not started unless noted)
 
-1. Confirm the Namecheap renewal of zuronix.com went through (expiry should read 2027); optionally transfer to Cloudflare Registrar afterwards.
+1. ~~Domain renewal~~ Done 2026-12-11: transferred to Cloudflare Registrar (expires 2027-12-13). Remaining: registrant email verified, DNSSEC enabled.
 2. Bing Webmaster Tools + recheck Google indexing of `/equipment` and the
    homepage title.
 3. Confirm the daily D1 → R2 backup actually runs; activate it if not.

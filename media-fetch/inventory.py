@@ -3,32 +3,21 @@ UA = {"User-Agent": "Mozilla/5.0 (inventory check)"}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
         return r.read().decode("utf-8", "replace")
-sm = get("https://zuronix.com/sitemap.xml")
-urls = re.findall(r"<loc>(.*?)</loc>", sm)
-out = {"sitemap": urls, "items": []}
-for u in urls:
-    if "/equipment/" not in u:
-        continue
+def text(h):
+    h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
+    h = re.sub(r"<(br|/p|/div|/h[1-6]|/li|/dt|/dd)[^>]*>", "\n", h)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", h))
+    return "\n".join(l.strip() for l in t.splitlines() if l.strip())
+slugs = ["nvidia-h100-80gb-pcie","nvidia-a100-80gb-pcie","nvidia-l40s-48gb","dell-poweredge-xe9680-8x-h100-sxm","supermicro-as-8125gs-tnhr-hgx-h100","nvidia-h200-nvl-141gb-pcie","supermicro-sys-420gp-tnar-hgx-a100-8x80gb"]
+out = {}
+for s in slugs:
+    h = get("https://zuronix.com/equipment/" + s)
+    t = text(h)
+    a = t.find("About this equipment"); b = t.find("Buying from Zuronix")
+    out[s] = t[a:b] if a >= 0 else t[:4000]
+for p in ["/sell", "/request-equipment", "/equipment", "/sectors/data-center"]:
     try:
-        h = get(u)
+        out[p] = text(get("https://zuronix.com" + p))[:6000]
     except Exception as e:
-        out["items"].append({"url": u, "error": str(e)}); continue
-    def m(p):
-        x = re.search(p, h, re.S)
-        return html.unescape(re.sub(r"<[^>]+>", " ", x.group(1))).strip() if x else None
-    ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) if '"Product"' in x]
-    p = ld[0] if ld else {}
-    out["items"].append({
-        "url": u, "title": m(r"<title>(.*?)</title>"),
-        "metaDesc": m(r'<meta name="description" content="(.*?)"'),
-        "h1": m(r"<h1[^>]*>(.*?)</h1>"),
-        "sku": p.get("sku"), "mpn": p.get("mpn"), "category": p.get("category"),
-        "price": (p.get("offers") or {}).get("price"), "condition": (p.get("offers") or {}).get("itemCondition"),
-        "image": p.get("image"), "desc": p.get("description"),
-        "availabilityText": m(r"Availability</dt>(.*?)</dd>"),
-        "location": m(r"Location</dt>(.*?)</dd>"),
-        "quantity": m(r"Quantity</dt>(.*?)</dd>"),
-        "conditionNote": m(r"Condition</h3>.*?</div>(.*?)</p>"),
-    })
-json.dump(out, open("media-fetch/inventory.json", "w"), indent=1)
-print(len(out["items"]), "equipment pages")
+        out[p] = "ERR " + str(e)
+json.dump(out, open("media-fetch/pages.json", "w"), indent=1)

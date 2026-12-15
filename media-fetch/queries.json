@@ -1,0 +1,12 @@
+[
+ {"id":"h100sxm","q":"NVIDIA H100 SXM","limit":8},
+ {"id":"hgx","q":"NVIDIA HGX","limit":8},
+ {"id":"hgxcat","q":"NVIDIA HGX","type":"cat","limit":10},
+ {"id":"h100cat","q":"NVIDIA H100","type":"cat","limit":12},
+ {"id":"dgxh100","q":"DGX H100","limit":8},
+ {"id":"h200","q":"NVIDIA H200","limit":8},
+ {"id":"hopper","q":"Hopper GPU SXM5 module","limit":8},
+ {"id":"cray","q":"HPE Cray XD670","limit":6},
+ {"id":"supermicro","q":"Supermicro GPU server 8U","limit":8},
+ {"id":"supermicrocat","q":"Supermicro","type":"cat","limit":12}
+]

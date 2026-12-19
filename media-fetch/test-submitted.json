@@ -1,0 +1,4 @@
+{
+  "submittedAt": null,
+  "error": "Error: locator.fill: Error: strict mode violation: getByLabel(/^Company/) resolved to 2 elements:\n    1) <input value=\"\" id=\"req-_r_0_-company\" autocomplete=\"organization\" class=\"w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm text-foreground shadow-sm transition-colors placeholder"
+}

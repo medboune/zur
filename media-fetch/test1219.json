@@ -1,0 +1,36 @@
+{
+  "flow": {
+    "desktop": {
+      "ctaText": "Request the test report",
+      "ctaY": 1494,
+      "viewportH": 900,
+      "headerQuoteLink": true,
+      "url": "/request-equipment?ref=ZX-HN7S6N&model=Dell%20PowerEdge%20XE9680%20(8x%20H100%20SXM)&note=Please%20send%20the%20test%20report%20and%20full%20configuration%20details.",
+      "refBanner": "About ZX-HN7S6N — Dell PowerEdge XE9680 (8x H100 SXM). We'll attach this reference to your request automatically.",
+      "modelField": "Dell PowerEdge XE9680 (8x H100 SXM)",
+      "equipmentField": "Dell PowerEdge XE9680 (8x H100 SXM) — please confirm availability, condition and price.",
+      "emailVisible": true
+    },
+    "mobile": {
+      "ctaText": "Request the test report",
+      "ctaY": 1718,
+      "viewportH": 844,
+      "headerQuoteLink": false,
+      "url": "/request-equipment?ref=ZX-HN7S6N&model=Dell%20PowerEdge%20XE9680%20(8x%20H100%20SXM)&note=Please%20send%20the%20test%20report%20and%20full%20configuration%20details.",
+      "refBanner": "About ZX-HN7S6N — Dell PowerEdge XE9680 (8x H100 SXM). We'll attach this reference to your request automatically.",
+      "modelField": "Dell PowerEdge XE9680 (8x H100 SXM)",
+      "equipmentField": "Dell PowerEdge XE9680 (8x H100 SXM) — please confirm availability, condition and price.",
+      "emailVisible": true
+    }
+  },
+  "test": {
+    "submittedAt": "2026-12-19T20:20:47.821Z",
+    "apiStatus": 200,
+    "api": {
+      "ok": true,
+      "reference": "ZQ-261219-GRKG5",
+      "duplicate": false
+    },
+    "confirmation": "Home / Request a quote Request a quote Tell us what you need. We verify specifications and availability, then send one firm quote from Zuronix — price, condition grade, warranty cover, lead time and shipping — within one business day. Not in the inventory yet? That's normal: much of what we supply is sourced to order. RECEIVED Your reference number ZQ-261219-GRKG5 Copy We're on it. Our team verifies specs and availability and replies by email with a quote or next steps — usually within one busin"
+  }
+}

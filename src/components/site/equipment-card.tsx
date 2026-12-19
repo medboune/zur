@@ -84,10 +84,14 @@ export function EquipmentCard({ item }: { item: Equipment }) {
           <span className="truncate" title={item.location}>
             {item.location}
           </span>
-          <span aria-hidden="true" className="shrink-0">
-            ·
-          </span>
-          <span className="shrink-0">{item.quantity > 1 ? `${item.quantity} units` : "1 unit"}</span>
+          {item.lastVerifiedAt && (
+            <>
+              <span aria-hidden="true" className="shrink-0">
+                ·
+              </span>
+              <span className="shrink-0">{item.quantity > 1 ? `${item.quantity} units` : "1 unit"}</span>
+            </>
+          )}
         </p>
         <VerifiedDate date={item.lastVerifiedAt} />
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
@@ -109,7 +113,7 @@ export function EquipmentCard({ item }: { item: Equipment }) {
             href={requestHref}
             className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Make offer
+            Get pricing
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>

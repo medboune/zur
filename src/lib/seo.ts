@@ -118,9 +118,9 @@ export function breadcrumbJsonLd(entries: BreadcrumbEntry[]) {
 }
 
 /**
- * Product + Offer for one equipment listing. Only real, confirmable facts
- * are stated: price and currency appear when the listing has them, and
- * availability is "InStock" only while the listing is published.
+ * Product data for one equipment listing. An Offer (price + InStock) is added
+ * only when the listing has a confirmed price AND a verified availability
+ * date; quote-only listings carry descriptive Product data without an Offer.
  */
 export function productJsonLd(
   item: SeoEquipmentLike & { slug: string; reference: string; image?: string | null; lastVerifiedAt?: Date | null }
@@ -137,6 +137,8 @@ export function productJsonLd(
   };
   if (item.partNumber) product.mpn = item.partNumber;
   if (item.image) product.image = absoluteUrl(item.image);
+
+  if (!hasPrice || !item.lastVerifiedAt) return product;
 
   product.offers = {
     "@type": "Offer",

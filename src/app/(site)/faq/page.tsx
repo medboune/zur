@@ -24,7 +24,7 @@ const FAQ_GROUPS: { heading: string; faqs: { question: string; answer: string }[
       {
         question: "How do I get a quote?",
         answer:
-          "Send the manufacturer, model or part number, quantity and your timeline through the quote form, by email or by phone — or press Make offer on any listing. No account is needed. You can also send a bill of materials with several lines.",
+          "Send the manufacturer, model or part number, quantity and your timeline through the quote form, by email or by phone — or press Get pricing on any listing. No account is needed. You can also send a bill of materials with several lines.",
       },
       {
         question: "How fast do you reply?",

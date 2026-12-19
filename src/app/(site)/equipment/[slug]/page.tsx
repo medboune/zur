@@ -265,12 +265,14 @@ export default async function EquipmentDetailPage({
                   <ConditionBadge conditionKey={item.conditionKey} />
                 </dd>
               </div>
-              <div className="flex items-start justify-between gap-4">
-                <dt className="text-muted-foreground">Quantity</dt>
-                <dd className="text-right font-medium">
-                  {item.quantity > 1 ? `${item.quantity} units` : "1 unit"}
-                </dd>
-              </div>
+              {item.lastVerifiedAt && (
+                <div className="flex items-start justify-between gap-4">
+                  <dt className="text-muted-foreground">Quantity</dt>
+                  <dd className="text-right font-medium">
+                    {item.quantity > 1 ? `${item.quantity} units` : "1 unit"}
+                  </dd>
+                </div>
+              )}
               <div className="flex items-start justify-between gap-4">
                 <dt className="text-muted-foreground">Location</dt>
                 <dd className="flex items-center gap-1.5 text-right font-medium">
@@ -301,7 +303,7 @@ export default async function EquipmentDetailPage({
 
             <Button asChild size="lg" className="mt-6 w-full">
               <Link href={requestHref}>
-                Request a quote
+                Get Pricing &amp; Lead Time
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </Button>

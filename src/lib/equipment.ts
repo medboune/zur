@@ -78,7 +78,7 @@ export async function getEquipmentBySlug(slug: string) {
 export async function featuredEquipment(limit = 3) {
   return db.equipment.findMany({
     where: equipmentVisibilityFilter(),
-    orderBy: { lastVerifiedAt: "desc" },
+    orderBy: { updatedAt: "desc" },
     take: limit,
   });
 }

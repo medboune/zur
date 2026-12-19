@@ -183,8 +183,7 @@ export default async function HomePage() {
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
               <h2 id="hero-listings-heading" className="text-sm font-semibold tracking-tight">
-                <span className="mr-2 inline-block size-2 animate-pulse rounded-full bg-emerald-400 align-middle" aria-hidden="true" />
-                Available now
+                Featured equipment
               </h2>
               <Link
                 href="/equipment"
@@ -208,7 +207,7 @@ export default async function HomePage() {
                           {item.manufacturer} <span className="text-part font-medium">{item.model}</span>
                         </p>
                         <p className="mt-0.5 truncate font-mono text-[11px] uppercase tracking-wider text-white/50">
-                          {item.quantity > 1 ? `${item.quantity} units · ` : ""}
+                          {item.lastVerifiedAt && item.quantity > 1 ? `${item.quantity} units · ` : ""}
                           {item.location}
                         </p>
                       </div>
@@ -218,9 +217,9 @@ export default async function HomePage() {
                       <Link
                         href={`/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(`${item.manufacturer} ${item.model}`)}`}
                         className="shrink-0 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary"
-                        aria-label={`Make an offer on ${item.manufacturer} ${item.model}`}
+                        aria-label={`Get pricing for ${item.manufacturer} ${item.model}`}
                       >
-                        Offer
+                        Pricing
                       </Link>
                     </li>
                   );
@@ -266,13 +265,13 @@ export default async function HomePage() {
           <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-14 lg:py-18">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">01 / Available now</p>
+                <p className="eyebrow">01 / Featured equipment</p>
                 <h2 id="listings-heading" className="font-display mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                  Inventory ready to quote
+                  Equipment ready to quote
                 </h2>
                 <p className="mt-3 max-w-2xl text-muted-foreground">
-                  Condition, quantity, location and the date availability was last confirmed —
-                  on every listing. Make an offer, or ask for photos and test results first.
+                  Model, part number, condition and specifications on every listing. Ask for
+                  pricing and lead time — we confirm both in writing.
                 </p>
               </div>
               <Button asChild variant="outline" className="w-full sm:w-auto">

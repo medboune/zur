@@ -1,0 +1,49 @@
+== 2026-12-19T20:23:23Z
+-- resolver 8.8.8.8: A (flags show 'ad' when DNSSEC validated)
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 6149
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 512
+-- resolver 8.8.8.8: MX
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15893
+zuronix.com.		300	IN	MX	10 mx.zoho.com.
+zuronix.com.		300	IN	MX	20 mx2.zoho.com.
+zuronix.com.		300	IN	MX	50 mx3.zoho.com.
+-- resolver 1.1.1.1: A (flags show 'ad' when DNSSEC validated)
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2975
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+-- resolver 1.1.1.1: MX
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 20685
+zuronix.com.		300	IN	MX	10 mx.zoho.com.
+zuronix.com.		300	IN	MX	20 mx2.zoho.com.
+zuronix.com.		300	IN	MX	50 mx3.zoho.com.
+-- resolver 9.9.9.9: A (flags show 'ad' when DNSSEC validated)
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49596
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 512
+-- resolver 9.9.9.9: MX
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9766
+zuronix.com.		300	IN	MX	10 mx.zoho.com.
+zuronix.com.		300	IN	MX	20 mx2.zoho.com.
+zuronix.com.		300	IN	MX	50 mx3.zoho.com.
+-- DS at .com parent
+2371 13 2 8FBA26D163362863EFE6F382E0B7D6E3FDDCDC52008E13F0C08FB0AB E2C90A81
+-- DNSKEY
+256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCW
+257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0
+-- delv validation
+; fully validated
+zuronix.com.		300	IN	A	104.21.57.134
+zuronix.com.		300	IN	A	172.67.164.17
+-- delv MX
+; fully validated
+zuronix.com.		300	IN	MX	10 mx.zoho.com.
+zuronix.com.		300	IN	MX	20 mx2.zoho.com.
+zuronix.com.		300	IN	MX	50 mx3.zoho.com.
+-- SPF/DMARC
+"v=spf1 include:zohomail.com ~all"
+"v=DMARC1; p=quarantine; rua=mailto:46a02f00f85344b7affa21a3ba09f168@dmarc-reports.cloudflare.net"
+-- NS
+-- www
+172.67.164.17
+104.21.57.134

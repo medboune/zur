@@ -1,0 +1,39 @@
+name: dns-1219
+on:
+  push:
+    branches: [media-fetch]
+    paths: [".github/workflows/dns1219.yml"]
+permissions:
+  contents: write
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq dnsutils bind9-dnsutils >/dev/null
+      - run: |
+          set +e
+          out=media-fetch/dns1219.txt
+          {
+          echo "== $(date -u +%FT%TZ)"
+          for r in 8.8.8.8 1.1.1.1 9.9.9.9; do
+            echo "-- resolver $r: A (flags show 'ad' when DNSSEC validated)"
+            dig +dnssec +noall +comments +answer zuronix.com A @$r | grep -E "flags:|status:|IN A" 
+            echo "-- resolver $r: MX"
+            dig +noall +comments +answer zuronix.com MX @$r | grep -E "status:|MX"
+          done
+          echo "-- DS at .com parent"; dig +short DS zuronix.com @a.gtld-servers.net
+          echo "-- DNSKEY"; dig +short DNSKEY zuronix.com @1.1.1.1 | cut -c1-40
+          echo "-- delv validation"; delv @8.8.8.8 zuronix.com A 2>&1 | head -3
+          echo "-- delv MX"; delv @8.8.8.8 zuronix.com MX 2>&1 | head -4
+          echo "-- SPF/DMARC"; dig +short TXT zuronix.com @1.1.1.1 | grep -i spf; dig +short TXT _dmarc.zuronix.com @1.1.1.1
+          echo "-- NS"; dig +short NS zuronix.com @a.gtld-servers.net
+          echo "-- www"; dig +short www.zuronix.com @8.8.8.8
+          } > $out 2>&1
+          cat $out
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media-fetch/dns1219.txt
+          git commit -m "DNS 1219 results" || exit 0
+          git pull --rebase && git push

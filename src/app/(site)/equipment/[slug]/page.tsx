@@ -164,6 +164,12 @@ export default async function EquipmentDetailPage({
               Part number: <span className="text-part text-foreground/80">{item.partNumber}</span>
             </p>
           )}
+          <Button asChild size="lg" className="mt-4 w-full lg:hidden">
+            <Link href={requestHref}>
+              Get Pricing &amp; Lead Time
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
 
           <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
             <div className="relative aspect-[4/3] w-full bg-muted">

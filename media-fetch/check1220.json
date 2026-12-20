@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-20T00:56:05.559Z",
+  "startedAt": "2026-12-20T00:58:25.568Z",
   "pages": {
     "/": {
       "desktop": {
@@ -110,8 +110,8 @@
     "/equipment/dell-poweredge-xe9680-8x-h100-sxm": {
       "desktop": {
         "status": 200,
-        "title": "Dell PowerEdge XE9680 8x H100 SXM5 Server — Get a Quote | Zuronix",
-        "metaDescription": "Buy Dell PowerEdge XE9680 6U servers with 8x NVIDIA H100 80GB SXM5 (HGX) directly from Zuronix. One server or volume: pricing and lead time in writing.",
+        "title": "Dell PowerEdge XE9680 HGX H100/H200 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Dell PowerEdge XE9680 6U server with 8x NVIDIA H100 80GB or H200 141GB SXM5 directly from Zuronix. Pricing and lead time in writing.",
         "banned": [
           "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
         ],
@@ -134,8 +134,8 @@
       },
       "mobile": {
         "status": 200,
-        "title": "Dell PowerEdge XE9680 8x H100 SXM5 Server — Get a Quote | Zuronix",
-        "metaDescription": "Buy Dell PowerEdge XE9680 6U servers with 8x NVIDIA H100 80GB SXM5 (HGX) directly from Zuronix. One server or volume: pricing and lead time in writing.",
+        "title": "Dell PowerEdge XE9680 HGX H100/H200 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Dell PowerEdge XE9680 6U server with 8x NVIDIA H100 80GB or H200 141GB SXM5 directly from Zuronix. Pricing and lead time in writing.",
         "banned": [
           "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
         ],
@@ -527,5 +527,5 @@
       "xRobots": null
     }
   },
-  "finishedAt": "2026-12-20T00:56:19.054Z"
+  "finishedAt": "2026-12-20T00:58:37.248Z"
 }

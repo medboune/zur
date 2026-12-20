@@ -41,6 +41,7 @@ export interface SeoEquipmentLike {
   currency?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  lastVerifiedAt?: Date | string | null;
   isSample: boolean;
 }
 
@@ -51,7 +52,8 @@ export interface SeoEquipmentLike {
 export function equipmentSeoTitle(item: SeoEquipmentLike): string {
   if (item.seoTitle) return clampText(item.seoTitle, TITLE_MAX + 10);
   const base = `${item.manufacturer} ${item.model}`;
-  const tail = [conditionLabel(item.conditionKey), item.location].filter(Boolean).join(", ");
+  const condition = item.conditionKey.startsWith("USED_") ? "Used" : conditionLabel(item.conditionKey);
+  const tail = [condition, item.location].filter(Boolean).join(", ");
   return clampText(tail ? `${base} — ${tail}` : base, TITLE_MAX + 10);
 }
 
@@ -59,7 +61,7 @@ export function equipmentSeoTitle(item: SeoEquipmentLike): string {
 export function equipmentSeoDescription(item: SeoEquipmentLike): string {
   if (item.seoDescription) return clampText(item.seoDescription, DESC_MAX + 20);
   const head = item.description.replace(/\s+/g, " ").trim();
-  const qty = item.quantity > 1 ? `${item.quantity} units. ` : "";
+  const qty = item.lastVerifiedAt && item.quantity > 1 ? `${item.quantity} units. ` : "";
   return clampText(`${qty}${head}`, DESC_MAX + 20);
 }
 
@@ -123,7 +125,7 @@ export function breadcrumbJsonLd(entries: BreadcrumbEntry[]) {
  * date; quote-only listings carry descriptive Product data without an Offer.
  */
 export function productJsonLd(
-  item: SeoEquipmentLike & { slug: string; reference: string; image?: string | null; lastVerifiedAt?: Date | null }
+  item: SeoEquipmentLike & { slug: string; reference: string; image?: string | null }
 ) {
   const hasPrice = item.priceType !== "QUOTE" && !!item.price;
   const product: Record<string, unknown> = {

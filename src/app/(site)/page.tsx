@@ -35,7 +35,7 @@ const HERO_NOTES = ["Quotes within one business day", "Units verified before quo
 const TRUST_POINTS = [
   { icon: Building2, title: "US supplier", body: `${SITE.address.city}, Washington` },
   { icon: Receipt, title: "One invoice", body: "Zuronix is the seller" },
-  { icon: BadgeCheck, title: "Verified units", body: "Photos, serials, test results" },
+  { icon: BadgeCheck, title: "Written quotes", body: "Price, lead time, warranty" },
   { icon: Globe, title: "Worldwide shipping", body: "Freight & export handled" },
 ];
 
@@ -131,15 +131,15 @@ export default async function HomePage() {
               Equipment for data centers, fabs and factories.
             </h1>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
-              Zuronix supplies GPUs, servers, networking, semiconductor tools and industrial
-              machinery — from available inventory or sourced to your exact part number. One
-              quote, one contract, one invoice from a US supplier.
+              Buy directly from Zuronix: GPUs, servers, networking, semiconductor tools and
+              industrial machinery, quoted to your exact part number. Share the model and quantity
+              — we confirm pricing, lead time and warranty in writing.
             </p>
 
             <div className="mt-7 grid grid-cols-1 gap-3 sm:flex sm:flex-row">
               <Button asChild size="lg" className="h-12 text-[15px] sm:h-10">
-                <Link href="/equipment">
-                  Browse inventory
+                <Link href="/request-equipment">
+                  Get Pricing &amp; Lead Time
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </Button>
@@ -149,9 +149,15 @@ export default async function HomePage() {
                 variant="outline"
                 className="h-12 border-white/25 bg-white/5 text-[15px] text-white hover:bg-white/10 hover:text-white sm:h-10"
               >
-                <Link href="/request-equipment">Request a quote</Link>
+                <Link href="/equipment">Browse equipment</Link>
               </Button>
             </div>
+            <p className="mt-4 text-sm text-white/75">
+              Or email{" "}
+              <a href={`mailto:${SITE.email}`} className="font-semibold text-white underline underline-offset-4">
+                {SITE.email}
+              </a>
+            </p>
 
             <div className="mt-6 max-w-xl sm:mt-8">
               <SearchBox />

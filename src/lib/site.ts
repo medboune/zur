@@ -6,7 +6,7 @@ export const SITE = {
   legalName: "Zuronix",
   tagline: "Data Center, Semiconductor & Industrial Equipment Supplier",
   description:
-    "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — from available inventory or sourced to your part number. US supplier based in Vancouver, Washington.",
+    "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — quoted to your exact part number and configuration. Buy directly from Zuronix, a US company based in Vancouver, Washington.",
   phone: "+1 360 822 0923",
   phoneHref: "+13608220923",
   smsHref: "+13608220923",
@@ -151,15 +151,15 @@ export const BUYER_ASSURANCES = [
   },
   {
     key: "verified",
-    short: "Availability is re-checked and dated.",
-    title: "Verified before we quote",
-    body: "Model, configuration, condition and availability are checked before we price a unit. Every listing shows the date availability was last confirmed.",
+    short: "Configuration, price and lead time confirmed in writing.",
+    title: "Confirmed before we quote",
+    body: "Model, configuration and condition are confirmed before we price a unit, and every quote states the price and lead time in writing.",
   },
   {
     key: "documented",
-    short: "Photos, serials and test results before you pay.",
-    title: "See the actual unit",
-    body: "Photos and serial numbers of the unit you are buying — and test results wherever a test applies — are shared before you pay.",
+    short: "Ask for photos, serials and test information before you pay.",
+    title: "Know what you are buying",
+    body: "The quote identifies the unit you are buying. Photos, serial numbers and the test information available for it can be requested before you pay.",
   },
   {
     key: "cover",

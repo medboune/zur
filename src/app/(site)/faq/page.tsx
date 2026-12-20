@@ -19,7 +19,7 @@ const FAQ_GROUPS: { heading: string; faqs: { question: string; answer: string }[
       {
         question: "Is Zuronix a supplier or a broker?",
         answer:
-          "A supplier. When you buy, you buy from Zuronix: the quote, the contract and the invoice are ours, and so is the responsibility for delivering what was quoted. We do not introduce you to a third party and leave you to deal with them. Equipment comes from our available inventory or is sourced to order through our supply network.",
+          "A supplier. When you buy, you buy from Zuronix: the quote, the contract and the invoice are ours, and so is the responsibility for delivering what was quoted. We do not introduce you to a third party and leave you to deal with them.",
       },
       {
         question: "How do I get a quote?",
@@ -98,7 +98,7 @@ const FAQ_GROUPS: { heading: string; faqs: { question: string; answer: string }[
     faqs: [
       {
         question: "Who is Zuronix?",
-        answer: `${SITE.name} is a US supplier of data center hardware, semiconductor equipment and industrial machinery, based in Vancouver, Washington. We supply GPUs, servers, networking, wafer test and probe tools, CNC machines, robots and power equipment — from available inventory or sourced to order — and help companies sell the surplus equipment they no longer need.`,
+        answer: `${SITE.name} is a US supplier of data center hardware, semiconductor equipment and industrial machinery, based in Vancouver, Washington. We supply GPUs, servers, networking, wafer test and probe tools, CNC machines, robots and power equipment, quoted to the exact part number — and help companies sell the surplus equipment they no longer need.`,
       },
       {
         question: "Are you an authorized reseller of the brands you sell?",

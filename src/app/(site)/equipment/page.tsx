@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment",
   description:
-    "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+    "NVIDIA GPUs, servers, networking, memory, wafer probers, ATE, dicing saws, CNC machines, robots and power equipment. Buy directly from Zuronix: model, part number and specifications on every listing; pricing and lead time in writing.",
   alternates: { canonical: "/equipment" },
 };
 
@@ -160,7 +160,7 @@ export default async function EquipmentPage({
                   <span className="font-medium text-foreground">&ldquo;{query}&rdquo;</span>
                 </>
               ) : (
-                <>{activeCategory ? activeCategory.label : "Available inventory"}</>
+                <>{activeCategory ? activeCategory.label : "All equipment"}</>
               )}
               {last > 1 && (
                 <span className="text-muted-foreground/80">
@@ -205,8 +205,7 @@ export default async function EquipmentPage({
                 {cat ? "Nothing listed in this category right now" : "No equipment listed right now"}
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Inventory moves quickly and much of what we supply is sourced to order. Send
-                the model or part number and we will quote it within one business day.
+                Send the model or part number and we will quote it within one business day.
               </p>
               <Button asChild className="mt-6">
                 <Link href="/request-equipment">

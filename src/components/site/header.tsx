@@ -12,11 +12,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Logo } from "@/components/site/logo";
-import { SECTORS } from "@/lib/site";
+import { SECTORS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/equipment", label: "Inventory" },
+  { href: "/equipment", label: "Equipment" },
   { href: "/sell", label: "Sell surplus" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -89,8 +89,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={`mailto:${SITE.email}`}
+            className="text-[13px] font-medium text-primary underline-offset-4 hover:underline sm:hidden"
+          >
+            {SITE.email}
+          </a>
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/request-equipment">Request a quote</Link>
+            <Link href="/request-equipment">Get Pricing &amp; Lead Time</Link>
           </Button>
 
           {/* Mobile menu toggle */}
@@ -141,7 +147,7 @@ export function Header() {
           <div className="mt-4 grid gap-2 px-3">
             <Button asChild>
               <Link href="/request-equipment" onClick={() => setOpen(false)}>
-                Request a quote
+                Get Pricing &amp; Lead Time
               </Link>
             </Button>
             <Button asChild variant="outline">

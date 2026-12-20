@@ -164,12 +164,22 @@ export default async function EquipmentDetailPage({
               Part number: <span className="text-part text-foreground/80">{item.partNumber}</span>
             </p>
           )}
-          <Button asChild size="lg" className="mt-4 w-full lg:hidden">
-            <Link href={requestHref}>
-              Get Pricing &amp; Lead Time
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Button>
+          <div className="mt-4 rounded-xl border border-border bg-card p-4 lg:hidden">
+            <p className="text-sm font-semibold">Buy directly from Zuronix</p>
+            <Button asChild size="lg" className="mt-3 w-full">
+              <Link href={requestHref}>
+                Get Pricing &amp; Lead Time
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <a
+              href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${item.reference} ${item.manufacturer} ${item.model}`)}`}
+              className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              {SITE.email}
+            </a>
+          </div>
 
           <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
             <div className="relative aspect-[4/3] w-full bg-muted">
@@ -195,7 +205,11 @@ export default async function EquipmentDetailPage({
             <h2 id="description-heading" className="text-xl font-semibold">
               About this equipment
             </h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{item.description}</p>
+            {item.description.split(/\n{2,}/).map((para, i) => (
+              <p key={i} className="mt-3 leading-relaxed text-muted-foreground">
+                {para}
+              </p>
+            ))}
           </section>
 
           <section aria-labelledby="condition-heading" className="mt-8">
@@ -249,7 +263,7 @@ export default async function EquipmentDetailPage({
                 ))}
               </dl>
               <p className="mt-2 text-xs text-muted-foreground">
-                Specifications verified by Zuronix. Ask for the full configuration sheet and
+                Manufacturer specifications. Your quote confirms the exact configuration and
                 serial numbers before you commit.
               </p>
             </section>
@@ -307,7 +321,8 @@ export default async function EquipmentDetailPage({
               </div>
             </dl>
 
-            <Button asChild size="lg" className="mt-6 w-full">
+            <p className="mt-6 text-sm font-semibold">Buy directly from Zuronix</p>
+            <Button asChild size="lg" className="mt-3 w-full">
               <Link href={requestHref}>
                 Get Pricing &amp; Lead Time
                 <ArrowRight className="size-4" aria-hidden="true" />

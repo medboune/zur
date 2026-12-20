@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const WORK_STEPS = [
   {
     verb: "We source.",
-    body: "From our available inventory, or to order through our supply network of data center operators, manufacturers, dealers and decommissioning projects — for the exact configuration you specified, not the nearest match.",
+    body: "For the exact model, part number and configuration you specified — not the nearest match.",
   },
   {
     verb: "We verify.",

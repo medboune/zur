@@ -135,8 +135,12 @@ routes live under `src/app/api`, static assets are served from
     non-production branch builds (Worker `zur` → Settings → Build → Branch
     control) or sets their deploy command to `npx wrangler versions upload`,
     push **only to `main`** and never to another branch. Do not use the old
-    "temporary branch + Actions" pattern. Live checks: WebFetch with neutral
-    prompts (no example answers in the prompt), or Claude in Chrome.
+    "temporary branch + Actions" pattern. Live checks: edit
+    `scripts/live-check.mjs` (page list) and push to `main`; the
+    `live-check` workflow waits for the deploy, checks mobile + desktop with
+    Playwright and reports as annotations (read them with
+    `gh api repos/medboune/zur/check-runs/<id>/annotations`). Also usable:
+    WebFetch with neutral prompts (no example answers), or Claude in Chrome.
 - Listings can be added straight into D1 (`Equipment` table): insert with
   `isPublished = 0`, check the page and photo, then publish. References must
   pass `checkReference()` in `src/lib/reference.ts`.

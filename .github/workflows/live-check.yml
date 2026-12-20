@@ -1,0 +1,21 @@
+# Live check of zuronix.com (mobile + desktop). Runs only when this file or
+# scripts/live-check.mjs changes on main. Results: annotations on the run.
+name: live-check
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/live-check.yml", "scripts/live-check.mjs"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sleep 150  # let the Workers Build for this push finish deploying
+      - run: |
+          mkdir -p /tmp/pw && cp scripts/live-check.mjs /tmp/pw/ && cd /tmp/pw
+          npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          node live-check.mjs

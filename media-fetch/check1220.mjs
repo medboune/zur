@@ -17,6 +17,17 @@ const PAGES = [
   "/equipment/samsung-64gb-ddr5-4800-rdimm",
   "/equipment/haas-vf-2ss",
   "/equipment/siemens-s7-1200-cpu-1214c-6es7214-1ag40-0xb0",
+  "/equipment/nvidia-h200-nvl-141gb-pcie",
+  "/equipment/supermicro-sys-420gp-tnar-hgx-a100-8x80gb",
+  "/equipment/amd-instinct-mi355x-288gb-oam",
+  "/equipment/amd-instinct-mi350x-288gb-oam",
+  "/equipment/supermicro-as-8126gs-tnmr-amd-instinct-mi350x-8-gpu",
+  "/equipment/supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu",
+  "/equipment/supermicro-as-4124go-nart-plus-hgx-a100-8-gpu",
+  "/equipment/dell-poweredge-xe8545-4x-a100-sxm4",
+  "/equipment?q=MI355X",
+  "/equipment?q=XE8545",
+  "/equipment?q=4124GO",
 ];
 const BANNED = ["supplier", "dealer", "publicly listed", "needs confirmation", "available now", "in stock",
   "availability checked", "used — tested", "unit photos come", "make offer", "secondary market", "lot of "];
@@ -74,9 +85,11 @@ for (const path of PAGES) {
           for (const n of arr) if (n["@type"] === "Product") o.productLd = { name: n.name, mpn: n.mpn ?? null, hasOffers: "offers" in n };
         } catch {}
       }
+      if (path.includes("?q=")) o.results = await page.$$eval("main a[href^='/equipment/']", (a) => [...new Set(a.map((x) => x.getAttribute("href")))].slice(0, 6));
+      o.paragraphs = await page.$$eval("#about-heading ~ p", (ps) => ps.length).catch(() => null);
       o.overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       o.brokenImages = await page.$$eval("main img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
-      if (["/", "/equipment/dell-poweredge-xe9680-8x-h100-sxm", "/equipment/universal-robots-ur10e"].includes(path)) {
+      if (["/", "/equipment/dell-poweredge-xe9680-8x-h100-sxm", "/equipment/universal-robots-ur10e", "/equipment/amd-instinct-mi355x-288gb-oam"].includes(path)) {
         await page.screenshot({ path: `${SHOTS}/${name}${path.replace(/\//g, "_") || "_home"}.jpg`, type: "jpeg", quality: 55 });
       }
     } catch (e) { o.error = String(e).slice(0, 300); }
@@ -90,6 +103,7 @@ await browser.close();
 try {
   const xml = await (await fetch(BASE + "/sitemap.xml")).text();
   res.crawl.sitemapUrls = (xml.match(/<loc>/g) || []).length;
+  res.crawl.newInSitemap = ["amd-instinct-mi355x-288gb-oam", "amd-instinct-mi350x-288gb-oam", "supermicro-as-8126gs-tnmr-amd-instinct-mi350x-8-gpu", "supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu", "supermicro-as-4124go-nart-plus-hgx-a100-8-gpu", "dell-poweredge-xe8545-4x-a100-sxm4"].filter((s) => xml.includes(s)).length;
 } catch (e) { res.crawl.sitemapError = String(e); }
 for (const [n, ua] of Object.entries({
   Googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",

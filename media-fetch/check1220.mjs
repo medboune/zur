@@ -1,0 +1,100 @@
+// Temporary live check (2026-12-20): first-screen contact, no unverified stock/price, JSON-LD, crawlers.
+import { chromium } from "playwright";
+import fs from "node:fs";
+
+const BASE = "https://zuronix.com";
+const OUT = "media-fetch/check1220.json";
+const SHOTS = "media-fetch/shots1220";
+fs.mkdirSync(SHOTS, { recursive: true });
+const PAGES = [
+  "/",
+  "/equipment",
+  "/equipment/dell-poweredge-xe9680-8x-h100-sxm",
+  "/equipment/nvidia-h200-141gb-sxm5",
+  "/equipment/nvidia-l40s-48gb",
+  "/equipment/supermicro-sys-821ge-tnhr-hgx-h100-h200",
+  "/equipment/universal-robots-ur10e",
+  "/equipment/samsung-64gb-ddr5-4800-rdimm",
+  "/equipment/haas-vf-2ss",
+  "/equipment/siemens-s7-1200-cpu-1214c-6es7214-1ag40-0xb0",
+];
+const BANNED = ["supplier", "dealer", "publicly listed", "needs confirmation", "available now", "in stock",
+  "availability checked", "used — tested", "unit photos come", "make offer", "secondary market", "lot of "];
+const res = { startedAt: new Date().toISOString(), pages: {}, crawl: {} };
+const save = () => fs.writeFileSync(OUT, JSON.stringify(res, null, 2));
+const T = { timeout: 4000 };
+
+const browser = await chromium.launch();
+const ctxs = {
+  desktop: await browser.newContext({ viewport: { width: 1366, height: 900 } }),
+  mobile: await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }),
+};
+for (const path of PAGES) {
+  res.pages[path] = {};
+  for (const [name, ctx] of Object.entries(ctxs)) {
+    const page = await ctx.newPage();
+    const o = {};
+    try {
+      const r = await page.goto(BASE + path, { waitUntil: "load", timeout: 45000 });
+      o.status = r?.status();
+      o.title = await page.title();
+      o.metaDescription = await page.locator('meta[name="description"]').getAttribute("content", T).catch(() => null);
+      const body = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+      const low = body.toLowerCase();
+      // Supplier wording in the trademark disclaimer ("independent supplier") is Zuronix itself; report context.
+      o.banned = BANNED.filter((b) => low.includes(b)).map((b) => {
+        const i = low.indexOf(b);
+        return `${b}: …${body.slice(Math.max(0, i - 50), i + 60)}…`;
+      });
+      o.units = (body.match(/\b\d+ units?\b/gi) || []).slice(0, 5);
+      o.prices = (body.match(/\$\s?\d[\d,]{2,}/g) || []).slice(0, 5);
+      // first-screen checks
+      const vh = page.viewportSize().height;
+      const inFirst = async (loc) => {
+        const els = await loc.all();
+        for (const el of els) {
+          if (!(await el.isVisible().catch(() => false))) continue;
+          const b = await el.boundingBox();
+          if (b && b.y >= 0 && b.y + b.height <= vh) return true;
+        }
+        return false;
+      };
+      o.firstScreen = {
+        getPricing: await inFirst(page.getByText("Get Pricing & Lead Time", { exact: false })),
+        buyDirect: await inFirst(page.getByText("Buy directly from Zuronix", { exact: false })),
+        email: await inFirst(page.locator('a[href^="mailto:info@zuronix.com"]')),
+      };
+      const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));
+      for (const t of ld) {
+        try {
+          const j = JSON.parse(t);
+          const arr = Array.isArray(j) ? j : j["@graph"] ?? [j];
+          for (const n of arr) if (n["@type"] === "Product") o.productLd = { name: n.name, mpn: n.mpn ?? null, hasOffers: "offers" in n };
+        } catch {}
+      }
+      o.overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      o.brokenImages = await page.$$eval("main img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
+      if (["/", "/equipment/dell-poweredge-xe9680-8x-h100-sxm", "/equipment/universal-robots-ur10e"].includes(path)) {
+        await page.screenshot({ path: `${SHOTS}/${name}${path.replace(/\//g, "_") || "_home"}.jpg`, type: "jpeg", quality: 55 });
+      }
+    } catch (e) { o.error = String(e).slice(0, 300); }
+    res.pages[path][name] = o;
+    await page.close();
+  }
+  save();
+}
+await browser.close();
+
+try {
+  const xml = await (await fetch(BASE + "/sitemap.xml")).text();
+  res.crawl.sitemapUrls = (xml.match(/<loc>/g) || []).length;
+} catch (e) { res.crawl.sitemapError = String(e); }
+for (const [n, ua] of Object.entries({
+  Googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "OAI-SearchBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+})) {
+  const r = await fetch(BASE + "/equipment/nvidia-h200-141gb-sxm5", { headers: { "user-agent": ua } });
+  res.crawl[n] = { status: r.status, xRobots: r.headers.get("x-robots-tag") };
+}
+res.finishedAt = new Date().toISOString();
+save();

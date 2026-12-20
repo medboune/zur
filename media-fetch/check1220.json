@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-20T01:29:16.204Z",
+  "startedAt": "2026-12-20T01:37:25.443Z",
   "pages": {
     "/": {
       "desktop": {
@@ -8,15 +8,14 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:17 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:26 GMT"
         },
         "title": "Zuronix — Data Center, Semiconductor & Industrial Equipment Supplier",
         "metaDescription": "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — from available inventory or sourced to your part number. US supplier based in Vancouver, Washington.",
         "banned": [
           "supplier: …r. One quote, one contract, one invoice from a US supplier. Browse inventory Request a quote Search by manufac…",
-          "available now: …ling surplus equipment? Sell it through Zuronix → Available now ALL EQUIPMENT Supermicro SYS-821GE-TNHR (HGX H…",
-          "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Test & measurement — oscilloscopes Tektronix M…",
-          "make offer: …200 8-GPU) United States · 1 unit Request a quote Make offer BY QUOTE Refurbished AI accelerators (GPU) NVIDIA…"
+          "available now: …ling surplus equipment? Sell it through Zuronix → Available now ALL EQUIPMENT Dell PowerEdge XE8545 (4x A100 S…",
+          "make offer: …A100 SXM4) United States · 1 unit Request a quote Make offer BY QUOTE Refurbished AI / GPU servers Supermicro …"
         ],
         "units": [
           "1 unit",
@@ -31,6 +30,7 @@
           "buyDirect": false,
           "email": false
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -40,15 +40,14 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:19 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:27 GMT"
         },
         "title": "Zuronix — Data Center, Semiconductor & Industrial Equipment Supplier",
         "metaDescription": "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — from available inventory or sourced to your part number. US supplier based in Vancouver, Washington.",
         "banned": [
           "supplier: …r. One quote, one contract, one invoice from a US supplier. Browse inventory Request a quote Search by manufac…",
-          "available now: …ling surplus equipment? Sell it through Zuronix → Available now ALL EQUIPMENT Supermicro SYS-821GE-TNHR (HGX H…",
-          "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Test & measurement — oscilloscopes Tektronix M…",
-          "make offer: …200 8-GPU) United States · 1 unit Request a quote Make offer BY QUOTE Refurbished AI accelerators (GPU) NVIDIA…"
+          "available now: …ling surplus equipment? Sell it through Zuronix → Available now ALL EQUIPMENT Dell PowerEdge XE8545 (4x A100 S…",
+          "make offer: …A100 SXM4) United States · 1 unit Request a quote Make offer BY QUOTE Refurbished AI / GPU servers Supermicro …"
         ],
         "units": [
           "1 unit",
@@ -63,6 +62,7 @@
           "buyDirect": false,
           "email": false
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -74,21 +74,21 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:19 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:28 GMT"
         },
         "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
         "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
         "banned": [
           "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
           "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Networking — InfiniBand NVIDIA Quantum-2 QM970…",
-          "make offer: …3180YC-FX United States · 4 units Request a quote Make offer BY QUOTE Refurbished AI / GPU servers Dell PowerE…"
+          "make offer: … 288GB OAM United States · 1 unit Request a quote Make offer BY QUOTE New / unused AI accelerators (GPU) AMD I…"
         ],
         "units": [
+          "1 unit",
+          "1 unit",
           "4 units",
           "1 unit",
-          "1 unit",
-          "2 units",
-          "2 units"
+          "1 unit"
         ],
         "prices": [],
         "firstScreen": {
@@ -96,6 +96,7 @@
           "buyDirect": false,
           "email": false
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -105,21 +106,21 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:20 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:28 GMT"
         },
         "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
         "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
         "banned": [
           "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
           "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Networking — InfiniBand NVIDIA Quantum-2 QM970…",
-          "make offer: …3180YC-FX United States · 4 units Request a quote Make offer BY QUOTE Refurbished AI / GPU servers Dell PowerE…"
+          "make offer: … 288GB OAM United States · 1 unit Request a quote Make offer BY QUOTE New / unused AI accelerators (GPU) AMD I…"
         ],
         "units": [
+          "1 unit",
+          "1 unit",
           "4 units",
           "1 unit",
-          "1 unit",
-          "2 units",
-          "2 units"
+          "1 unit"
         ],
         "prices": [],
         "firstScreen": {
@@ -127,6 +128,7 @@
           "buyDirect": false,
           "email": false
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -138,7 +140,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:20 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:29 GMT"
         },
         "title": "Dell PowerEdge XE9680 HGX H100/H200 8-GPU Server — Get a Quote | Zuronix",
         "metaDescription": "Buy the Dell PowerEdge XE9680 6U server with 8x NVIDIA H100 80GB or H200 141GB SXM5 directly from Zuronix. Pricing and lead time in writing.",
@@ -159,6 +161,7 @@
           "mpn": null,
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -168,7 +171,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:21 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:29 GMT"
         },
         "title": "Dell PowerEdge XE9680 HGX H100/H200 8-GPU Server — Get a Quote | Zuronix",
         "metaDescription": "Buy the Dell PowerEdge XE9680 6U server with 8x NVIDIA H100 80GB or H200 141GB SXM5 directly from Zuronix. Pricing and lead time in writing.",
@@ -189,6 +192,7 @@
           "mpn": null,
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -200,7 +204,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:22 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:30 GMT"
         },
         "title": "NVIDIA H200 141GB SXM5 GPU Module (HGX) — Get a Quote | Zuronix",
         "metaDescription": "Buy NVIDIA H200 SXM5 modules, 141 GB HBM3e at 4.8 TB/s, for HGX H200 servers directly from Zuronix. Pricing and lead time in writing.",
@@ -221,6 +225,7 @@
           "mpn": "PG520 / 699-2G520-0282-xxx",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -230,7 +235,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:22 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:31 GMT"
         },
         "title": "NVIDIA H200 141GB SXM5 GPU Module (HGX) — Get a Quote | Zuronix",
         "metaDescription": "Buy NVIDIA H200 SXM5 modules, 141 GB HBM3e at 4.8 TB/s, for HGX H200 servers directly from Zuronix. Pricing and lead time in writing.",
@@ -251,6 +256,7 @@
           "mpn": "PG520 / 699-2G520-0282-xxx",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -262,7 +268,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:22 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:31 GMT"
         },
         "title": "NVIDIA L40S 48GB GPU 900-2G133-0080-000 — Get a Quote | Zuronix",
         "metaDescription": "Buy the NVIDIA L40S 48GB (900-2G133-0080-000) directly from Zuronix for AI inference, image generation and rendering. Pricing in writing.",
@@ -283,6 +289,7 @@
           "mpn": "900-2G133-0080-000",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -292,7 +299,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:23 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:32 GMT"
         },
         "title": "NVIDIA L40S 48GB GPU 900-2G133-0080-000 — Get a Quote | Zuronix",
         "metaDescription": "Buy the NVIDIA L40S 48GB (900-2G133-0080-000) directly from Zuronix for AI inference, image generation and rendering. Pricing in writing.",
@@ -313,6 +320,7 @@
           "mpn": "900-2G133-0080-000",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -324,7 +332,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:23 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:32 GMT"
         },
         "title": "Supermicro SYS-821GE-TNHR HGX H100/H200 Server — Get a Quote | Zuronix",
         "metaDescription": "Buy the Supermicro SYS-821GE-TNHR 8U AI server (HGX H100 or H200 8-GPU, dual Intel Xeon) directly from Zuronix. Single nodes or clusters quoted.",
@@ -345,6 +353,7 @@
           "mpn": "SYS-821GE-TNHR",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -354,7 +363,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:24 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:33 GMT"
         },
         "title": "Supermicro SYS-821GE-TNHR HGX H100/H200 Server — Get a Quote | Zuronix",
         "metaDescription": "Buy the Supermicro SYS-821GE-TNHR 8U AI server (HGX H100 or H200 8-GPU, dual Intel Xeon) directly from Zuronix. Single nodes or clusters quoted.",
@@ -375,6 +384,7 @@
           "mpn": "SYS-821GE-TNHR",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -386,7 +396,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:25 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:33 GMT"
         },
         "title": "Universal Robots UR10e — Get a Quote | Zuronix",
         "metaDescription": "Buy the Universal Robots UR10e, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -409,6 +419,7 @@
           "mpn": null,
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -418,7 +429,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:25 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:34 GMT"
         },
         "title": "Universal Robots UR10e — Get a Quote | Zuronix",
         "metaDescription": "Buy the Universal Robots UR10e, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -441,6 +452,7 @@
           "mpn": null,
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -452,7 +464,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:26 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:34 GMT"
         },
         "title": "Samsung 64GB DDR5-4800 RDIMM M321R8GA0BB0-CQK — Get a Quote | Zuronix",
         "metaDescription": "Buy the Samsung 64GB DDR5-4800 RDIMM (M321R8GA0BB0-CQK), used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -474,6 +486,7 @@
           "mpn": "M321R8GA0BB0-CQK",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -483,7 +496,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:26 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:35 GMT"
         },
         "title": "Samsung 64GB DDR5-4800 RDIMM M321R8GA0BB0-CQK — Get a Quote | Zuronix",
         "metaDescription": "Buy the Samsung 64GB DDR5-4800 RDIMM (M321R8GA0BB0-CQK), used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -505,6 +518,7 @@
           "mpn": "M321R8GA0BB0-CQK",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -516,7 +530,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:27 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:35 GMT"
         },
         "title": "Haas VF-2SS — Get a Quote | Zuronix",
         "metaDescription": "Buy the Haas VF-2SS, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -538,6 +552,7 @@
           "mpn": null,
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -547,7 +562,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:27 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:36 GMT"
         },
         "title": "Haas VF-2SS — Get a Quote | Zuronix",
         "metaDescription": "Buy the Haas VF-2SS, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -569,6 +584,7 @@
           "mpn": null,
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
@@ -580,7 +596,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:27 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:36 GMT"
         },
         "title": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC 6ES7214-1AG40-0XB0 | Zuronix",
         "metaDescription": "Buy the Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0), new, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -601,6 +617,7 @@
           "mpn": "6ES7214-1AG40-0XB0",
           "hasOffers": true
         },
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       },
@@ -610,7 +627,7 @@
           "cache": null,
           "age": null,
           "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
-          "date": "Sun, 20 Dec 2026 01:29:28 GMT"
+          "date": "Sun, 20 Dec 2026 01:37:37 GMT"
         },
         "title": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC 6ES7214-1AG40-0XB0 | Zuronix",
         "metaDescription": "Buy the Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0), new, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
@@ -631,13 +648,717 @@
           "mpn": "6ES7214-1AG40-0XB0",
           "hasOffers": true
         },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/nvidia-h200-nvl-141gb-pcie": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:37 GMT"
+        },
+        "title": "NVIDIA H200 NVL 141GB PCIe 900-21010-0040-000 — Get a Quote | Zuronix",
+        "metaDescription": "Buy the NVIDIA H200 NVL 141GB PCIe (900-21010-0040-000), new, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "NVIDIA H200 NVL 141GB PCIe",
+          "mpn": "900-21010-0040-000",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 1
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:37 GMT"
+        },
+        "title": "NVIDIA H200 NVL 141GB PCIe 900-21010-0040-000 — Get a Quote | Zuronix",
+        "metaDescription": "Buy the NVIDIA H200 NVL 141GB PCIe (900-21010-0040-000), new, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "NVIDIA H200 NVL 141GB PCIe",
+          "mpn": "900-21010-0040-000",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 1
+      }
+    },
+    "/equipment/supermicro-sys-420gp-tnar-hgx-a100-8x80gb": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:38 GMT"
+        },
+        "title": "Supermicro SYS-420GP-TNAR (HGX A100 8x80GB) — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro SYS-420GP-TNAR (HGX A100 8x80GB), refurbished, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Supermicro SYS-420GP-TNAR (HGX A100 8x80GB)",
+          "mpn": "SYS-420GP-TNAR",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:39 GMT"
+        },
+        "title": "Supermicro SYS-420GP-TNAR (HGX A100 8x80GB) — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro SYS-420GP-TNAR (HGX A100 8x80GB), refurbished, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Supermicro SYS-420GP-TNAR (HGX A100 8x80GB)",
+          "mpn": "SYS-420GP-TNAR",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/amd-instinct-mi355x-288gb-oam": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:39 GMT"
+        },
+        "title": "AMD Instinct MI355X 288GB HBM3E OAM GPU — Get a Quote | Zuronix",
+        "metaDescription": "Buy AMD Instinct MI355X GPUs (288 GB HBM3E, 8 TB/s, OAM) directly from Zuronix: modules, 8-GPU platforms or complete servers, priced in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "AMD Instinct MI355X 288GB OAM",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:40 GMT"
+        },
+        "title": "AMD Instinct MI355X 288GB HBM3E OAM GPU — Get a Quote | Zuronix",
+        "metaDescription": "Buy AMD Instinct MI355X GPUs (288 GB HBM3E, 8 TB/s, OAM) directly from Zuronix: modules, 8-GPU platforms or complete servers, priced in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "AMD Instinct MI355X 288GB OAM",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/amd-instinct-mi350x-288gb-oam": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:40 GMT"
+        },
+        "title": "AMD Instinct MI350X 288GB HBM3E OAM GPU — Get a Quote | Zuronix",
+        "metaDescription": "Buy AMD Instinct MI350X GPUs (288 GB HBM3E, 1,000 W, air-cooled OAM) directly from Zuronix: modules, platforms or servers, priced in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "AMD Instinct MI350X 288GB OAM",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:41 GMT"
+        },
+        "title": "AMD Instinct MI350X 288GB HBM3E OAM GPU — Get a Quote | Zuronix",
+        "metaDescription": "Buy AMD Instinct MI350X GPUs (288 GB HBM3E, 1,000 W, air-cooled OAM) directly from Zuronix: modules, platforms or servers, priced in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "AMD Instinct MI350X 288GB OAM",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/supermicro-as-8126gs-tnmr-amd-instinct-mi350x-8-gpu": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:41 GMT"
+        },
+        "title": "Supermicro AS-8126GS-TNMR MI350X 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro AS-8126GS-TNMR 8U server with eight AMD Instinct MI350X (or MI325X) GPUs and dual EPYC 9005 directly from Zuronix.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Supermicro AS-8126GS-TNMR (AMD Instinct MI350X 8-GPU)",
+          "mpn": "AS-8126GS-TNMR",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:42 GMT"
+        },
+        "title": "Supermicro AS-8126GS-TNMR MI350X 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro AS-8126GS-TNMR 8U server with eight AMD Instinct MI350X (or MI325X) GPUs and dual EPYC 9005 directly from Zuronix.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Supermicro AS-8126GS-TNMR (AMD Instinct MI350X 8-GPU)",
+          "mpn": "AS-8126GS-TNMR",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:42 GMT"
+        },
+        "title": "Supermicro AS-A126GS-TNMR MI355X 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro AS-A126GS-TNMR 10U air-cooled server with eight AMD Instinct MI355X GPUs and dual EPYC 9005 directly from Zuronix.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Supermicro AS-A126GS-TNMR (AMD Instinct MI355X 8-GPU)",
+          "mpn": "AS-A126GS-TNMR",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:43 GMT"
+        },
+        "title": "Supermicro AS-A126GS-TNMR MI355X 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro AS-A126GS-TNMR 10U air-cooled server with eight AMD Instinct MI355X GPUs and dual EPYC 9005 directly from Zuronix.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Supermicro AS-A126GS-TNMR (AMD Instinct MI355X 8-GPU)",
+          "mpn": "AS-A126GS-TNMR",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/supermicro-as-4124go-nart-plus-hgx-a100-8-gpu": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:43 GMT"
+        },
+        "title": "Supermicro AS-4124GO-NART+ HGX A100 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro AS-4124GO-NART+ 4U server (HGX A100 8-GPU, dual AMD EPYC 7003) directly from Zuronix. Single nodes or clusters, priced in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Supermicro AS-4124GO-NART+ (HGX A100 8-GPU)",
+          "mpn": "AS-4124GO-NART+",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:43 GMT"
+        },
+        "title": "Supermicro AS-4124GO-NART+ HGX A100 8-GPU Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro AS-4124GO-NART+ 4U server (HGX A100 8-GPU, dual AMD EPYC 7003) directly from Zuronix. Single nodes or clusters, priced in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Supermicro AS-4124GO-NART+ (HGX A100 8-GPU)",
+          "mpn": "AS-4124GO-NART+",
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/dell-poweredge-xe8545-4x-a100-sxm4": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:44 GMT"
+        },
+        "title": "Dell PowerEdge XE8545 4x NVIDIA A100 SXM4 Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Dell PowerEdge XE8545 4U server with four NVIDIA A100 SXM4 GPUs (40 or 80 GB) and dual AMD EPYC directly from Zuronix.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Dell PowerEdge XE8545 (4x A100 SXM4)",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:44 GMT"
+        },
+        "title": "Dell PowerEdge XE8545 4x NVIDIA A100 SXM4 Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Dell PowerEdge XE8545 4U server with four NVIDIA A100 SXM4 GPUs (40 or 80 GB) and dual AMD EPYC directly from Zuronix.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Dell PowerEdge XE8545 (4x A100 SXM4)",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment?q=MI355X": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:45 GMT"
+        },
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "make offer: … 288GB OAM United States · 1 unit Request a quote Make offer BY QUOTE New / unused AI / GPU servers Supermicro…"
+        ],
+        "units": [
+          "1 unit",
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "results": [
+          "/equipment/amd-instinct-mi355x-288gb-oam",
+          "/equipment/supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu"
+        ],
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:45 GMT"
+        },
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "make offer: … 288GB OAM United States · 1 unit Request a quote Make offer BY QUOTE New / unused AI / GPU servers Supermicro…"
+        ],
+        "units": [
+          "1 unit",
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "results": [
+          "/equipment/amd-instinct-mi355x-288gb-oam",
+          "/equipment/supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu"
+        ],
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment?q=XE8545": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:46 GMT"
+        },
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "make offer: …A100 SXM4) United States · 1 unit Request a quote Make offer BROWSE BY SECTOR Semiconductor equipment Data cen…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "results": [
+          "/equipment/dell-poweredge-xe8545-4x-a100-sxm4"
+        ],
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:46 GMT"
+        },
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "make offer: …A100 SXM4) United States · 1 unit Request a quote Make offer BROWSE BY SECTOR Semiconductor equipment Data cen…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "results": [
+          "/equipment/dell-poweredge-xe8545-4x-a100-sxm4"
+        ],
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment?q=4124GO": {
+      "desktop": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:46 GMT"
+        },
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "make offer: …100 8-GPU) United States · 1 unit Request a quote Make offer BROWSE BY SECTOR Semiconductor equipment Data cen…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "results": [
+          "/equipment/supermicro-as-4124go-nart-plus-hgx-a100-8-gpu"
+        ],
+        "paragraphs": 0,
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "headers": {
+          "cache": null,
+          "age": null,
+          "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "date": "Sun, 20 Dec 2026 01:37:47 GMT"
+        },
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "make offer: …100 8-GPU) United States · 1 unit Request a quote Make offer BROWSE BY SECTOR Semiconductor equipment Data cen…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "results": [
+          "/equipment/supermicro-as-4124go-nart-plus-hgx-a100-8-gpu"
+        ],
+        "paragraphs": 0,
         "overflowX": false,
         "brokenImages": 0
       }
     }
   },
   "crawl": {
-    "sitemapUrls": 64,
+    "sitemapUrls": 70,
+    "newInSitemap": 6,
     "Googlebot": {
       "status": 200,
       "xRobots": null
@@ -647,5 +1368,5 @@
       "xRobots": null
     }
   },
-  "finishedAt": "2026-12-20T01:29:30.306Z"
+  "finishedAt": "2026-12-20T01:37:48.995Z"
 }

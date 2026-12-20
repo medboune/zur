@@ -1,0 +1,531 @@
+{
+  "startedAt": "2026-12-20T00:56:05.559Z",
+  "pages": {
+    "/": {
+      "desktop": {
+        "status": 200,
+        "title": "Zuronix — Data Center, Semiconductor & Industrial Equipment Supplier",
+        "metaDescription": "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — from available inventory or sourced to your part number. US supplier based in Vancouver, Washington.",
+        "banned": [
+          "supplier: …r. One quote, one contract, one invoice from a US supplier. Browse inventory Request a quote Search by manufac…",
+          "available now: …ling surplus equipment? Sell it through Zuronix → Available now ALL EQUIPMENT Supermicro SYS-821GE-TNHR (HGX H…",
+          "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Test & measurement — oscilloscopes Tektronix M…",
+          "make offer: …200 8-GPU) United States · 1 unit Request a quote Make offer BY QUOTE Refurbished AI accelerators (GPU) NVIDIA…"
+        ],
+        "units": [
+          "1 unit",
+          "1 unit",
+          "1 unit",
+          "1 unit",
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Zuronix — Data Center, Semiconductor & Industrial Equipment Supplier",
+        "metaDescription": "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — from available inventory or sourced to your part number. US supplier based in Vancouver, Washington.",
+        "banned": [
+          "supplier: …r. One quote, one contract, one invoice from a US supplier. Browse inventory Request a quote Search by manufac…",
+          "available now: …ling surplus equipment? Sell it through Zuronix → Available now ALL EQUIPMENT Supermicro SYS-821GE-TNHR (HGX H…",
+          "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Test & measurement — oscilloscopes Tektronix M…",
+          "make offer: …200 8-GPU) United States · 1 unit Request a quote Make offer BY QUOTE Refurbished AI accelerators (GPU) NVIDIA…"
+        ],
+        "units": [
+          "1 unit",
+          "1 unit",
+          "1 unit",
+          "1 unit",
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment": {
+      "desktop": {
+        "status": 200,
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Networking — InfiniBand NVIDIA Quantum-2 QM970…",
+          "make offer: …3180YC-FX United States · 4 units Request a quote Make offer BY QUOTE Refurbished AI / GPU servers Dell PowerE…"
+        ],
+        "units": [
+          "4 units",
+          "1 unit",
+          "1 unit",
+          "2 units",
+          "2 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "overflowX": false,
+        "brokenImages": 1
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment | Zuronix",
+        "metaDescription": "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …ates · 1 unit Request a quote Make offer BY QUOTE Used — tested Networking — InfiniBand NVIDIA Quantum-2 QM970…",
+          "make offer: …3180YC-FX United States · 4 units Request a quote Make offer BY QUOTE Refurbished AI / GPU servers Dell PowerE…"
+        ],
+        "units": [
+          "4 units",
+          "1 unit",
+          "1 unit",
+          "2 units",
+          "2 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/dell-poweredge-xe9680-8x-h100-sxm": {
+      "desktop": {
+        "status": 200,
+        "title": "Dell PowerEdge XE9680 8x H100 SXM5 Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy Dell PowerEdge XE9680 6U servers with 8x NVIDIA H100 80GB SXM5 (HGX) directly from Zuronix. One server or volume: pricing and lead time in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Dell PowerEdge XE9680 (8x H100 SXM)",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Dell PowerEdge XE9680 8x H100 SXM5 Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy Dell PowerEdge XE9680 6U servers with 8x NVIDIA H100 80GB SXM5 (HGX) directly from Zuronix. One server or volume: pricing and lead time in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Dell PowerEdge XE9680 (8x H100 SXM)",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/nvidia-h200-141gb-sxm5": {
+      "desktop": {
+        "status": 200,
+        "title": "NVIDIA H200 141GB SXM5 GPU Module (HGX) — Get a Quote | Zuronix",
+        "metaDescription": "Buy NVIDIA H200 SXM5 modules, 141 GB HBM3e at 4.8 TB/s, for HGX H200 servers directly from Zuronix. Pricing and lead time in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "NVIDIA H200 141GB SXM5",
+          "mpn": "PG520 / 699-2G520-0282-xxx",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "NVIDIA H200 141GB SXM5 GPU Module (HGX) — Get a Quote | Zuronix",
+        "metaDescription": "Buy NVIDIA H200 SXM5 modules, 141 GB HBM3e at 4.8 TB/s, for HGX H200 servers directly from Zuronix. Pricing and lead time in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "NVIDIA H200 141GB SXM5",
+          "mpn": "PG520 / 699-2G520-0282-xxx",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/nvidia-l40s-48gb": {
+      "desktop": {
+        "status": 200,
+        "title": "NVIDIA L40S 48GB GPU 900-2G133-0080-000 — Get a Quote | Zuronix",
+        "metaDescription": "Buy the NVIDIA L40S 48GB (900-2G133-0080-000) directly from Zuronix for AI inference, image generation and rendering. Pricing in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "NVIDIA L40S 48GB",
+          "mpn": "900-2G133-0080-000",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "NVIDIA L40S 48GB GPU 900-2G133-0080-000 — Get a Quote | Zuronix",
+        "metaDescription": "Buy the NVIDIA L40S 48GB (900-2G133-0080-000) directly from Zuronix for AI inference, image generation and rendering. Pricing in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "NVIDIA L40S 48GB",
+          "mpn": "900-2G133-0080-000",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/supermicro-sys-821ge-tnhr-hgx-h100-h200": {
+      "desktop": {
+        "status": 200,
+        "title": "Supermicro SYS-821GE-TNHR HGX H100/H200 Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro SYS-821GE-TNHR 8U AI server (HGX H100 or H200 8-GPU, dual Intel Xeon) directly from Zuronix. Single nodes or clusters quoted.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Supermicro SYS-821GE-TNHR (HGX H100/H200 8-GPU)",
+          "mpn": "SYS-821GE-TNHR",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Supermicro SYS-821GE-TNHR HGX H100/H200 Server — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Supermicro SYS-821GE-TNHR 8U AI server (HGX H100 or H200 8-GPU, dual Intel Xeon) directly from Zuronix. Single nodes or clusters quoted.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Supermicro SYS-821GE-TNHR (HGX H100/H200 8-GPU)",
+          "mpn": "SYS-821GE-TNHR",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/universal-robots-ur10e": {
+      "desktop": {
+        "status": 200,
+        "title": "Universal Robots UR10e — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Universal Robots UR10e, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …/ Equipment / Industrial / Universal Robots UR10e Used — tested Collaborative robots Universal Robots UR10e Un…"
+        ],
+        "units": [
+          "3 units",
+          "3 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Universal Robots UR10e",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Universal Robots UR10e — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Universal Robots UR10e, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …/ Equipment / Industrial / Universal Robots UR10e Used — tested Collaborative robots Universal Robots UR10e Un…"
+        ],
+        "units": [
+          "3 units",
+          "3 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Universal Robots UR10e",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/samsung-64gb-ddr5-4800-rdimm": {
+      "desktop": {
+        "status": 200,
+        "title": "Samsung 64GB DDR5-4800 RDIMM M321R8GA0BB0-CQK — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Samsung 64GB DDR5-4800 RDIMM (M321R8GA0BB0-CQK), used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …ment / Data center / Samsung 64GB DDR5-4800 RDIMM Used — tested Server memory Samsung 64GB DDR5-4800 RDIMM Par…"
+        ],
+        "units": [
+          "64 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Samsung 64GB DDR5-4800 RDIMM",
+          "mpn": "M321R8GA0BB0-CQK",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Samsung 64GB DDR5-4800 RDIMM M321R8GA0BB0-CQK — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Samsung 64GB DDR5-4800 RDIMM (M321R8GA0BB0-CQK), used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …ment / Data center / Samsung 64GB DDR5-4800 RDIMM Used — tested Server memory Samsung 64GB DDR5-4800 RDIMM Par…"
+        ],
+        "units": [
+          "64 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Samsung 64GB DDR5-4800 RDIMM",
+          "mpn": "M321R8GA0BB0-CQK",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/haas-vf-2ss": {
+      "desktop": {
+        "status": 200,
+        "title": "Haas VF-2SS — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Haas VF-2SS, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …quote Home / Equipment / Industrial / Haas VF-2SS Used — tested CNC machining centers Haas VF-2SS Illustrative…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Haas VF-2SS",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Haas VF-2SS — Get a Quote | Zuronix",
+        "metaDescription": "Buy the Haas VF-2SS, used, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…",
+          "used — tested: …RONIX Home / Equipment / Industrial / Haas VF-2SS Used — tested CNC machining centers Haas VF-2SS Illustrative…"
+        ],
+        "units": [
+          "1 unit"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Haas VF-2SS",
+          "mpn": null,
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    },
+    "/equipment/siemens-s7-1200-cpu-1214c-6es7214-1ag40-0xb0": {
+      "desktop": {
+        "status": 200,
+        "title": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC 6ES7214-1AG40-0XB0 | Zuronix",
+        "metaDescription": "Buy the Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0), new, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "3 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": true
+        },
+        "productLd": {
+          "name": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC",
+          "mpn": "6ES7214-1AG40-0XB0",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      },
+      "mobile": {
+        "status": 200,
+        "title": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC 6ES7214-1AG40-0XB0 | Zuronix",
+        "metaDescription": "Buy the Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0), new, directly from Zuronix. Pricing, lead time and warranty confirmed in writing.",
+        "banned": [
+          "supplier: …Data Center, Semiconductor & Industrial Equipment Supplier. GPUs, servers, networking, semiconductor tools and…"
+        ],
+        "units": [
+          "3 units"
+        ],
+        "prices": [],
+        "firstScreen": {
+          "getPricing": false,
+          "buyDirect": false,
+          "email": false
+        },
+        "productLd": {
+          "name": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC",
+          "mpn": "6ES7214-1AG40-0XB0",
+          "hasOffers": true
+        },
+        "overflowX": false,
+        "brokenImages": 0
+      }
+    }
+  },
+  "crawl": {
+    "sitemapUrls": 64,
+    "Googlebot": {
+      "status": 200,
+      "xRobots": null
+    },
+    "OAI-SearchBot": {
+      "status": 200,
+      "xRobots": null
+    }
+  },
+  "finishedAt": "2026-12-20T00:56:19.054Z"
+}

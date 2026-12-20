@@ -1,0 +1,22 @@
+name: versions-1220
+on:
+  push:
+    branches: [media-fetch]
+    paths: [".github/workflows/versions1220.yml", "media-fetch/versions1220.mjs"]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node media-fetch/versions1220.mjs
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media-fetch/versions1220*.json || true
+          git commit -m "Versions 1220 results" || exit 0
+          git pull --rebase && git push

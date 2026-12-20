@@ -1,7 +1,7 @@
 From 42b020151dbb19cfd5e65f2c0dfaf2360d28c156 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 16:47:34 -0800
-Subject: [PATCH 4/4] Docs: direct-seller rules, verified-stock field,
+Subject: [PATCH 4/5] Docs: direct-seller rules, verified-stock field,
  notification status
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

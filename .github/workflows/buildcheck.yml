@@ -15,6 +15,7 @@ jobs:
         with: { ref: main, path: site }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - uses: oven-sh/setup-bun@v2
       - name: Apply patches
         working-directory: site
         run: |
@@ -24,7 +25,7 @@ jobs:
         working-directory: site
         run: |
           set -o pipefail
-          npm install --no-audit --no-fund 2>&1 | tail -3
+          bun install 2>&1 | tail -3
           npm run lint 2>&1 | tail -5
           npm run cf:build 2>&1 | tail -40 | tee ../build.log
       - if: always()

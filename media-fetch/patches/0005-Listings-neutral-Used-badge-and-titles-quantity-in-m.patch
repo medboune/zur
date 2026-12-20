@@ -1,0 +1,81 @@
+From 46fb510bc777c89c1f9a688f48eb0a5ddda26478 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 16:49:30 -0800
+Subject: [PATCH 5/5] Listings: neutral Used badge and titles; quantity in meta
+ only when verified
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VjJRJLtmJZXXbQ8BPyx72c
+---
+ src/components/site/condition-badge.tsx | 7 +++++--
+ src/lib/seo.ts                          | 8 +++++---
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/src/components/site/condition-badge.tsx b/src/components/site/condition-badge.tsx
+index 60eced8..f26f031 100755
+--- a/src/components/site/condition-badge.tsx
++++ b/src/components/site/condition-badge.tsx
+@@ -4,15 +4,18 @@ import { cn } from "@/lib/utils";
+ 
+ export function ConditionBadge({ conditionKey, className }: { conditionKey: string; className?: string }) {
+   const c = CONDITIONS[conditionKey];
++  // Listings show "Used" for both used grades; what was tested is stated in
++  // the listing's own test section, never implied by the badge.
++  const isUsed = conditionKey.startsWith("USED_");
+   const tone =
+-    c?.tone === "positive"
++    c?.tone === "positive" && !isUsed
+       ? "border-primary/25 bg-primary/10 text-primary"
+       : c?.tone === "caution"
+         ? "border-amber-600/30 bg-amber-50 text-amber-800"
+         : "border-border bg-muted text-foreground/80";
+   return (
+     <Badge variant="outline" className={cn("font-medium", tone, className)}>
+-      {c?.label ?? conditionKey}
++      {isUsed ? "Used" : (c?.label ?? conditionKey)}
+     </Badge>
+   );
+ }
+diff --git a/src/lib/seo.ts b/src/lib/seo.ts
+index daaad3d..b9234b7 100644
+--- a/src/lib/seo.ts
++++ b/src/lib/seo.ts
+@@ -41,6 +41,7 @@ export interface SeoEquipmentLike {
+   currency?: string | null;
+   seoTitle?: string | null;
+   seoDescription?: string | null;
++  lastVerifiedAt?: Date | string | null;
+   isSample: boolean;
+ }
+ 
+@@ -51,7 +52,8 @@ export interface SeoEquipmentLike {
+ export function equipmentSeoTitle(item: SeoEquipmentLike): string {
+   if (item.seoTitle) return clampText(item.seoTitle, TITLE_MAX + 10);
+   const base = `${item.manufacturer} ${item.model}`;
+-  const tail = [conditionLabel(item.conditionKey), item.location].filter(Boolean).join(", ");
++  const condition = item.conditionKey.startsWith("USED_") ? "Used" : conditionLabel(item.conditionKey);
++  const tail = [condition, item.location].filter(Boolean).join(", ");
+   return clampText(tail ? `${base} — ${tail}` : base, TITLE_MAX + 10);
+ }
+ 
+@@ -59,7 +61,7 @@ export function equipmentSeoTitle(item: SeoEquipmentLike): string {
+ export function equipmentSeoDescription(item: SeoEquipmentLike): string {
+   if (item.seoDescription) return clampText(item.seoDescription, DESC_MAX + 20);
+   const head = item.description.replace(/\s+/g, " ").trim();
+-  const qty = item.quantity > 1 ? `${item.quantity} units. ` : "";
++  const qty = item.lastVerifiedAt && item.quantity > 1 ? `${item.quantity} units. ` : "";
+   return clampText(`${qty}${head}`, DESC_MAX + 20);
+ }
+ 
+@@ -123,7 +125,7 @@ export function breadcrumbJsonLd(entries: BreadcrumbEntry[]) {
+  * date; quote-only listings carry descriptive Product data without an Offer.
+  */
+ export function productJsonLd(
+-  item: SeoEquipmentLike & { slug: string; reference: string; image?: string | null; lastVerifiedAt?: Date | null }
++  item: SeoEquipmentLike & { slug: string; reference: string; image?: string | null }
+ ) {
+   const hasPrice = item.priceType !== "QUOTE" && !!item.price;
+   const product: Record<string, unknown> = {
+-- 
+2.43.0
+

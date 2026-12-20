@@ -1,7 +1,7 @@
 From 02baea24d201be5ba602e9b1fa5bdec0fda7509e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 19 Dec 2026 16:47:12 -0800
-Subject: [PATCH 3/4] Contact from the first screen: Buy directly from Zuronix,
+Subject: [PATCH 3/5] Contact from the first screen: Buy directly from Zuronix,
  Get Pricing & Lead Time, email on mobile; no unverified stock wording
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

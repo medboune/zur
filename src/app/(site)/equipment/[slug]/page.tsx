@@ -94,7 +94,7 @@ export default async function EquipmentDetailPage({
   const price = priceDisplay(item);
   const requestHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
     `${item.manufacturer} ${item.model}`
-  )}${item.quantity > 1 ? `&qty=${item.quantity}` : ""}`;
+  )}${item.lastVerifiedAt && item.quantity > 1 ? `&qty=${item.quantity}` : ""}`;
   const testReportHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
     `${item.manufacturer} ${item.model}`
   )}&note=${encodeURIComponent("Please send the test report and full configuration details.")}`;

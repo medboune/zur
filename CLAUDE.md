@@ -125,10 +125,18 @@ routes live under `src/app/api`, static assets are served from
     (Workers Scripts edit, Workers Routes edit, D1). Use only for small,
     reviewed one-off changes, log the result to a temporary D1 table, then
     revert `cf:build` and drop the table in the next commit.
-  - Fetching outside files (e.g. Commons photos) or checking live URLs: push a
-    temporary branch with a push-triggered GitHub Actions workflow that does
-    the download/check and commits the result back to that branch; pull it,
-    copy what is needed to `main`, then delete the branch. Never on `main`.
+  - **Every pushed branch deploys to production.** Workers Builds builds
+    non-production branches too and runs the production deploy command, so a
+    push to any branch replaces the live site with that branch's code. This
+    happened with the temporary `media-fetch` branch (based on 2026-11-17
+    code): its pushes on 2026-12-15, 12-19 and 12-20 rolled production back
+    to November code (Dec 6 listing photos 404, Dec 11 security headers gone)
+    until main was pushed again on 2026-12-20. Until the owner turns off
+    non-production branch builds (Worker `zur` → Settings → Build → Branch
+    control) or sets their deploy command to `npx wrangler versions upload`,
+    push **only to `main`** and never to another branch. Do not use the old
+    "temporary branch + Actions" pattern. Live checks: WebFetch with neutral
+    prompts (no example answers in the prompt), or Claude in Chrome.
 - Listings can be added straight into D1 (`Equipment` table): insert with
   `isPublished = 0`, check the page and photo, then publish. References must
   pass `checkReference()` in `src/lib/reference.ts`.

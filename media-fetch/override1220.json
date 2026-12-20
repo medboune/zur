@@ -1,0 +1,41 @@
+{
+ "none": {
+  "id": null,
+  "newCount": 0,
+  "of": 6,
+  "rays": [
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD"
+  ]
+ },
+ "first": {
+  "id": "ff680e27-41ef-45c0-b103-ed944d72a626",
+  "newCount": 0,
+  "of": 6,
+  "rays": [
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD"
+  ]
+ },
+ "second": {
+  "id": "17f7ae11-25bb-4a25-8136-0d82cd0bf31e",
+  "newCount": 0,
+  "of": 6,
+  "rays": [
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD",
+   "IAD"
+  ]
+ }
+}

@@ -22,11 +22,15 @@ const PAGES = [
   "/equipment/supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu",
   "/equipment/supermicro-as-4124go-nart-plus-hgx-a100-8-gpu",
   "/equipment/dell-poweredge-xe8545-4x-a100-sxm4",
+  "/equipment/haas-st-20y",
+  "/equipment/disco-dfd6362",
+  "/equipment/caterpillar-3516c-2-000-kw-diesel-generator-set",
+  "/equipment/hpe-proliant-dl360-gen10",
   "/equipment?q=MI355X",
   "/equipment?q=XE8545",
   "/equipment?q=4124GO",
 ];
-const BANNED = ["supplier", "dealer", "publicly listed", "needs confirmation", "available now", "in stock",
+const BANNED = ["dealer", "vintage", "low hours", "spot market", "currently available", "publicly listed", "needs confirmation", "available now", "in stock",
   "availability checked", "used — tested", "unit photos come", "make offer", "secondary market", "lot of "];
 const res = { startedAt: new Date().toISOString(), pages: {}, crawl: {} };
 const save = () => {};

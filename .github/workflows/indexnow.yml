@@ -1,0 +1,18 @@
+# Pings IndexNow with the live sitemap. Runs only when scripts/indexnow.mjs
+# changes on main (edit its "last run" line to run it again).
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/indexnow.yml", "scripts/indexnow.mjs"]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sleep 150  # let the deploy for this push finish
+      - run: node scripts/indexnow.mjs

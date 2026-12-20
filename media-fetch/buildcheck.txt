@@ -1,0 +1,41 @@
+result: success 2026-12-20T00:50:35Z
+├ ○ /contact
+├ ƒ /equipment
+├ ƒ /equipment/[slug]
+├ ○ /faq
+├ ƒ /media/[...key]
+├ ƒ /request-equipment
+├ ƒ /robots.txt
+├ ● /sectors/[slug]
+│ ├ /sectors/semiconductor-equipment
+│ ├ /sectors/data-center-hardware
+│ └ /sectors/industrial-machinery
+├ ƒ /sell
+├ ○ /sell/list
+├ ○ /sell/single
+├ ƒ /sitemap.xml
+└ ○ /track
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.357s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.

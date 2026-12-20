@@ -113,7 +113,7 @@ try {
 try {
   const xml = await (await fetch(BASE + "/sitemap.xml")).text();
   res.crawl.sitemapUrls = (xml.match(/<loc>/g) || []).length;
-  res.crawl.newInSitemap = ["amd-instinct-mi355x-288gb-oam", "amd-instinct-mi350x-288gb-oam", "supermicro-as-8126gs-tnmr-amd-instinct-mi350x-8-gpu", "supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu", "supermicro-as-4124go-nart-plus-hgx-a100-8-gpu", "dell-poweredge-xe8545-4x-a100-sxm4"].filter((s) => xml.includes(s)).length;
+  res.crawl.newInSitemap = ["nvidia-h100-nvl-94gb-pcie-900-21010-0020-000", "nvidia-rtx-pro-6000-blackwell-server-edition-900-2g153-0000-000", "nvidia-hgx-b200-8-gpu-180gb", "supermicro-sys-a21ge-nbrt-hgx-b200-8-gpu", "wd-ultrastar-dc-hc580-24tb-sata-wuh722424ale6l4", "nvidia-hgx-h200-8-gpu-baseboard-935-24287-0040-000", "hpe-cray-xd670-hgx-h100-h200-8-gpu"].filter((s) => xml.includes(s)).length;
 } catch (e) { res.crawl.sitemapError = String(e); }
 for (const [n, ua] of Object.entries({
   Googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
@@ -126,15 +126,14 @@ res.finishedAt = new Date().toISOString();
 save();
 
 // Report: one annotation per few pages (GitHub keeps up to 10 notices per step).
-const lines = [];
+const lines = [`crawl ${JSON.stringify(res.crawl)}`];
 for (const [path, v] of Object.entries(res.pages)) {
   for (const [dev, o] of Object.entries(v)) {
     const fs1 = Object.entries(o.firstScreen || {}).filter(([, y]) => y).map(([k]) => k).join("+") || "-";
     lines.push(`${dev[0]} ${o.status} ${path.slice(0, 48)} | first:${fs1} | units:${(o.units || []).length} | $:${(o.prices || []).length} | offers:${o.productLd ? o.productLd.hasOffers : "-"} | ovf:${o.overflowX ? 1 : 0} | img:${o.brokenImages ?? "?"} | ban:${(o.banned || []).map((b) => b.split(":")[0]).join(",") || "-"} ${o.results ? "| res:" + o.results.length : ""}${o.error ? " | ERR " + o.error.slice(0, 80) : ""}`);
   }
 }
-lines.push(`crawl ${JSON.stringify(res.crawl)}`);
-for (let i = 0; i < lines.length; i += 6) {
-  const msg = lines.slice(i, i + 6).join(" %0A ");
-  console.log(`::notice title=live-check ${i / 6 + 1}::${msg}`);
+for (let i = 0; i < lines.length; i += 8) {
+  const msg = lines.slice(i, i + 8).join(" %0A ");
+  console.log(`::notice title=live-check ${i / 8 + 1}::${msg}`);
 }

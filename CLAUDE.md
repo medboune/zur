@@ -272,7 +272,7 @@ Follow this for every task that adds or edits a product listing:
 
 ## 9. Backlog (owner-approved ideas, not started unless noted)
 
-1. ~~Domain renewal~~ Done 2026-12-11: transferred to Cloudflare Registrar (expires 2027-12-13). Remaining: registrant email verified; confirm DNSSEC Active; email DNS hardening (see §7).
+1. ~~Domain renewal~~ Done 2026-12-11: transferred to Cloudflare Registrar (expires 2027-12-13). Remaining: registrant email verified; email DNS hardening (see §7). DNSSEC verified active 2026-12-19.
 2. Bing Webmaster Tools + recheck Google indexing of `/equipment` and the
    homepage title.
 3. Confirm the daily D1 → R2 backup actually runs; activate it if not.

@@ -37,6 +37,8 @@ for (const path of PAGES) {
     try {
       const r = await page.goto(BASE + path, { waitUntil: "load", timeout: 45000 });
       o.status = r?.status();
+      const h = r?.headers() ?? {};
+      o.headers = { cache: h["cf-cache-status"] ?? null, age: h["age"] ?? null, cc: h["cache-control"] ?? null, date: h["date"] ?? null };
       o.title = await page.title();
       o.metaDescription = await page.locator('meta[name="description"]').getAttribute("content", T).catch(() => null);
       const body = (await page.locator("body").innerText()).replace(/\s+/g, " ");

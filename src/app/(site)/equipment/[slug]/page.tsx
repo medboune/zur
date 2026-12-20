@@ -340,6 +340,14 @@ export default async function EquipmentDetailPage({
               Your quote is a firm offer from Zuronix with condition, warranty cover and
               shipping stated. Nothing is charged online.
             </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Need another configuration, a larger quantity or a model that is not listed? Email
+              the part number to{" "}
+              <a href={`mailto:${SITE.email}`} className="font-medium text-primary underline-offset-4 hover:underline">
+                {SITE.email}
+              </a>
+              .
+            </p>
           </div>
 
           <div className="mt-4 rounded-xl border border-border bg-secondary/40 p-5">

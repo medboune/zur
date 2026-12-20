@@ -9,4 +9,4 @@ const r = await fetch("https://api.indexnow.org/indexnow", {
   body: JSON.stringify({ host: "zuronix.com", key: KEY, keyLocation: `https://zuronix.com/${KEY}.txt`, urlList }),
 });
 console.log(`::notice title=indexnow::status ${r.status}, ${urlList.length} URLs, ${new Date().toISOString()}`);
-// last run: 2026-12-20 (direct-seller rewrite of all listings + 6 new pages)
+// last run: 2026-12-20 03:10 UTC (batch 2b: 5 new + 2 published pages, llms.txt)

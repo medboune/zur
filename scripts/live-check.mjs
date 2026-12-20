@@ -26,6 +26,14 @@ const PAGES = [
   "/equipment/disco-dfd6362",
   "/equipment/caterpillar-3516c-2-000-kw-diesel-generator-set",
   "/equipment/hpe-proliant-dl360-gen10",
+  "/equipment/nvidia-h100-nvl-94gb-pcie-900-21010-0020-000",
+  "/equipment/nvidia-rtx-pro-6000-blackwell-server-edition-900-2g153-0000-000",
+  "/equipment/nvidia-hgx-b200-8-gpu-180gb",
+  "/equipment/supermicro-sys-a21ge-nbrt-hgx-b200-8-gpu",
+  "/equipment/wd-ultrastar-dc-hc580-24tb-sata-wuh722424ale6l4",
+  "/equipment/nvidia-hgx-h200-8-gpu-baseboard-935-24287-0040-000",
+  "/equipment/hpe-cray-xd670-hgx-h100-h200-8-gpu",
+  "/equipment?q=B200",
   "/equipment?q=MI355X",
   "/equipment?q=XE8545",
   "/equipment?q=4124GO",
@@ -98,6 +106,10 @@ for (const path of PAGES) {
 }
 await browser.close();
 
+try {
+  const t = await (await fetch(BASE + "/llms.txt")).text();
+  res.crawl.llms = { lines: t.split("\n").length, links: (t.match(/\]\(https:\/\/zuronix\.com\/equipment\//g) || []).length, email: t.includes("info@zuronix.com") };
+} catch (e) { res.crawl.llmsError = String(e); }
 try {
   const xml = await (await fetch(BASE + "/sitemap.xml")).text();
   res.crawl.sitemapUrls = (xml.match(/<loc>/g) || []).length;

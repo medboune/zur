@@ -17,3 +17,4 @@ for (const o of out) { const k = `${o.path} new=${o.newCode} oneUnit=${o.oneUnit
 console.log(summary);
 fs.writeFileSync("media-fetch/versions1220-summary.json", JSON.stringify(summary, null, 1));
 // rerun 01:45:33
+// rerun 01:51:34

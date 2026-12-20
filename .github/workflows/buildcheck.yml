@@ -1,0 +1,37 @@
+name: build-check
+on:
+  push:
+    branches: [media-fetch]
+    paths: ["media-fetch/patches/**", ".github/workflows/buildcheck.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Apply patches
+        working-directory: site
+        run: |
+          git config user.name ci && git config user.email ci@example.com
+          git am ../tools/media-fetch/patches/*.patch
+      - name: Install, lint, build
+        working-directory: site
+        run: |
+          set -o pipefail
+          npm install --no-audit --no-fund 2>&1 | tail -3
+          npm run lint 2>&1 | tail -5
+          npm run cf:build 2>&1 | tail -40 | tee ../build.log
+      - if: always()
+        run: |
+          cd tools
+          echo "result: ${{ job.status }} $(date -u +%FT%TZ)" > media-fetch/buildcheck.txt
+          tail -40 ../build.log >> media-fetch/buildcheck.txt 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media-fetch/buildcheck.txt && git commit -m "Build check result" && git pull --rebase && git push || true

@@ -1,0 +1,31 @@
+From 067d614594f91aa8e18023c23493e93df28331b5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 12:19:34 -0800
+Subject: [PATCH 2/4] Mobile: quote button under the product title
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VjJRJLtmJZXXbQ8BPyx72c
+---
+ src/app/(site)/equipment/[slug]/page.tsx | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/app/(site)/equipment/[slug]/page.tsx b/src/app/(site)/equipment/[slug]/page.tsx
+index 8a4ba22..19a3d19 100755
+--- a/src/app/(site)/equipment/[slug]/page.tsx
++++ b/src/app/(site)/equipment/[slug]/page.tsx
+@@ -164,6 +164,12 @@ export default async function EquipmentDetailPage({
+               Part number: <span className="text-part text-foreground/80">{item.partNumber}</span>
+             </p>
+           )}
++          <Button asChild size="lg" className="mt-4 w-full lg:hidden">
++            <Link href={requestHref}>
++              Get Pricing &amp; Lead Time
++              <ArrowRight className="size-4" aria-hidden="true" />
++            </Link>
++          </Button>
+ 
+           <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+             <div className="relative aspect-[4/3] w-full bg-muted">
+-- 
+2.43.0
+

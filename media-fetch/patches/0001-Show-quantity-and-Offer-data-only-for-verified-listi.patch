@@ -1,0 +1,191 @@
+From f028588d7bbf7cdb2b4368c73cc08da47cc89b18 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 12:05:26 -0800
+Subject: [PATCH 1/4] Show quantity and Offer data only for verified listings;
+ quote-first labels
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VjJRJLtmJZXXbQ8BPyx72c
+---
+ src/app/(site)/equipment/[slug]/page.tsx | 16 +++++++++-------
+ src/app/(site)/faq/page.tsx              |  2 +-
+ src/app/(site)/page.tsx                  | 17 ++++++++---------
+ src/components/site/equipment-card.tsx   | 14 +++++++++-----
+ src/lib/equipment.ts                     |  2 +-
+ src/lib/seo.ts                           |  8 +++++---
+ 6 files changed, 33 insertions(+), 26 deletions(-)
+
+diff --git a/src/app/(site)/equipment/[slug]/page.tsx b/src/app/(site)/equipment/[slug]/page.tsx
+index 9efc48d..8a4ba22 100755
+--- a/src/app/(site)/equipment/[slug]/page.tsx
++++ b/src/app/(site)/equipment/[slug]/page.tsx
+@@ -265,12 +265,14 @@ export default async function EquipmentDetailPage({
+                   <ConditionBadge conditionKey={item.conditionKey} />
+                 </dd>
+               </div>
+-              <div className="flex items-start justify-between gap-4">
+-                <dt className="text-muted-foreground">Quantity</dt>
+-                <dd className="text-right font-medium">
+-                  {item.quantity > 1 ? `${item.quantity} units` : "1 unit"}
+-                </dd>
+-              </div>
++              {item.lastVerifiedAt && (
++                <div className="flex items-start justify-between gap-4">
++                  <dt className="text-muted-foreground">Quantity</dt>
++                  <dd className="text-right font-medium">
++                    {item.quantity > 1 ? `${item.quantity} units` : "1 unit"}
++                  </dd>
++                </div>
++              )}
+               <div className="flex items-start justify-between gap-4">
+                 <dt className="text-muted-foreground">Location</dt>
+                 <dd className="flex items-center gap-1.5 text-right font-medium">
+@@ -301,7 +303,7 @@ export default async function EquipmentDetailPage({
+ 
+             <Button asChild size="lg" className="mt-6 w-full">
+               <Link href={requestHref}>
+-                Request a quote
++                Get Pricing &amp; Lead Time
+                 <ArrowRight className="size-4" aria-hidden="true" />
+               </Link>
+             </Button>
+diff --git a/src/app/(site)/faq/page.tsx b/src/app/(site)/faq/page.tsx
+index 2892de0..d146117 100644
+--- a/src/app/(site)/faq/page.tsx
++++ b/src/app/(site)/faq/page.tsx
+@@ -24,7 +24,7 @@ const FAQ_GROUPS: { heading: string; faqs: { question: string; answer: string }[
+       {
+         question: "How do I get a quote?",
+         answer:
+-          "Send the manufacturer, model or part number, quantity and your timeline through the quote form, by email or by phone — or press Make offer on any listing. No account is needed. You can also send a bill of materials with several lines.",
++          "Send the manufacturer, model or part number, quantity and your timeline through the quote form, by email or by phone — or press Get pricing on any listing. No account is needed. You can also send a bill of materials with several lines.",
+       },
+       {
+         question: "How fast do you reply?",
+diff --git a/src/app/(site)/page.tsx b/src/app/(site)/page.tsx
+index 0813e8e..1378a14 100755
+--- a/src/app/(site)/page.tsx
++++ b/src/app/(site)/page.tsx
+@@ -183,8 +183,7 @@ export default async function HomePage() {
+           >
+             <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+               <h2 id="hero-listings-heading" className="text-sm font-semibold tracking-tight">
+-                <span className="mr-2 inline-block size-2 animate-pulse rounded-full bg-emerald-400 align-middle" aria-hidden="true" />
+-                Available now
++                Featured equipment
+               </h2>
+               <Link
+                 href="/equipment"
+@@ -208,7 +207,7 @@ export default async function HomePage() {
+                           {item.manufacturer} <span className="text-part font-medium">{item.model}</span>
+                         </p>
+                         <p className="mt-0.5 truncate font-mono text-[11px] uppercase tracking-wider text-white/50">
+-                          {item.quantity > 1 ? `${item.quantity} units · ` : ""}
++                          {item.lastVerifiedAt && item.quantity > 1 ? `${item.quantity} units · ` : ""}
+                           {item.location}
+                         </p>
+                       </div>
+@@ -218,9 +217,9 @@ export default async function HomePage() {
+                       <Link
+                         href={`/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(`${item.manufacturer} ${item.model}`)}`}
+                         className="shrink-0 rounded-md bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary"
+-                        aria-label={`Make an offer on ${item.manufacturer} ${item.model}`}
++                        aria-label={`Get pricing for ${item.manufacturer} ${item.model}`}
+                       >
+-                        Offer
++                        Pricing
+                       </Link>
+                     </li>
+                   );
+@@ -266,13 +265,13 @@ export default async function HomePage() {
+           <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-14 lg:py-18">
+             <div className="flex flex-wrap items-end justify-between gap-4">
+               <div>
+-                <p className="eyebrow">01 / Available now</p>
++                <p className="eyebrow">01 / Featured equipment</p>
+                 <h2 id="listings-heading" className="font-display mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+-                  Inventory ready to quote
++                  Equipment ready to quote
+                 </h2>
+                 <p className="mt-3 max-w-2xl text-muted-foreground">
+-                  Condition, quantity, location and the date availability was last confirmed —
+-                  on every listing. Make an offer, or ask for photos and test results first.
++                  Model, part number, condition and specifications on every listing. Ask for
++                  pricing and lead time — we confirm both in writing.
+                 </p>
+               </div>
+               <Button asChild variant="outline" className="w-full sm:w-auto">
+diff --git a/src/components/site/equipment-card.tsx b/src/components/site/equipment-card.tsx
+index b299193..0af97ab 100755
+--- a/src/components/site/equipment-card.tsx
++++ b/src/components/site/equipment-card.tsx
+@@ -84,10 +84,14 @@ export function EquipmentCard({ item }: { item: Equipment }) {
+           <span className="truncate" title={item.location}>
+             {item.location}
+           </span>
+-          <span aria-hidden="true" className="shrink-0">
+-            ·
+-          </span>
+-          <span className="shrink-0">{item.quantity > 1 ? `${item.quantity} units` : "1 unit"}</span>
++          {item.lastVerifiedAt && (
++            <>
++              <span aria-hidden="true" className="shrink-0">
++                ·
++              </span>
++              <span className="shrink-0">{item.quantity > 1 ? `${item.quantity} units` : "1 unit"}</span>
++            </>
++          )}
+         </p>
+         <VerifiedDate date={item.lastVerifiedAt} />
+         <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
+@@ -109,7 +113,7 @@ export function EquipmentCard({ item }: { item: Equipment }) {
+             href={requestHref}
+             className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+           >
+-            Make offer
++            Get pricing
+             <ArrowRight className="size-3.5" aria-hidden="true" />
+           </Link>
+         </div>
+diff --git a/src/lib/equipment.ts b/src/lib/equipment.ts
+index 83a861c..07a230a 100755
+--- a/src/lib/equipment.ts
++++ b/src/lib/equipment.ts
+@@ -78,7 +78,7 @@ export async function getEquipmentBySlug(slug: string) {
+ export async function featuredEquipment(limit = 3) {
+   return db.equipment.findMany({
+     where: equipmentVisibilityFilter(),
+-    orderBy: { lastVerifiedAt: "desc" },
++    orderBy: { updatedAt: "desc" },
+     take: limit,
+   });
+ }
+diff --git a/src/lib/seo.ts b/src/lib/seo.ts
+index a23e1b9..daaad3d 100644
+--- a/src/lib/seo.ts
++++ b/src/lib/seo.ts
+@@ -118,9 +118,9 @@ export function breadcrumbJsonLd(entries: BreadcrumbEntry[]) {
+ }
+ 
+ /**
+- * Product + Offer for one equipment listing. Only real, confirmable facts
+- * are stated: price and currency appear when the listing has them, and
+- * availability is "InStock" only while the listing is published.
++ * Product data for one equipment listing. An Offer (price + InStock) is added
++ * only when the listing has a confirmed price AND a verified availability
++ * date; quote-only listings carry descriptive Product data without an Offer.
+  */
+ export function productJsonLd(
+   item: SeoEquipmentLike & { slug: string; reference: string; image?: string | null; lastVerifiedAt?: Date | null }
+@@ -138,6 +138,8 @@ export function productJsonLd(
+   if (item.partNumber) product.mpn = item.partNumber;
+   if (item.image) product.image = absoluteUrl(item.image);
+ 
++  if (!hasPrice || !item.lastVerifiedAt) return product;
++
+   product.offers = {
+     "@type": "Offer",
+     url: absoluteUrl(`/equipment/${item.slug}`),
+-- 
+2.43.0
+

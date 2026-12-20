@@ -1,0 +1,282 @@
+From 02baea24d201be5ba602e9b1fa5bdec0fda7509e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 16:47:12 -0800
+Subject: [PATCH 3/4] Contact from the first screen: Buy directly from Zuronix,
+ Get Pricing & Lead Time, email on mobile; no unverified stock wording
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VjJRJLtmJZXXbQ8BPyx72c
+---
+ src/app/(site)/about/page.tsx            |  2 +-
+ src/app/(site)/equipment/[slug]/page.tsx | 33 +++++++++++++++++-------
+ src/app/(site)/equipment/page.tsx        |  7 +++--
+ src/app/(site)/faq/page.tsx              |  4 +--
+ src/app/(site)/page.tsx                  | 20 +++++++++-----
+ src/components/site/header.tsx           | 14 +++++++---
+ src/lib/site.ts                          | 14 +++++-----
+ 7 files changed, 60 insertions(+), 34 deletions(-)
+
+diff --git a/src/app/(site)/about/page.tsx b/src/app/(site)/about/page.tsx
+index 8bce289..4a6e94e 100755
+--- a/src/app/(site)/about/page.tsx
++++ b/src/app/(site)/about/page.tsx
+@@ -14,7 +14,7 @@ export const metadata: Metadata = {
+ const WORK_STEPS = [
+   {
+     verb: "We source.",
+-    body: "From our available inventory, or to order through our supply network of data center operators, manufacturers, dealers and decommissioning projects — for the exact configuration you specified, not the nearest match.",
++    body: "For the exact model, part number and configuration you specified — not the nearest match.",
+   },
+   {
+     verb: "We verify.",
+diff --git a/src/app/(site)/equipment/[slug]/page.tsx b/src/app/(site)/equipment/[slug]/page.tsx
+index 19a3d19..1ca3c08 100755
+--- a/src/app/(site)/equipment/[slug]/page.tsx
++++ b/src/app/(site)/equipment/[slug]/page.tsx
+@@ -164,12 +164,22 @@ export default async function EquipmentDetailPage({
+               Part number: <span className="text-part text-foreground/80">{item.partNumber}</span>
+             </p>
+           )}
+-          <Button asChild size="lg" className="mt-4 w-full lg:hidden">
+-            <Link href={requestHref}>
+-              Get Pricing &amp; Lead Time
+-              <ArrowRight className="size-4" aria-hidden="true" />
+-            </Link>
+-          </Button>
++          <div className="mt-4 rounded-xl border border-border bg-card p-4 lg:hidden">
++            <p className="text-sm font-semibold">Buy directly from Zuronix</p>
++            <Button asChild size="lg" className="mt-3 w-full">
++              <Link href={requestHref}>
++                Get Pricing &amp; Lead Time
++                <ArrowRight className="size-4" aria-hidden="true" />
++              </Link>
++            </Button>
++            <a
++              href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${item.reference} ${item.manufacturer} ${item.model}`)}`}
++              className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
++            >
++              <Mail className="size-4" aria-hidden="true" />
++              {SITE.email}
++            </a>
++          </div>
+ 
+           <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+             <div className="relative aspect-[4/3] w-full bg-muted">
+@@ -195,7 +205,11 @@ export default async function EquipmentDetailPage({
+             <h2 id="description-heading" className="text-xl font-semibold">
+               About this equipment
+             </h2>
+-            <p className="mt-3 leading-relaxed text-muted-foreground">{item.description}</p>
++            {item.description.split(/\n{2,}/).map((para, i) => (
++              <p key={i} className="mt-3 leading-relaxed text-muted-foreground">
++                {para}
++              </p>
++            ))}
+           </section>
+ 
+           <section aria-labelledby="condition-heading" className="mt-8">
+@@ -249,7 +263,7 @@ export default async function EquipmentDetailPage({
+                 ))}
+               </dl>
+               <p className="mt-2 text-xs text-muted-foreground">
+-                Specifications verified by Zuronix. Ask for the full configuration sheet and
++                Manufacturer specifications. Your quote confirms the exact configuration and
+                 serial numbers before you commit.
+               </p>
+             </section>
+@@ -307,7 +321,8 @@ export default async function EquipmentDetailPage({
+               </div>
+             </dl>
+ 
+-            <Button asChild size="lg" className="mt-6 w-full">
++            <p className="mt-6 text-sm font-semibold">Buy directly from Zuronix</p>
++            <Button asChild size="lg" className="mt-3 w-full">
+               <Link href={requestHref}>
+                 Get Pricing &amp; Lead Time
+                 <ArrowRight className="size-4" aria-hidden="true" />
+diff --git a/src/app/(site)/equipment/page.tsx b/src/app/(site)/equipment/page.tsx
+index d68a0bd..fc16769 100755
+--- a/src/app/(site)/equipment/page.tsx
++++ b/src/app/(site)/equipment/page.tsx
+@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
+ export const metadata: Metadata = {
+   title: "Equipment Inventory — GPUs, Servers, Semiconductor & Industrial Equipment",
+   description:
+-    "Browse Zuronix inventory: NVIDIA GPUs, servers, networking and memory, wafer probers, ATE and dicing saws, CNC machines, robots and power equipment. Condition, quantity, location and the last availability check on every listing.",
++    "NVIDIA GPUs, servers, networking, memory, wafer probers, ATE, dicing saws, CNC machines, robots and power equipment. Buy directly from Zuronix: model, part number and specifications on every listing; pricing and lead time in writing.",
+   alternates: { canonical: "/equipment" },
+ };
+ 
+@@ -160,7 +160,7 @@ export default async function EquipmentPage({
+                   <span className="font-medium text-foreground">&ldquo;{query}&rdquo;</span>
+                 </>
+               ) : (
+-                <>{activeCategory ? activeCategory.label : "Available inventory"}</>
++                <>{activeCategory ? activeCategory.label : "All equipment"}</>
+               )}
+               {last > 1 && (
+                 <span className="text-muted-foreground/80">
+@@ -205,8 +205,7 @@ export default async function EquipmentPage({
+                 {cat ? "Nothing listed in this category right now" : "No equipment listed right now"}
+               </h2>
+               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+-                Inventory moves quickly and much of what we supply is sourced to order. Send
+-                the model or part number and we will quote it within one business day.
++                Send the model or part number and we will quote it within one business day.
+               </p>
+               <Button asChild className="mt-6">
+                 <Link href="/request-equipment">
+diff --git a/src/app/(site)/faq/page.tsx b/src/app/(site)/faq/page.tsx
+index d146117..9ea15c3 100644
+--- a/src/app/(site)/faq/page.tsx
++++ b/src/app/(site)/faq/page.tsx
+@@ -19,7 +19,7 @@ const FAQ_GROUPS: { heading: string; faqs: { question: string; answer: string }[
+       {
+         question: "Is Zuronix a supplier or a broker?",
+         answer:
+-          "A supplier. When you buy, you buy from Zuronix: the quote, the contract and the invoice are ours, and so is the responsibility for delivering what was quoted. We do not introduce you to a third party and leave you to deal with them. Equipment comes from our available inventory or is sourced to order through our supply network.",
++          "A supplier. When you buy, you buy from Zuronix: the quote, the contract and the invoice are ours, and so is the responsibility for delivering what was quoted. We do not introduce you to a third party and leave you to deal with them.",
+       },
+       {
+         question: "How do I get a quote?",
+@@ -98,7 +98,7 @@ const FAQ_GROUPS: { heading: string; faqs: { question: string; answer: string }[
+     faqs: [
+       {
+         question: "Who is Zuronix?",
+-        answer: `${SITE.name} is a US supplier of data center hardware, semiconductor equipment and industrial machinery, based in Vancouver, Washington. We supply GPUs, servers, networking, wafer test and probe tools, CNC machines, robots and power equipment — from available inventory or sourced to order — and help companies sell the surplus equipment they no longer need.`,
++        answer: `${SITE.name} is a US supplier of data center hardware, semiconductor equipment and industrial machinery, based in Vancouver, Washington. We supply GPUs, servers, networking, wafer test and probe tools, CNC machines, robots and power equipment, quoted to the exact part number — and help companies sell the surplus equipment they no longer need.`,
+       },
+       {
+         question: "Are you an authorized reseller of the brands you sell?",
+diff --git a/src/app/(site)/page.tsx b/src/app/(site)/page.tsx
+index 1378a14..9b40ee6 100755
+--- a/src/app/(site)/page.tsx
++++ b/src/app/(site)/page.tsx
+@@ -35,7 +35,7 @@ const HERO_NOTES = ["Quotes within one business day", "Units verified before quo
+ const TRUST_POINTS = [
+   { icon: Building2, title: "US supplier", body: `${SITE.address.city}, Washington` },
+   { icon: Receipt, title: "One invoice", body: "Zuronix is the seller" },
+-  { icon: BadgeCheck, title: "Verified units", body: "Photos, serials, test results" },
++  { icon: BadgeCheck, title: "Written quotes", body: "Price, lead time, warranty" },
+   { icon: Globe, title: "Worldwide shipping", body: "Freight & export handled" },
+ ];
+ 
+@@ -131,15 +131,15 @@ export default async function HomePage() {
+               Equipment for data centers, fabs and factories.
+             </h1>
+             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
+-              Zuronix supplies GPUs, servers, networking, semiconductor tools and industrial
+-              machinery — from available inventory or sourced to your exact part number. One
+-              quote, one contract, one invoice from a US supplier.
++              Buy directly from Zuronix: GPUs, servers, networking, semiconductor tools and
++              industrial machinery, quoted to your exact part number. Share the model and quantity
++              — we confirm pricing, lead time and warranty in writing.
+             </p>
+ 
+             <div className="mt-7 grid grid-cols-1 gap-3 sm:flex sm:flex-row">
+               <Button asChild size="lg" className="h-12 text-[15px] sm:h-10">
+-                <Link href="/equipment">
+-                  Browse inventory
++                <Link href="/request-equipment">
++                  Get Pricing &amp; Lead Time
+                   <ArrowRight className="size-4" aria-hidden="true" />
+                 </Link>
+               </Button>
+@@ -149,9 +149,15 @@ export default async function HomePage() {
+                 variant="outline"
+                 className="h-12 border-white/25 bg-white/5 text-[15px] text-white hover:bg-white/10 hover:text-white sm:h-10"
+               >
+-                <Link href="/request-equipment">Request a quote</Link>
++                <Link href="/equipment">Browse equipment</Link>
+               </Button>
+             </div>
++            <p className="mt-4 text-sm text-white/75">
++              Or email{" "}
++              <a href={`mailto:${SITE.email}`} className="font-semibold text-white underline underline-offset-4">
++                {SITE.email}
++              </a>
++            </p>
+ 
+             <div className="mt-6 max-w-xl sm:mt-8">
+               <SearchBox />
+diff --git a/src/components/site/header.tsx b/src/components/site/header.tsx
+index db48b3a..b0f217f 100755
+--- a/src/components/site/header.tsx
++++ b/src/components/site/header.tsx
+@@ -12,11 +12,11 @@ import {
+   DropdownMenuTrigger,
+ } from "@/components/ui/dropdown-menu";
+ import { Logo } from "@/components/site/logo";
+-import { SECTORS } from "@/lib/site";
++import { SECTORS, SITE } from "@/lib/site";
+ import { cn } from "@/lib/utils";
+ 
+ const NAV = [
+-  { href: "/equipment", label: "Inventory" },
++  { href: "/equipment", label: "Equipment" },
+   { href: "/sell", label: "Sell surplus" },
+   { href: "/about", label: "About" },
+   { href: "/contact", label: "Contact" },
+@@ -89,8 +89,14 @@ export function Header() {
+         </nav>
+ 
+         <div className="flex items-center gap-2">
++          <a
++            href={`mailto:${SITE.email}`}
++            className="text-[13px] font-medium text-primary underline-offset-4 hover:underline sm:hidden"
++          >
++            {SITE.email}
++          </a>
+           <Button asChild size="sm" className="hidden sm:inline-flex">
+-            <Link href="/request-equipment">Request a quote</Link>
++            <Link href="/request-equipment">Get Pricing &amp; Lead Time</Link>
+           </Button>
+ 
+           {/* Mobile menu toggle */}
+@@ -141,7 +147,7 @@ export function Header() {
+           <div className="mt-4 grid gap-2 px-3">
+             <Button asChild>
+               <Link href="/request-equipment" onClick={() => setOpen(false)}>
+-                Request a quote
++                Get Pricing &amp; Lead Time
+               </Link>
+             </Button>
+             <Button asChild variant="outline">
+diff --git a/src/lib/site.ts b/src/lib/site.ts
+index 437dc16..6cd7fec 100755
+--- a/src/lib/site.ts
++++ b/src/lib/site.ts
+@@ -6,7 +6,7 @@ export const SITE = {
+   legalName: "Zuronix",
+   tagline: "Data Center, Semiconductor & Industrial Equipment Supplier",
+   description:
+-    "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — from available inventory or sourced to your part number. US supplier based in Vancouver, Washington.",
++    "Zuronix supplies data center hardware, semiconductor equipment and industrial machinery — GPUs, servers, networking, wafer test, CNC, robotics and power equipment — quoted to your exact part number and configuration. Buy directly from Zuronix, a US company based in Vancouver, Washington.",
+   phone: "+1 360 822 0923",
+   phoneHref: "+13608220923",
+   smsHref: "+13608220923",
+@@ -151,15 +151,15 @@ export const BUYER_ASSURANCES = [
+   },
+   {
+     key: "verified",
+-    short: "Availability is re-checked and dated.",
+-    title: "Verified before we quote",
+-    body: "Model, configuration, condition and availability are checked before we price a unit. Every listing shows the date availability was last confirmed.",
++    short: "Configuration, price and lead time confirmed in writing.",
++    title: "Confirmed before we quote",
++    body: "Model, configuration and condition are confirmed before we price a unit, and every quote states the price and lead time in writing.",
+   },
+   {
+     key: "documented",
+-    short: "Photos, serials and test results before you pay.",
+-    title: "See the actual unit",
+-    body: "Photos and serial numbers of the unit you are buying — and test results wherever a test applies — are shared before you pay.",
++    short: "Ask for photos, serials and test information before you pay.",
++    title: "Know what you are buying",
++    body: "The quote identifies the unit you are buying. Photos, serial numbers and the test information available for it can be requested before you pay.",
+   },
+   {
+     key: "cover",
+-- 
+2.43.0
+

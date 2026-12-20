@@ -132,6 +132,11 @@ routes live under `src/app/api`, static assets are served from
 - Listings can be added straight into D1 (`Equipment` table): insert with
   `isPublished = 0`, check the page and photo, then publish. References must
   pass `checkReference()` in `src/lib/reference.ts`.
+- `lastVerifiedAt` means "Zuronix confirmed this stock in writing". Leave it
+  NULL otherwise: the page then hides quantity and the availability date and
+  emits Product JSON-LD without an Offer. An Offer (price + InStock) is
+  emitted only with a confirmed price AND `lastVerifiedAt`.
+- `description` splits into paragraphs on blank lines (`\n\n`).
 - `gh`: the GraphQL API is blocked here; use `gh api repos/medboune/zur/...` (REST).
 
 ## 7. Current infrastructure state (verify before acting — it may have changed)
@@ -173,8 +178,8 @@ routes live under `src/app/api`, static assets are served from
 - The registrant contact email must be verified (ICANN) or Cloudflare
   suspends the domain — check the Registrations page if it shows
   "Email Verification Required". Registrar lock on, WHOIS redaction on.
-  DNSSEC enabled from the registrar page on 2026-12-11 (was "Pending";
-  Cloudflare publishes the DS record itself — confirm it shows Active).
+  DNSSEC enabled from the registrar page on 2026-12-11; verified fully
+  validated on 2026-12-19 (DS alg 13 at .com, `delv` "fully validated").
 - Mailbox: Zoho Mail (US) for `info@zuronix.com`. SPF
   `include:zohomail.com ~all`; DKIM selector `zuronix` (2048-bit); DMARC
   `p=quarantine` with Cloudflare DMARC reporting (no report received yet as
@@ -188,7 +193,11 @@ routes live under `src/app/api`, static assets are served from
   loads its logo from `https://zuronix.com/email/zuronix-mark.png`.
 - Site notification email (Resend) still uses the sender
   `onboarding@resend.dev`; zuronix.com is not verified in Resend; customer
-  auto-acknowledgement is off.
+  auto-acknowledgement is off. **Notifications do not arrive:** an internal
+  TEST request on 2026-12-19 was saved in D1 (`Lead`) but no email reached
+  Zoho (all folders checked). Until fixed, check `/admin` for site requests.
+  Changing email/DNS needs the owner's OK. Nearly all buyer inquiries arrive
+  by direct email to info@.
 - Gmail blue checkmark (BIMI + VMC) needs a registered trademark; a CMC needs
   the logo in public use for 12 months. Not feasible yet — do not fake it.
 
@@ -213,6 +222,11 @@ routes live under `src/app/api`, static assets are served from
   invented statistics, testimonials, certifications, warehouses or stock.
   Condition claims must say who tested what; representative photos must be
   labelled as such. Keep `SHOW_SAMPLE_LISTINGS` off in production.
+- **Direct seller voice** (owner, 2026-12-19): Zuronix is presented as the
+  seller ("Buy directly from Zuronix", button "Get Pricing & Lead Time",
+  info@zuronix.com visible on mobile). Public text never mentions suppliers,
+  dealers or sourcing channels, and never shows unconfirmed stock, quantity
+  or price. Verification notes stay in the owner's private records.
 - Never put secrets or private data in the repo, logs, commit messages or
   URLs. Dates in D1 are stored as ISO text.
 - Verify every change on the live site before saying it is done.

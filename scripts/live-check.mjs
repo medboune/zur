@@ -1,223 +1,41 @@
-// Live check (Phase 3): quote links on every listing, illustrations, catalog order,
-// pagination, search/filters, canonical, JSON-LD, sitemap, crawler access.
-// BASE=https://zuronix.com (default). SHOTS=1 prints base64 screenshots to the log.
-import { chromium } from "playwright";
-
-const BASE = process.env.BASE || "https://zuronix.com";
-const EXP = [{"id": 1, "slug": "nvidia-h100-80gb-pcie", "ref": "ZX-9BVK1Q", "name": "NVIDIA H100 80GB PCIe", "href": "/request-equipment?ref=ZX-9BVK1Q&model=NVIDIA%20H100%2080GB%20PCIe", "image": "/media/equipment/nvidia-h100-80gb-pcie-mwfxv2rzrungh6.png", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 2, "slug": "nvidia-a100-80gb-pcie", "ref": "ZX-BZFMT4", "name": "NVIDIA A100 80GB PCIe", "href": "/request-equipment?ref=ZX-BZFMT4&model=NVIDIA%20A100%2080GB%20PCIe", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 3, "slug": "nvidia-l40s-48gb", "ref": "ZX-ER7ZNM", "name": "NVIDIA L40S 48GB", "href": "/request-equipment?ref=ZX-ER7ZNM&model=NVIDIA%20L40S%2048GB", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 4, "slug": "dell-poweredge-xe9680-8x-h100-sxm", "ref": "ZX-HN7S6N", "name": "Dell PowerEdge XE9680 (8x H100 SXM)", "href": "/request-equipment?ref=ZX-HN7S6N&model=Dell%20PowerEdge%20XE9680%20(8x%20H100%20SXM)", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Dell", "category": "AI / GPU servers"}, {"id": 5, "slug": "supermicro-sys-420gp-tnar-hgx-a100-8x80gb", "ref": "ZX-1K0415", "name": "Supermicro SYS-420GP-TNAR (HGX A100 8x80GB)", "href": "/request-equipment?ref=ZX-1K0415&model=Supermicro%20SYS-420GP-TNAR%20(HGX%20A100%208x80GB)", "image": "/media/equipment/supermicro-sys-420gp-tnar-hgx-a100-8x80gb-mwfxv57g0l9sgr.png", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 6, "slug": "dell-poweredge-r760", "ref": "ZX-WE9J1K", "name": "Dell PowerEdge R760", "href": "/request-equipment?ref=ZX-WE9J1K&model=Dell%20PowerEdge%20R760", "image": "/media/equipment/dell-poweredge-r760-mwfxv67jrps03n.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Dell", "category": "Rack servers"}, {"id": 7, "slug": "hpe-proliant-dl380-gen10-plus", "ref": "ZX-V3566A", "name": "HPE ProLiant DL380 Gen10 Plus", "href": "/request-equipment?ref=ZX-V3566A&model=HPE%20ProLiant%20DL380%20Gen10%20Plus", "image": "/media/equipment/hpe-proliant-dl380-gen10-plus-mwfxv78aloovxk.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "HPE", "category": "Rack servers"}, {"id": 8, "slug": "nvidia-quantum-2-qm9700-ndr-infiniband-switch", "ref": "ZX-346GQB", "name": "NVIDIA Quantum-2 QM9700 NDR InfiniBand switch", "href": "/request-equipment?ref=ZX-346GQB&model=NVIDIA%20Quantum-2%20QM9700%20NDR%20InfiniBand%20switch", "image": "/images/sample-switch.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "Networking — InfiniBand"}, {"id": 9, "slug": "nvidia-connectx-7-400g-ndr-adapter", "ref": "ZX-GS99XG", "name": "NVIDIA ConnectX-7 400G NDR adapter", "href": "/request-equipment?ref=ZX-GS99XG&model=NVIDIA%20ConnectX-7%20400G%20NDR%20adapter", "image": "/media/equipment/nvidia-connectx-7-400g-ndr-adapter-mwfxv871xysqph.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "Networking — adapters"}, {"id": 10, "slug": "cisco-nexus-93180yc-fx", "ref": "ZX-24E2W1", "name": "Cisco Nexus 93180YC-FX", "href": "/request-equipment?ref=ZX-24E2W1&model=Cisco%20Nexus%2093180YC-FX", "image": "/media/equipment/cisco-nexus-93180yc-fx-mwfxv8x97kzwkl.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Cisco", "category": "Networking — Ethernet"}, {"id": 11, "slug": "samsung-64gb-ddr5-4800-rdimm", "ref": "ZX-YH8N61", "name": "Samsung 64GB DDR5-4800 RDIMM", "href": "/request-equipment?ref=ZX-YH8N61&model=Samsung%2064GB%20DDR5-4800%20RDIMM", "image": "/media/equipment/samsung-64gb-ddr5-4800-rdimm-mwfxv9p3s7s9fq.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Samsung", "category": "Server memory"}, {"id": 12, "slug": "disco-dad3350", "ref": "ZX-DZNY3R", "name": "DISCO DAD3350", "href": "/request-equipment?ref=ZX-DZNY3R&model=DISCO%20DAD3350", "image": "/images/sample-dicing.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "DISCO", "category": "Dicing & grinding"}, {"id": 13, "slug": "disco-dfd6362", "ref": "ZX-N0ZEDE", "name": "DISCO DFD6362", "href": "/request-equipment?ref=ZX-N0ZEDE&model=DISCO%20DFD6362", "image": "/images/sample-dicing.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "DISCO", "category": "Dicing & grinding"}, {"id": 14, "slug": "kulicke-soffa-iconn-procu", "ref": "ZX-Y7HZ5G", "name": "Kulicke & Soffa IConn ProCu", "href": "/request-equipment?ref=ZX-Y7HZ5G&model=Kulicke%20%26%20Soffa%20IConn%20ProCu", "image": "/images/sample-diebonder.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Kulicke & Soffa", "category": "Wire bonding"}, {"id": 15, "slug": "asmpt-ad838", "ref": "ZX-DEHCSP", "name": "ASMPT AD838", "href": "/request-equipment?ref=ZX-DEHCSP&model=ASMPT%20AD838", "image": "/images/sample-diebonder.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "ASMPT", "category": "Die attach"}, {"id": 16, "slug": "tel-tokyo-electron-p-12xln", "ref": "ZX-8W1NSA", "name": "TEL (Tokyo Electron) P-12XLn+", "href": "/request-equipment?ref=ZX-8W1NSA&model=TEL%20(Tokyo%20Electron)%20P-12XLn%2B", "image": "/media/equipment/tel-tokyo-electron-p-12xln-mwfxvancg3agps.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "TEL (Tokyo Electron)", "category": "Wafer probers"}, {"id": 17, "slug": "accretech-tsk-uf3000ex", "ref": "ZX-8578CX", "name": "Accretech (TSK) UF3000EX", "href": "/request-equipment?ref=ZX-8578CX&model=Accretech%20(TSK)%20UF3000EX", "image": "/media/equipment/accretech-tsk-uf3000ex-mwfxvbc1le3jdu.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Accretech (TSK)", "category": "Wafer probers"}, {"id": 18, "slug": "teradyne-j750", "ref": "ZX-KN7HAH", "name": "Teradyne J750", "href": "/request-equipment?ref=ZX-KN7HAH&model=Teradyne%20J750", "image": "/images/sector-semiconductor.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Teradyne", "category": "ATE / final test"}, {"id": 19, "slug": "advantest-v93000", "ref": "ZX-CWBDNY", "name": "Advantest V93000", "href": "/request-equipment?ref=ZX-CWBDNY&model=Advantest%20V93000", "image": "/images/sector-semiconductor.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Advantest", "category": "ATE / final test"}, {"id": 20, "slug": "kla-surfscan-sp2", "ref": "ZX-2R376B", "name": "KLA Surfscan SP2", "href": "/request-equipment?ref=ZX-2R376B&model=KLA%20Surfscan%20SP2", "image": "/images/sector-semiconductor.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "KLA", "category": "Metrology & inspection"}, {"id": 21, "slug": "haas-vf-2ss", "ref": "ZX-35C73G", "name": "Haas VF-2SS", "href": "/request-equipment?ref=ZX-35C73G&model=Haas%20VF-2SS", "image": "/images/sample-vmc.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Haas", "category": "CNC machining centers"}, {"id": 22, "slug": "haas-st-20y", "ref": "ZX-7JW98E", "name": "Haas ST-20Y", "href": "/request-equipment?ref=ZX-7JW98E&model=Haas%20ST-20Y", "image": "/media/equipment/haas-st-20y-mwfxvly1u8zmc9.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Haas", "category": "CNC lathes"}, {"id": 23, "slug": "fanuc-robodrill-d21mib5", "ref": "ZX-QZWAAV", "name": "FANUC Robodrill α-D21MiB5", "href": "/request-equipment?ref=ZX-QZWAAV&model=FANUC%20Robodrill%20%CE%B1-D21MiB5", "image": "/media/equipment/fanuc-robodrill-d21mib5-mwfxvmulhtz122.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "FANUC", "category": "CNC machining centers"}, {"id": 24, "slug": "fanuc-r-2000ic-165f", "ref": "ZX-QQV50Y", "name": "FANUC R-2000iC/165F", "href": "/request-equipment?ref=ZX-QQV50Y&model=FANUC%20R-2000iC%2F165F", "image": "/media/equipment/fanuc-r-2000ic-165f-mwfxvnvxziw867.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "FANUC", "category": "Industrial robots"}, {"id": 25, "slug": "universal-robots-ur10e", "ref": "ZX-DCQC7H", "name": "Universal Robots UR10e", "href": "/request-equipment?ref=ZX-DCQC7H&model=Universal%20Robots%20UR10e", "image": "/media/equipment/universal-robots-ur10e-mwfxvoya5h9582.png", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Universal Robots", "category": "Collaborative robots"}, {"id": 26, "slug": "caterpillar-3516c-2-000-kw-diesel-generator-set", "ref": "ZX-XSMXG5", "name": "Caterpillar 3516C 2,000 kW diesel generator set", "href": "/request-equipment?ref=ZX-XSMXG5&model=Caterpillar%203516C%202%2C000%20kW%20diesel%20generator%20set", "image": "/media/equipment/caterpillar-3516c-2-000-kw-diesel-generator-set-mwfxvq0tx628yz.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Caterpillar", "category": "Power generation"}, {"id": 27, "slug": "pad-mount-transformer-2-500-kva-12-47-kv-480y-277-v", "ref": "ZX-NYYA64", "name": "Pad-mount transformer 2,500 kVA 12.47 kV – 480Y/277 V", "href": "/request-equipment?ref=ZX-NYYA64&model=Pad-mount%20transformer%202%2C500%20kVA%2012.47%20kV%20%E2%80%93%20480Y%2F277%20V", "image": "/media/equipment/pad-mount-transformer-2-500-kva-12-47-kv-480y-277-v-mwfxvqs3b23iqo.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Pad-mount transformer", "category": "Power distribution"}, {"id": 28, "slug": "trumpf-trulaser-3030-fiber-6-kw", "ref": "ZX-2YRX72", "name": "Trumpf TruLaser 3030 fiber 6 kW", "href": "/request-equipment?ref=ZX-2YRX72&model=Trumpf%20TruLaser%203030%20fiber%206%20kW", "image": "/media/equipment/trumpf-trulaser-3030-fiber-6-kw-mwfxvrnt9nqxrr.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Trumpf", "category": "Laser cutting"}, {"id": 30, "slug": "dmg-mori-nlx-2500-700", "ref": "ZX-DW1YFC", "name": "DMG MORI NLX 2500/700", "href": "/request-equipment?ref=ZX-DW1YFC&model=DMG%20MORI%20NLX%202500%2F700", "image": "/media/equipment/dmg-mori-nlx-2500-700-mwfxvtdrae3sjj.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "DMG MORI", "category": "CNC lathes"}, {"id": 31, "slug": "nvidia-h200-nvl-141gb-pcie", "ref": "ZX-AEF3MM", "name": "NVIDIA H200 NVL 141GB PCIe", "href": "/request-equipment?ref=ZX-AEF3MM&model=NVIDIA%20H200%20NVL%20141GB%20PCIe", "image": "/images/eq-nvidia-h200-nvl-141gb-pcie.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 32, "slug": "supermicro-as-8125gs-tnhr-hgx-h100", "ref": "ZX-TF5NHT", "name": "Supermicro AS-8125GS-TNHR (HGX H100 8-GPU)", "href": "/request-equipment?ref=ZX-TF5NHT&model=Supermicro%20AS-8125GS-TNHR%20(HGX%20H100%208-GPU)", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 33, "slug": "nvidia-mma4z00-ns-800g-osfp-transceiver", "ref": "ZX-KTJHZA", "name": "NVIDIA MMA4Z00-NS 800G twin-port OSFP transceiver", "href": "/request-equipment?ref=ZX-KTJHZA&model=NVIDIA%20MMA4Z00-NS%20800G%20twin-port%20OSFP%20transceiver", "image": "/images/eq-nvidia-mma4z00-ns-800g-osfp.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "Networking — optics"}, {"id": 34, "slug": "solidigm-d5-p5336-61-44tb-u2", "ref": "ZX-P9VB08", "name": "Solidigm D5-P5336 61.44TB U.2 NVMe SSD", "href": "/request-equipment?ref=ZX-P9VB08&model=Solidigm%20D5-P5336%2061.44TB%20U.2%20NVMe%20SSD", "image": "/images/eq-solidigm-d5-p5336-61tb.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Solidigm", "category": "Storage — NVMe SSD"}, {"id": 35, "slug": "seagate-exos-x24-24tb-st24000nm002h", "ref": "ZX-AVD946", "name": "Seagate Exos X24 24TB SATA", "href": "/request-equipment?ref=ZX-AVD946&model=Seagate%20Exos%20X24%2024TB%20SATA", "image": "/images/eq-seagate-exos-x24-24tb.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Seagate", "category": "Storage — HDD"}, {"id": 36, "slug": "seagate-exos-28tb-recertified-st28000nm000c", "ref": "ZX-B91YMR", "name": "Seagate Exos 28TB (factory recertified)", "href": "/request-equipment?ref=ZX-B91YMR&model=Seagate%20Exos%2028TB%20(factory%20recertified)", "image": "/images/eq-seagate-exos-28tb-recertified.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Seagate", "category": "Storage — HDD"}, {"id": 37, "slug": "sk-hynix-128gb-ddr5-4800-rdimm", "ref": "ZX-R1SJSP", "name": "SK hynix 128GB DDR5-4800 RDIMM", "href": "/request-equipment?ref=ZX-R1SJSP&model=SK%20hynix%20128GB%20DDR5-4800%20RDIMM", "image": "/images/eq-sk-hynix-128gb-ddr5-rdimm.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "SK hynix", "category": "Server memory"}, {"id": 38, "slug": "hpe-proliant-dl360-gen10", "ref": "ZX-N2M4AJ", "name": "HPE ProLiant DL360 Gen10", "href": "/request-equipment?ref=ZX-N2M4AJ&model=HPE%20ProLiant%20DL360%20Gen10", "image": "/images/eq-hpe-proliant-dl360-gen10.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "HPE", "category": "Rack servers"}, {"id": 39, "slug": "nvidia-dgx-spark-gb10-128gb", "ref": "ZX-5MXEKJ", "name": "NVIDIA DGX Spark (GB10, 128GB)", "href": "/request-equipment?ref=ZX-5MXEKJ&model=NVIDIA%20DGX%20Spark%20(GB10%2C%20128GB)", "image": "/images/eq-nvidia-dgx-spark.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI workstations (GPU)"}, {"id": 40, "slug": "siemens-s7-300-cpu-315-2-pn-dp-6es7315-2eh14-0ab0", "ref": "ZX-VGRS9X", "name": "Siemens SIMATIC S7-300 CPU 315-2 PN/DP", "href": "/request-equipment?ref=ZX-VGRS9X&model=Siemens%20SIMATIC%20S7-300%20CPU%20315-2%20PN%2FDP", "image": "/images/eq-siemens-s7-300-cpu-315-2-pn-dp.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Siemens", "category": "PLCs & automation"}, {"id": 41, "slug": "siemens-s7-1200-cpu-1214c-6es7214-1ag40-0xb0", "ref": "ZX-EW3TK1", "name": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC", "href": "/request-equipment?ref=ZX-EW3TK1&model=Siemens%20SIMATIC%20S7-1200%20CPU%201214C%20DC%2FDC%2FDC", "image": "/images/eq-siemens-s7-1200-cpu-1214c.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Siemens", "category": "PLCs & automation"}, {"id": 42, "slug": "siemens-s7-1500-cpu-1515-2-pn-6es7515-2am02-0ab0", "ref": "ZX-Y6Z1RC", "name": "Siemens SIMATIC S7-1500 CPU 1515-2 PN", "href": "/request-equipment?ref=ZX-Y6Z1RC&model=Siemens%20SIMATIC%20S7-1500%20CPU%201515-2%20PN", "image": "/images/eq-siemens-s7-1500-cpu-1515-2-pn.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Siemens", "category": "PLCs & automation"}, {"id": 43, "slug": "siemens-cp-343-1-6gk7343-1ex30-0xe0", "ref": "ZX-G0RMKK", "name": "Siemens SIMATIC NET CP 343-1 Ethernet module", "href": "/request-equipment?ref=ZX-G0RMKK&model=Siemens%20SIMATIC%20NET%20CP%20343-1%20Ethernet%20module", "image": "/images/eq-siemens-cp-343-1.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Siemens", "category": "PLCs & automation"}, {"id": 44, "slug": "siemens-ktp700-basic-pn-6av2123-2gb03-0ax0", "ref": "ZX-ZRE4CH", "name": "Siemens SIMATIC HMI KTP700 Basic PN", "href": "/request-equipment?ref=ZX-ZRE4CH&model=Siemens%20SIMATIC%20HMI%20KTP700%20Basic%20PN", "image": "/images/eq-siemens-ktp700-basic.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "Siemens", "category": "PLCs & automation — HMI"}, {"id": 45, "slug": "fanuc-lr-mate-200id-r-30ib-mate", "ref": "ZX-EM5VBN", "name": "FANUC LR Mate 200iD with R-30iB Mate controller", "href": "/request-equipment?ref=ZX-EM5VBN&model=FANUC%20LR%20Mate%20200iD%20with%20R-30iB%20Mate%20controller", "image": "/images/eq-fanuc-lr-mate-200id.jpg", "rfq": false, "sector": "INDUSTRIAL", "manufacturer": "FANUC", "category": "Industrial robots"}, {"id": 46, "slug": "keithley-2400-sourcemeter", "ref": "ZX-G1AH0S", "name": "Keithley 2400 SourceMeter (SMU)", "href": "/request-equipment?ref=ZX-G1AH0S&model=Keithley%202400%20SourceMeter%20(SMU)", "image": "/images/eq-keithley-2400-sourcemeter.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Keithley", "category": "Test & measurement — SMU"}, {"id": 47, "slug": "cascade-microtech-summit-11000-probe-station", "ref": "ZX-S7E3DD", "name": "Cascade Microtech (FormFactor) Summit 11000 probe station", "href": "/request-equipment?ref=ZX-S7E3DD&model=Cascade%20Microtech%20(FormFactor)%20Summit%2011000%20probe%20station", "image": "/images/eq-cascade-microtech-summit-11000.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Cascade Microtech (FormFactor)", "category": "Wafer probers"}, {"id": 48, "slug": "pfeiffer-hipace-300-turbopump", "ref": "ZX-C9PC30", "name": "Pfeiffer Vacuum HiPace 300 turbopump", "href": "/request-equipment?ref=ZX-C9PC30&model=Pfeiffer%20Vacuum%20HiPace%20300%20turbopump", "image": "/images/eq-pfeiffer-hipace-300.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Pfeiffer Vacuum", "category": "Vacuum — turbopumps"}, {"id": 49, "slug": "edwards-next300d-turbopump", "ref": "ZX-CB1EP0", "name": "Edwards nEXT300D turbopump", "href": "/request-equipment?ref=ZX-CB1EP0&model=Edwards%20nEXT300D%20turbopump", "image": "/images/eq-edwards-next300d.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Edwards", "category": "Vacuum — turbopumps"}, {"id": 50, "slug": "tektronix-mso64b-6-series-b", "ref": "ZX-582DA9", "name": "Tektronix MSO64B 6 Series B mixed signal oscilloscope", "href": "/request-equipment?ref=ZX-582DA9&model=Tektronix%20MSO64B%206%20Series%20B%20mixed%20signal%20oscilloscope", "image": "/images/eq-tektronix-mso64b.jpg", "rfq": false, "sector": "SEMICONDUCTOR", "manufacturer": "Tektronix", "category": "Test & measurement — oscilloscopes"}, {"id": 51, "slug": "nvidia-h100-80gb-sxm5", "ref": "ZX-TV5R9W", "name": "NVIDIA H100 80GB SXM5", "href": "/request-equipment?ref=ZX-TV5R9W&model=NVIDIA%20H100%2080GB%20SXM5", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 52, "slug": "nvidia-h200-141gb-sxm5", "ref": "ZX-H9AKZE", "name": "NVIDIA H200 141GB SXM5", "href": "/request-equipment?ref=ZX-H9AKZE&model=NVIDIA%20H200%20141GB%20SXM5", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 53, "slug": "nvidia-hgx-h200-8-gpu-baseboard-935-24287-0040-000", "ref": "ZX-T8B9AG", "name": "NVIDIA HGX H200 8-GPU Baseboard", "href": "/request-equipment?ref=ZX-T8B9AG&model=NVIDIA%20HGX%20H200%208-GPU%20Baseboard", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 54, "slug": "supermicro-sys-821ge-tnhr-hgx-h100-h200", "ref": "ZX-531GQJ", "name": "Supermicro SYS-821GE-TNHR (HGX H100/H200 8-GPU)", "href": "/request-equipment?ref=ZX-531GQJ&model=Supermicro%20SYS-821GE-TNHR%20(HGX%20H100%2FH200%208-GPU)", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 55, "slug": "hpe-cray-xd670-hgx-h100-h200-8-gpu", "ref": "ZX-8ZX9FF", "name": "HPE Cray XD670 (HGX H100/H200 8-GPU)", "href": "/request-equipment?ref=ZX-8ZX9FF&model=HPE%20Cray%20XD670%20(HGX%20H100%2FH200%208-GPU)", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "HPE", "category": "AI / GPU servers"}, {"id": 56, "slug": "amd-instinct-mi355x-288gb-oam", "ref": "ZX-8SNSWT", "name": "AMD Instinct MI355X 288GB OAM", "href": "/request-equipment?ref=ZX-8SNSWT&model=AMD%20Instinct%20MI355X%20288GB%20OAM", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "AMD", "category": "AI accelerators (GPU)"}, {"id": 57, "slug": "amd-instinct-mi350x-288gb-oam", "ref": "ZX-SZHN86", "name": "AMD Instinct MI350X 288GB OAM", "href": "/request-equipment?ref=ZX-SZHN86&model=AMD%20Instinct%20MI350X%20288GB%20OAM", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "AMD", "category": "AI accelerators (GPU)"}, {"id": 58, "slug": "supermicro-as-8126gs-tnmr-amd-instinct-mi350x-8-gpu", "ref": "ZX-WJSMFG", "name": "Supermicro AS-8126GS-TNMR (AMD Instinct MI350X 8-GPU)", "href": "/request-equipment?ref=ZX-WJSMFG&model=Supermicro%20AS-8126GS-TNMR%20(AMD%20Instinct%20MI350X%208-GPU)", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 59, "slug": "supermicro-as-a126gs-tnmr-amd-instinct-mi355x-8-gpu", "ref": "ZX-F1FX06", "name": "Supermicro AS-A126GS-TNMR (AMD Instinct MI355X 8-GPU)", "href": "/request-equipment?ref=ZX-F1FX06&model=Supermicro%20AS-A126GS-TNMR%20(AMD%20Instinct%20MI355X%208-GPU)", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 60, "slug": "supermicro-as-4124go-nart-plus-hgx-a100-8-gpu", "ref": "ZX-ZE8BPB", "name": "Supermicro AS-4124GO-NART+ (HGX A100 8-GPU)", "href": "/request-equipment?ref=ZX-ZE8BPB&model=Supermicro%20AS-4124GO-NART%2B%20(HGX%20A100%208-GPU)", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 61, "slug": "dell-poweredge-xe8545-4x-a100-sxm4", "ref": "ZX-TJ5245", "name": "Dell PowerEdge XE8545 (4x A100 SXM4)", "href": "/request-equipment?ref=ZX-TJ5245&model=Dell%20PowerEdge%20XE8545%20(4x%20A100%20SXM4)", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Dell", "category": "AI / GPU servers"}, {"id": 62, "slug": "nvidia-h100-nvl-94gb-pcie-900-21010-0020-000", "ref": "ZX-E3D87H", "name": "NVIDIA H100 NVL 94GB PCIe", "href": "/request-equipment?ref=ZX-E3D87H&model=NVIDIA%20H100%20NVL%2094GB%20PCIe", "image": "/media/equipment/nvidia-h100-80gb-pcie-mwfxv2rzrungh6.png", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 63, "slug": "nvidia-rtx-pro-6000-blackwell-server-edition-900-2g153-0000-000", "ref": "ZX-D4QMTA", "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB", "href": "/request-equipment?ref=ZX-D4QMTA&model=NVIDIA%20RTX%20PRO%206000%20Blackwell%20Server%20Edition%2096GB", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 64, "slug": "nvidia-hgx-b200-8-gpu-180gb", "ref": "ZX-ZZ4PF6", "name": "NVIDIA HGX B200 8-GPU (180GB per GPU)", "href": "/request-equipment?ref=ZX-ZZ4PF6&model=NVIDIA%20HGX%20B200%208-GPU%20(180GB%20per%20GPU)", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "NVIDIA", "category": "AI accelerators (GPU)"}, {"id": 65, "slug": "supermicro-sys-a21ge-nbrt-hgx-b200-8-gpu", "ref": "ZX-RWNFFV", "name": "Supermicro SYS-A21GE-NBRT (HGX B200 8-GPU)", "href": "/request-equipment?ref=ZX-RWNFFV&model=Supermicro%20SYS-A21GE-NBRT%20(HGX%20B200%208-GPU)", "image": "/media/equipment/dell-poweredge-xe9680-8x-h100-sxm-mwfxv3yb7iz93d.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Supermicro", "category": "AI / GPU servers"}, {"id": 66, "slug": "wd-ultrastar-dc-hc580-24tb-sata-wuh722424ale6l4", "ref": "ZX-YBBNST", "name": "Western Digital Ultrastar DC HC580 24TB SATA", "href": "/request-equipment?ref=ZX-YBBNST&model=Western%20Digital%20Ultrastar%20DC%20HC580%2024TB%20SATA", "image": "/images/sector-datacenter.jpg", "rfq": false, "sector": "DATACENTER", "manufacturer": "Western Digital", "category": "Storage — HDD"}, {"id": 67, "slug": "dell-p2r3r-hba330-mini-mono", "ref": "ZX-T4K80R", "name": "Dell P2R3R HBA330 Mini Mono SAS Host Bus Adapter", "href": "/request-equipment?ref=ZX-T4K80R&model=Dell%20P2R3R%20HBA330%20Mini%20Mono%20SAS%20Host%20Bus%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Dell", "category": "Storage controllers for rack servers"}, {"id": 68, "slug": "dxd9h-compatible-2-5-inch-drive-tray-r640-r740", "ref": "ZX-YKYD7R", "name": "DXD9H Compatible 2.5-inch Drive Tray for PowerEdge R640 and R740", "href": "/request-equipment?ref=ZX-YKYD7R&model=DXD9H%20Compatible%202.5-inch%20Drive%20Tray%20for%20PowerEdge%20R640%20and%20R740", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Drive trays & adapters for rack servers"}, {"id": 69, "slug": "9w8c4-compatible-2-5-to-3-5-drive-tray-adapter", "ref": "ZX-A914MM", "name": "9W8C4 Compatible 2.5-inch Drive to 3.5-inch Tray Adapter", "href": "/request-equipment?ref=ZX-A914MM&model=9W8C4%20Compatible%202.5-inch%20Drive%20to%203.5-inch%20Tray%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Drive trays & adapters for rack servers"}, {"id": 70, "slug": "x7k8w-compatible-3-5-inch-drive-tray-r740-r740xd", "ref": "ZX-JSNVQD", "name": "X7K8W Compatible 3.5-inch Drive Tray for PowerEdge R740 and R740xd", "href": "/request-equipment?ref=ZX-JSNVQD&model=X7K8W%20Compatible%203.5-inch%20Drive%20Tray%20for%20PowerEdge%20R740%20and%20R740xd", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Drive trays & adapters for rack servers"}, {"id": 71, "slug": "sfp-10g-lr-compatible-1310nm-10km", "ref": "ZX-0J2MJH", "name": "Cisco SFP-10G-LR Compatible 10GBASE-LR SFP+ Transceiver", "href": "/request-equipment?ref=ZX-0J2MJH&model=Cisco%20SFP-10G-LR%20Compatible%2010GBASE-LR%20SFP%2B%20Transceiver", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Networking — optics"}, {"id": 72, "slug": "651687-001-2-5-smart-carrier-gen8-gen9", "ref": "ZX-MVGTTC", "name": "HPE 651687-001 2.5-inch Smart Carrier for ProLiant Gen8 and Gen9", "href": "/request-equipment?ref=ZX-MVGTTC&model=HPE%20651687-001%202.5-inch%20Smart%20Carrier%20for%20ProLiant%20Gen8%20and%20Gen9", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "HPE", "category": "Drive trays & adapters for rack servers"}, {"id": 73, "slug": "intel-x520-da2-dual-port-10gbe-sfp-plus", "ref": "ZX-5ZDPH4", "name": "Intel X520-DA2 Dual-Port 10GbE SFP+ Server Adapter", "href": "/request-equipment?ref=ZX-5ZDPH4&model=Intel%20X520-DA2%20Dual-Port%2010GbE%20SFP%2B%20Server%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Intel", "category": "Networking — adapters"}, {"id": 74, "slug": "broadcom-9400-16i-tri-mode-hba", "ref": "ZX-AR0WS5", "name": "Broadcom 9400-16i Tri-Mode Host Bus Adapter", "href": "/request-equipment?ref=ZX-AR0WS5&model=Broadcom%209400-16i%20Tri-Mode%20Host%20Bus%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Broadcom", "category": "Storage controllers for rack servers"}, {"id": 75, "slug": "intel-i350-t4v2-quad-port-gigabit-rj45", "ref": "ZX-6SST1C", "name": "Intel I350-T4V2 Four-Port Gigabit Ethernet Server Adapter", "href": "/request-equipment?ref=ZX-6SST1C&model=Intel%20I350-T4V2%20Four-Port%20Gigabit%20Ethernet%20Server%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Intel", "category": "Networking — adapters"}, {"id": 76, "slug": "sfp-10g-sr-compatible-850nm-om3", "ref": "ZX-D0ZMTY", "name": "Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+ Transceiver", "href": "/request-equipment?ref=ZX-D0ZMTY&model=Cisco%20SFP-10G-SR%20Compatible%2010GBASE-SR%20SFP%2B%20Transceiver", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Networking — optics"}, {"id": 77, "slug": "dell-kmccd-perc-h730-mini-mono", "ref": "ZX-HWSEF2", "name": "Dell KMCCD PERC H730 Mini Mono RAID Controller", "href": "/request-equipment?ref=ZX-HWSEF2&model=Dell%20KMCCD%20PERC%20H730%20Mini%20Mono%20RAID%20Controller", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Dell", "category": "Storage controllers for rack servers"}, {"id": 78, "slug": "lc-mu-1-25mm-fiber-cleaner-pen", "ref": "ZX-KMGRK5", "name": "LC/MU 1.25 mm Fiber Optic Connector Cleaner Pen", "href": "/request-equipment?ref=ZX-KMGRK5&model=LC%2FMU%201.25%20mm%20Fiber%20Optic%20Connector%20Cleaner%20Pen", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Networking — fiber cleaning"}, {"id": 79, "slug": "sfp-h10gb-cu1m-compatible-1m-passive-dac", "ref": "ZX-W3PKWB", "name": "Cisco SFP-H10GB-CU1M Compatible 1 m Passive SFP+ DAC", "href": "/request-equipment?ref=ZX-W3PKWB&model=Cisco%20SFP-H10GB-CU1M%20Compatible%201%20m%20Passive%20SFP%2B%20DAC", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Networking — cables"}, {"id": 80, "slug": "sff-8643-to-4-sata-forward-1m", "ref": "ZX-M9KYNY", "name": "SFF-8643 to 4 SATA Forward Breakout Cable, 1 m", "href": "/request-equipment?ref=ZX-M9KYNY&model=SFF-8643%20to%204%20SATA%20Forward%20Breakout%20Cable%2C%201%20m", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Storage cables for rack servers"}, {"id": 81, "slug": "sff-8087-to-4-sata-forward-1m", "ref": "ZX-3T7MAA", "name": "SFF-8087 to 4 SATA Forward Breakout Cable, 1 m", "href": "/request-equipment?ref=ZX-3T7MAA&model=SFF-8087%20to%204%20SATA%20Forward%20Breakout%20Cable%2C%201%20m", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Storage cables for rack servers"}, {"id": 82, "slug": "hpe-656244-001-530sfp-plus-dual-10gbe", "ref": "ZX-SYRZC7", "name": "HPE 656244-001 530SFP+ Dual-Port 10GbE PCIe Adapter", "href": "/request-equipment?ref=ZX-SYRZC7&model=HPE%20656244-001%20530SFP%2B%20Dual-Port%2010GbE%20PCIe%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "HPE", "category": "Networking — adapters"}, {"id": 83, "slug": "lsi-sas-9300-16i-16-port-hba", "ref": "ZX-7ZA3B6", "name": "Broadcom LSI SAS 9300-16i 16-Port Internal Host Bus Adapter", "href": "/request-equipment?ref=ZX-7ZA3B6&model=Broadcom%20LSI%20SAS%209300-16i%2016-Port%20Internal%20Host%20Bus%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Broadcom", "category": "Storage controllers for rack servers"}, {"id": 84, "slug": "sfp-25g-sr-s-compatible-850nm-sfp28", "ref": "ZX-1BB893", "name": "Cisco SFP-25G-SR-S Compatible 25GBASE-SR SFP28 Transceiver", "href": "/request-equipment?ref=ZX-1BB893&model=Cisco%20SFP-25G-SR-S%20Compatible%2025GBASE-SR%20SFP28%20Transceiver", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "", "category": "Networking — optics"}, {"id": 85, "slug": "intel-x710-da2-dual-port-10gbe-sfp-plus", "ref": "ZX-0SBZ3C", "name": "Intel X710-DA2 Dual-Port 10GbE SFP+ Network Adapter", "href": "/request-equipment?ref=ZX-0SBZ3C&model=Intel%20X710-DA2%20Dual-Port%2010GbE%20SFP%2B%20Network%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Intel", "category": "Networking — adapters"}, {"id": 86, "slug": "mcx4121a-acat-connectx-4-lx-dual-25gbe", "ref": "ZX-XTYYFJ", "name": "Mellanox MCX4121A-ACAT ConnectX-4 Lx Dual-Port 25GbE Adapter", "href": "/request-equipment?ref=ZX-XTYYFJ&model=Mellanox%20MCX4121A-ACAT%20ConnectX-4%20Lx%20Dual-Port%2025GbE%20Adapter", "image": null, "rfq": true, "sector": "DATACENTER", "manufacturer": "Mellanox", "category": "Networking — adapters"}];
-const NEW = [{"slug": "dell-p2r3r-hba330-mini-mono", "lk": ["P2R3R", "0P2R3R"], "short": "Dell P2R3R HBA330"}, {"slug": "dxd9h-compatible-2-5-inch-drive-tray-r640-r740", "lk": ["DXD9H", "0DXD9H"], "short": "DXD9H Compatible 2.5-inch"}, {"slug": "9w8c4-compatible-2-5-to-3-5-drive-tray-adapter", "lk": ["9W8C4", "09W8C4"], "short": "9W8C4 Compatible 2.5-inch"}, {"slug": "x7k8w-compatible-3-5-inch-drive-tray-r740-r740xd", "lk": ["X7K8W", "0X7K8W"], "short": "X7K8W Compatible 3.5-inch"}, {"slug": "sfp-10g-lr-compatible-1310nm-10km", "lk": ["SFP-10G-LR", "10GBASE-LR"], "short": "Cisco SFP-10G-LR Compatible"}, {"slug": "651687-001-2-5-smart-carrier-gen8-gen9", "lk": ["651687-001", "651687001"], "short": "HPE 651687-001 2.5-inch"}, {"slug": "intel-x520-da2-dual-port-10gbe-sfp-plus", "lk": ["X520-DA2", "X520DA2"], "short": "Intel X520-DA2 Dual-Port"}, {"slug": "broadcom-9400-16i-tri-mode-hba", "lk": ["9400-16i", "940016i"], "short": "Broadcom 9400-16i Tri-Mode"}, {"slug": "intel-i350-t4v2-quad-port-gigabit-rj45", "lk": ["I350-T4V2", "I350T4V2"], "short": "Intel I350-T4V2 Four-Port"}, {"slug": "sfp-10g-sr-compatible-850nm-om3", "lk": ["SFP-10G-SR", "10GBASE-SR"], "short": "Cisco SFP-10G-SR Compatible"}, {"slug": "dell-kmccd-perc-h730-mini-mono", "lk": ["KMCCD", "0KMCCD"], "short": "Dell KMCCD PERC"}, {"slug": "lc-mu-1-25mm-fiber-cleaner-pen", "lk": ["LC/MU 1.25mm", "1.25 mm LC cleaner"], "short": "LC/MU 1.25 mm"}, {"slug": "sfp-h10gb-cu1m-compatible-1m-passive-dac", "lk": ["SFP-H10GB-CU1M", "SFP+ DAC 1m"], "short": "Cisco SFP-H10GB-CU1M Compatible"}, {"slug": "sff-8643-to-4-sata-forward-1m", "lk": ["SFF-8643 to 4 SATA", "SFF8643 4x SATA 1m"], "short": "SFF-8643 to 4"}, {"slug": "sff-8087-to-4-sata-forward-1m", "lk": ["SFF-8087 to 4 SATA", "SFF8087 4x SATA 1m"], "short": "SFF-8087 to 4"}, {"slug": "hpe-656244-001-530sfp-plus-dual-10gbe", "lk": ["656244-001", "656244001"], "short": "HPE 656244-001 530SFP+"}, {"slug": "lsi-sas-9300-16i-16-port-hba", "lk": ["9300-16i", "SAS9300-16i"], "short": "Broadcom LSI SAS"}, {"slug": "sfp-25g-sr-s-compatible-850nm-sfp28", "lk": ["SFP-25G-SR-S", "25GBASE-SR"], "short": "Cisco SFP-25G-SR-S Compatible"}, {"slug": "intel-x710-da2-dual-port-10gbe-sfp-plus", "lk": ["X710-DA2", "X710DA2"], "short": "Intel X710-DA2 Dual-Port"}, {"slug": "mcx4121a-acat-connectx-4-lx-dual-25gbe", "lk": ["MCX4121A-ACAT", "MCX4121AACAT"], "short": "Mellanox MCX4121A-ACAT ConnectX-4"}];
-const LEAD = ["nvidia-h100-80gb-sxm5", "dell-poweredge-xe9680-8x-h100-sxm", "nvidia-h200-141gb-sxm5", "hpe-cray-xd670-hgx-h100-h200-8-gpu", "nvidia-l40s-48gb", "dell-poweredge-r760", "sfp-10g-lr-compatible-1310nm-10km", "dell-p2r3r-hba330-mini-mono", "nvidia-a100-80gb-pcie", "supermicro-sys-821ge-tnhr-hgx-h100-h200", "disco-dfd6362", "intel-x520-da2-dual-port-10gbe-sfp-plus", "amd-instinct-mi355x-288gb-oam", "supermicro-as-8125gs-tnhr-hgx-h100", "dxd9h-compatible-2-5-inch-drive-tray-r640-r740", "samsung-64gb-ddr5-4800-rdimm", "teradyne-j750", "nvidia-quantum-2-qm9700-ndr-infiniband-switch", "solidigm-d5-p5336-61-44tb-u2", "kla-surfscan-sp2"];
+// Re-check after the Phase 3 live check: the requests that failed during a
+// heavy burst, now paced (one at a time), plus a small concurrent burst to
+// identify any Cloudflare error. Prints status and error details only.
+const BASE = "https://zuronix.com";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const lines = [];
 const out = (s) => { lines.push(s); console.log(s); };
-const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
-const bySlug = Object.fromEntries(EXP.map((e) => [e.slug, e]));
-let fails = 0;
-const fail = (s) => { fails++; out("FAIL " + s); };
-
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-const D = await browser.newContext({ viewport: { width: 1366, height: 900 } });
-const M = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-
-const headerHref = (page) => page.$eval('header a:has-text("Get Pricing")', (a) => a.getAttribute("href")).catch(() => null);
-async function waitHeader(page, want, ms = 8000) {
-  const t = Date.now();
-  let h = null;
-  while (Date.now() - t < ms) { h = await headerHref(page); if (h === want) return h; await page.waitForTimeout(150); }
-  return h;
-}
-
-// ── A/B: every published listing, desktop and mobile ──
-let okD = 0, okM = 0;
-for (const e of EXP) {
-  const url = BASE + "/equipment/" + e.slug;
-  // desktop
-  {
-    const page = await D.newPage();
-    const f = [];
-    try {
-      const r = await page.goto(url, { waitUntil: "load", timeout: 45000 });
-      if (r.status() !== 200) f.push("http" + r.status());
-      const h = await waitHeader(page, e.href);
-      if (h !== e.href) f.push("header:" + h);
-      const main = await page.$$eval('main a', (as) => as.filter((a) => a.textContent.includes("Get Pricing")).map((a) => a.getAttribute("href")));
-      if (main.length !== 2 || main.some((x) => x !== e.href)) f.push("main:" + JSON.stringify(main));
-      const foot = await page.$eval('footer a:has-text("Request a quote")', (a) => a.getAttribute("href")).catch(() => null);
-      if (foot !== e.href) f.push("footer:" + foot);
-      const canon = await page.$eval('link[rel="canonical"]', (l) => l.getAttribute("href")).catch(() => null);
-      if (canon !== "https://zuronix.com/equipment/" + e.slug) f.push("canon:" + canon);
-      const h1 = await page.$$eval("h1", (x) => x.length);
-      if (h1 !== 1) f.push("h1x" + h1);
-      const lds = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent));
-      const prod = lds.map((t) => { try { return JSON.parse(t); } catch { return null; } }).find((j) => j && j["@type"] === "Product");
-      if (!prod) f.push("no-product-ld");
-      else {
-        if (prod.name !== e.name) f.push("ld-name");
-        if ("offers" in prod) f.push("ld-offers");
-        if (e.manufacturer.trim() ? prod.brand?.name !== e.manufacturer : "brand" in prod) f.push("ld-brand");
-      }
-      const ill = await page.$('main [data-illustration]');
-      const img = await page.$eval('main .aspect-\\[4\\/3\\] img', (i) => i.getAttribute("src")).catch(() => null);
-      if (e.rfq) { if (!ill || img) f.push("illustration"); }
-      else if (!img || !img.includes(e.image.split("?")[0])) f.push("image:" + img);
-      const ovf = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-      if (ovf) f.push("overflow");
-      if (f.length) fail(`D ${e.slug} ${f.join(" ; ")}`); else okD++;
-    } catch (err) { fail(`D ${e.slug} ERR ${String(err).slice(0, 120)}`); }
-    await page.close();
-  }
-  // mobile
-  {
-    const page = await M.newPage();
-    const f = [];
-    try {
-      const r = await page.goto(url, { waitUntil: "load", timeout: 45000 });
-      if (r.status() !== 200) f.push("http" + r.status());
-      // header button is hidden on phones; the menu carries it
-      const t = Date.now(); let h = null;
-      while (Date.now() - t < 8000) {
-        await page.click('button[aria-label="Open menu"]', { timeout: 3000 }).catch(() => {});
-        h = await page.$eval('nav[aria-label="Mobile"] a:has-text("Get Pricing")', (a) => a.getAttribute("href")).catch(() => null);
-        if (h === e.href) break;
-        await page.click('button[aria-label="Close menu"]', { timeout: 1000 }).catch(() => {});
-        await page.waitForTimeout(200);
-      }
-      if (h !== e.href) f.push("menu:" + h);
-      const ovf = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-      if (ovf) f.push("overflow");
-      if (f.length) fail(`M ${e.slug} ${f.join(" ; ")}`); else okM++;
-    } catch (err) { fail(`M ${e.slug} ERR ${String(err).slice(0, 120)}`); }
-    await page.close();
-  }
-}
-out(`LISTINGS desktop ok ${okD}/${EXP.length} · mobile ok ${okM}/${EXP.length}`);
-
-// ── C: carry-over between listings and back to a normal page ──
-{
-  const page = await D.newPage();
-  const a = bySlug["dxd9h-compatible-2-5-inch-drive-tray-r640-r740"], b = bySlug["x7k8w-compatible-3-5-inch-drive-tray-r740-r740xd"];
-  await page.goto(BASE + "/equipment/" + a.slug, { waitUntil: "load" });
-  const h1 = await waitHeader(page, a.href);
-  await page.click(`main a[href="/equipment/${b.slug}"]`);
-  await page.waitForURL("**/equipment/" + b.slug);
-  const h2 = await waitHeader(page, b.href);
-  await page.click('header nav[aria-label="Main"] a[href="/equipment"]');
-  await page.waitForURL("**/equipment");
-  const h3 = await waitHeader(page, "/request-equipment");
-  const r = [h1 === a.href, h2 === b.href, h3 === "/request-equipment"];
-  (r.every(Boolean) ? out : fail)(`CARRY DXD9H→X7K8W (client nav) → /equipment: ${r.map((x) => (x ? "✓" : "✗")).join(" ")} [${h2} | ${h3}]`);
-  await page.close();
-}
-
-// ── D: open the form from the header button (no submit) ──
-for (const [dev, slug] of [["d", "dxd9h-compatible-2-5-inch-drive-tray-r640-r740"], ["d", "sfp-10g-lr-compatible-1310nm-10km"], ["m", "intel-x520-da2-dual-port-10gbe-sfp-plus"], ["m", "dell-p2r3r-hba330-mini-mono"]]) {
-  const e = bySlug[slug];
-  const page = await (dev === "d" ? D : M).newPage();
-  try {
-    await page.goto(BASE + "/equipment/" + slug, { waitUntil: "load" });
-    if (dev === "d") { await waitHeader(page, e.href); await page.click('header a:has-text("Get Pricing")'); }
-    else {
-      for (let i = 0; i < 20; i++) {
-        await page.click('button[aria-label="Open menu"]', { timeout: 2000 }).catch(() => {});
-        const h = await page.$eval('nav[aria-label="Mobile"] a:has-text("Get Pricing")', (a) => a.getAttribute("href")).catch(() => null);
-        if (h === e.href) break;
-        await page.click('button[aria-label="Close menu"]', { timeout: 1000 }).catch(() => {});
-        await page.waitForTimeout(200);
-      }
-      await page.click('nav[aria-label="Mobile"] a:has-text("Get Pricing")');
-    }
-    await page.waitForURL("**/request-equipment**");
-    await page.waitForTimeout(500);
-    const vals = await page.$$eval("input,textarea", (els) => els.map((x) => x.value));
-    const about = norm(await page.locator("main").innerText()).includes("About " + e.ref);
-    const ok = vals.includes(e.name) && about;
-    (ok ? out : fail)(`FORM ${dev} ${slug.slice(0, 28)} model:${vals.includes(e.name) ? "✓" : "✗"} ref:${about ? "✓" : "✗"} url:${decodeURIComponent(page.url().replace(BASE, ""))}`);
-  } catch (err) { fail(`FORM ${dev} ${slug} ERR ${String(err).slice(0, 120)}`); }
-  await page.close();
-}
-
-// ── E: normal pages keep the generic quote button ──
-for (const p of ["/", "/equipment", "/about", "/request-equipment"]) {
-  const page = await D.newPage();
-  await page.goto(BASE + p, { waitUntil: "load" });
-  await page.waitForTimeout(800);
-  const h = await headerHref(page);
-  const foot = await page.$eval('footer a:has-text("Request a quote")', (a) => a.getAttribute("href")).catch(() => null);
-  (h === "/request-equipment" && foot === "/request-equipment" ? out : fail)(`GENERIC ${p} header:${h} footer:${foot}`);
-  await page.close();
-}
-
-// ── Screenshots ──
-if (process.env.SHOTS ?? process.env.GITHUB_ACTIONS) {
-  for (const [name, path] of [["catalog", "/equipment"], ["dxd9h", "/equipment/dxd9h-compatible-2-5-inch-drive-tray-r640-r740"], ["sfp-10g-lr", "/equipment/sfp-10g-lr-compatible-1310nm-10km"]]) {
-    for (const [dev, ctx] of [["desktop", D], ["mobile", M]]) {
-      const page = await ctx.newPage();
-      await page.goto(BASE + path, { waitUntil: "networkidle" }).catch(() => {});
-      await page.waitForTimeout(800);
-      const h = await page.evaluate(() => document.documentElement.scrollHeight);
-      const buf = await page.screenshot({ type: "jpeg", quality: 62, fullPage: true, clip: { x: 0, y: 0, width: dev === "desktop" ? 1366 : 390, height: Math.min(h, dev === "desktop" ? 2600 : 3400) } });
-      console.log(`SHOT ${name}-${dev} ${buf.toString("base64")}`);
-      await page.close();
-    }
-  }
-}
-await browser.close();
-
-// ── F: catalog order, pagination, search and filters (plain HTTP) ──
-const slugsIn = async (qs) => {
-  const html = await (await fetch(BASE + "/equipment?" + qs)).text();
-  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-  const seen = []; for (const m of main.matchAll(/href="\/equipment\/([a-z0-9-]+)"/g)) if (!seen.includes(m[1])) seen.push(m[1]);
-  return seen;
+const UA = {
+  Googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  Bingbot: "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+  "OAI-SearchBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
 };
-{
-  const first = await slugsIn("size=20");
-  const same = first.length === 20 && first.every((s, i) => s === LEAD[i]);
-  (same ? out : fail)(`ORDER first20 ${same ? "= curated list" : JSON.stringify(first)}`);
-  out("ORDER " + first.map((s, i) => `${i + 1}.${s}`).join(" "));
-  for (const size of [10, 20, 50, 100]) {
-    const all = [];
-    for (let p = 1; p <= Math.ceil(EXP.length / size); p++) all.push(...(await slugsIn(`size=${size}&page=${p}`)));
-    const uniq = new Set(all);
-    const ok = all.length === EXP.length && uniq.size === EXP.length && EXP.every((e) => uniq.has(e.slug));
-    (ok ? out : fail)(`PAGES size=${size}: ${all.length} shown, ${uniq.size} unique, missing ${EXP.filter((e) => !uniq.has(e.slug)).length}`);
-  }
-  // search: every RFQ lookup + short name → that listing only; specials
-  let sOk = 0, sN = 0;
-  for (const n of NEW) for (const term of [...n.lk, n.short]) {
-    sN++; const r = await slugsIn("size=100&q=" + encodeURIComponent(term));
-    if (r.length === 1 && r[0] === n.slug) sOk++; else fail(`SEARCH ${term} → ${r.join(",")}`);
-  }
-  out(`SEARCH RFQ terms ${sOk}/${sN} return only the right listing`);
-  const keyOrder = (s) => { const e = bySlug[s]; return [e.sector, e.manufacturer]; };
-  for (const qs of ["q=NVIDIA", "q=Supermicro", "q=H200", "cat=servers", "cat=networking", "cat=GPU", "cat=memory"]) {
-    const r = await slugsIn("size=100&" + qs);
-    let sorted = true;
-    for (let i = 1; i < r.length; i++) { const [a1, b1] = keyOrder(r[i - 1]), [a2, b2] = keyOrder(r[i]); if (a1 > a2 || (a1 === a2 && b1 > b2)) sorted = false; }
-    const term = decodeURIComponent(qs.split("=")[1]).toLowerCase();
-    const want = qs.startsWith("cat=") ? EXP.filter((e) => e.category.toLowerCase().includes(term)).length : null;
-    const ok = sorted && (want === null || want === r.length);
-    (ok ? out : fail)(`FILTER ${qs}: ${r.length} results${want !== null ? ` (expected ${want})` : ""}, old sector/manufacturer order ${sorted ? "kept" : "BROKEN"}`);
-  }
+async function get(path, ua) {
+  const t = Date.now();
+  try {
+    const r = await fetch(BASE + path, { headers: ua ? { "user-agent": ua } : {} });
+    const body = await r.text();
+    const main = body.slice(body.indexOf("<main"), body.indexOf("</main>"));
+    const slugs = new Set([...main.matchAll(/href="\/equipment\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+    const err = r.status === 200 ? "" : " | " + (body.match(/<title>([^<]*)<\/title>/)?.[1] ?? "") + " | " + (body.match(/Error (\d{3,4})/)?.[0] ?? "") + " | " + body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160);
+    return { s: r.status, ms: Date.now() - t, ray: r.headers.get("cf-ray"), n: slugs.size, locs: (body.match(/<loc>/g) || []).length, noindex: /name="robots"[^>]*noindex/.test(body), err };
+  } catch (e) { return { s: "ERR", ms: Date.now() - t, err: String(e).slice(0, 100) }; }
 }
-
-// ── G/H: sitemap, robots, crawlers ──
-{
-  const xml = await (await fetch(BASE + "/sitemap.xml")).text();
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const missing = EXP.filter((e) => !locs.includes("https://zuronix.com/equipment/" + e.slug)).length;
-  (new Set(locs).size === locs.length && missing === 0 ? out : fail)(`SITEMAP ${locs.length} urls, ${new Set(locs).size} unique, listings missing ${missing}`);
-  const robots = norm(await (await fetch(BASE + "/robots.txt")).text());
-  out("ROBOTS " + robots.slice(0, 160));
-  const ua = { Googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", Bingbot: "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36", "OAI-SearchBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot" };
-  for (const [bot, u] of Object.entries(ua)) {
-    const res = [];
-    for (const s of ["dxd9h-compatible-2-5-inch-drive-tray-r640-r740", "nvidia-l40s-48gb"]) {
-      const r = await fetch(BASE + "/equipment/" + s, { headers: { "user-agent": u } }); const t = await r.text();
-      res.push(`${s.slice(0, 14)}:${r.status}${r.headers.get("x-robots-tag") ? " xr" : ""}${/name="robots"[^>]*noindex/.test(t) ? " NOINDEX" : ""}`);
-    }
-    out(`BOT ${bot} ${res.join(" ")}`);
-  }
+const searches = ["LC/MU 1.25 mm", "SFP+ DAC 1m", "SFF-8643 to 4 SATA", "SFF-8643 to 4", "SFF8087 4x SATA 1m", "656244-001", "HPE 656244-001 530SFP+", "SAS9300-16i", "SFP-25G-SR-S", "Cisco SFP-25G-SR-S Compatible", "X710DA2", "MCX4121A-ACAT", "Mellanox MCX4121A-ACAT ConnectX-4"];
+out("PACED (one request every 1.2 s)");
+for (const q of searches) { const r = await get("/equipment?size=100&q=" + encodeURIComponent(q)); out(`  q=${q} → ${r.s} results:${r.n} ${r.ms}ms${r.err ?? ""}`); await sleep(1200); }
+for (const qs of ["q=Supermicro", "cat=servers", "cat=GPU", "cat=networking"]) { const r = await get("/equipment?size=100&" + qs); out(`  ${qs} → ${r.s} results:${r.n} ${r.ms}ms${r.err ?? ""}`); await sleep(1200); }
+{ const r = await get("/sitemap.xml"); out(`  sitemap → ${r.s} urls:${r.locs}${r.err ?? ""}`); await sleep(1200); }
+for (const [bot, ua] of Object.entries(UA)) for (const s of ["dxd9h-compatible-2-5-inch-drive-tray-r640-r740", "sfp-10g-lr-compatible-1310nm-10km"]) {
+  const r = await get("/equipment/" + s, ua); out(`  ${bot} /${s.slice(0, 20)} → ${r.s} noindex:${r.noindex} ${r.ms}ms${r.err ?? ""}`); await sleep(1200);
 }
-out(`TOTAL FAILS ${fails}`);
+out("BURST (20 concurrent requests to /equipment/<listing>)");
+const slugs = ["dxd9h-compatible-2-5-inch-drive-tray-r640-r740", "nvidia-l40s-48gb", "sfp-10g-lr-compatible-1310nm-10km", "dell-poweredge-r760"];
+const res = await Promise.all(Array.from({ length: 20 }, (_, i) => get("/equipment/" + slugs[i % 4])));
+const codes = {}; for (const r of res) codes[r.s] = (codes[r.s] ?? 0) + 1;
+out(`  status counts ${JSON.stringify(codes)}`);
+for (const r of res.filter((x) => x.s !== 200).slice(0, 3)) out(`  non-200: ${r.s} ray:${r.ray}${r.err}`);
+await sleep(5000);
+{ const r = await get("/equipment/dxd9h-compatible-2-5-inch-drive-tray-r640-r740"); out(`AFTER burst +5s → ${r.s}`); }
 const per = Math.max(6, Math.ceil(lines.length / 9));
-if (process.env.GITHUB_ACTIONS) for (let i = 0; i < lines.length; i += per) console.log(`::notice title=phase3 ${i / per + 1}::${lines.slice(i, i + per).join(" %0A ")}`);
+for (let i = 0; i < lines.length; i += per) console.log(`::notice title=recheck ${i / per + 1}::${lines.slice(i, i + per).join(" %0A ")}`);

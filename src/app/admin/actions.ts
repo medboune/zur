@@ -181,6 +181,7 @@ const CONDITION_KEYS = [
   "REFURBISHED",
   "AS_IS",
   "FOR_PARTS",
+  "RFQ", // quoted to order: condition confirmed in the quotation
 ] as const;
 const PRICE_TYPES = ["QUOTE", "UNIT", "LOT"] as const;
 
@@ -231,7 +232,10 @@ export async function saveEquipment(
   const model = str(formData, "model").slice(0, 160);
   const description = str(formData, "description").slice(0, 4000);
   const location = str(formData, "location").slice(0, 200);
-  if (manufacturer.length < 2) return { ok: false, error: "Enter the manufacturer." };
+  // RFQ listings may have no manufacturer (compatible or unbranded parts).
+  if (manufacturer.length < 2 && !(manufacturer === "" && str(formData, "conditionKey") === "RFQ")) {
+    return { ok: false, error: "Enter the manufacturer." };
+  }
   if (model.length < 1) return { ok: false, error: "Enter the model." };
   if (description.length < 20) return { ok: false, error: "Write a short description (at least 20 characters)." };
   if (location.length < 2) return { ok: false, error: "Enter the equipment location." };

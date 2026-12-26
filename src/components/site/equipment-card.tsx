@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight, CalendarCheck, MapPin } from "lucide-react";
 import { ConditionBadge } from "@/components/site/condition-badge";
 import type { Equipment } from "@prisma/client";
+import { equipmentName, isRfqListing } from "@/lib/listing";
 
 function priceParts(item: Equipment): { amount: string; unit: string } | null {
   if (item.priceType === "QUOTE" || !item.price) return null;
@@ -30,21 +31,21 @@ export function VerifiedDate({ date }: { date: Date | null }) {
 
 export function EquipmentCard({ item }: { item: Equipment }) {
   const price = priceParts(item);
-  const requestHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
-    `${item.manufacturer} ${item.model}`
-  )}`;
+  const name = equipmentName(item);
+  const rfq = isRfqListing(item);
+  const requestHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(name)}`;
 
   return (
     <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
       <Link
         href={`/equipment/${item.slug}`}
         className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"
-        aria-label={`${item.manufacturer} ${item.model} — view details`}
+        aria-label={`${name} — view details`}
       >
         {item.image && (
           <Image
             src={item.image}
-            alt={item.imageCaption || `${item.manufacturer} ${item.model}`}
+            alt={item.imageCaption || name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -70,12 +71,13 @@ export function EquipmentCard({ item }: { item: Equipment }) {
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <ConditionBadge conditionKey={item.conditionKey} />
+          {/* RFQ cards already say "Request a quote" below; no condition badge. */}
+          {!rfq && <ConditionBadge conditionKey={item.conditionKey} />}
           <span className="text-xs text-muted-foreground">{item.category}</span>
         </div>
         <h3 className="text-[15px] font-semibold leading-snug">
           <Link href={`/equipment/${item.slug}`} className="text-foreground hover:text-primary">
-            {item.manufacturer}{" "}
+            {item.manufacturer ? `${item.manufacturer} ` : null}
             <span className="text-part font-medium">{item.model}</span>
           </Link>
         </h3>

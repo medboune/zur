@@ -24,6 +24,12 @@ import { VerifiedDate } from "@/components/site/equipment-card";
 import { BUYER_ASSURANCES, SITE, getSector } from "@/lib/site";
 import { getEquipmentBySlug, parseSpecs } from "@/lib/equipment";
 import {
+  RFQ_CONDITION_NOTE,
+  RFQ_TESTING_NOTE,
+  equipmentName,
+  isRfqListing,
+} from "@/lib/listing";
+import {
   breadcrumbJsonLd,
   equipmentSeoDescription,
   equipmentSeoTitle,
@@ -55,7 +61,7 @@ export async function generateMetadata({
       title,
       description,
       type: "website",
-      ...(item.image ? { images: [{ url: item.image, alt: `${item.manufacturer} ${item.model}` }] } : {}),
+      ...(item.image ? { images: [{ url: item.image, alt: equipmentName(item) }] } : {}),
     },
     twitter: {
       card: item.image ? "summary_large_image" : "summary",
@@ -92,18 +98,20 @@ export default async function EquipmentDetailPage({
   const sector = getSector(item.sector);
   const specs = parseSpecs(item.specs);
   const price = priceDisplay(item);
+  const name = equipmentName(item);
+  const rfq = isRfqListing(item);
   const requestHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
-    `${item.manufacturer} ${item.model}`
+    name
   )}${item.lastVerifiedAt && item.quantity > 1 ? `&qty=${item.quantity}` : ""}`;
   const testReportHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
-    `${item.manufacturer} ${item.model}`
+    name
   )}&note=${encodeURIComponent("Please send the test report and full configuration details.")}`;
 
   const breadcrumbEntries = [
     { name: "Home", path: "/" },
     { name: "Equipment", path: "/equipment" },
     ...(sector ? [{ name: sector.name, path: `/sectors/${sector.slug}` }] : []),
-    { name: `${item.manufacturer} ${item.model}`, path: `/equipment/${item.slug}` },
+    { name, path: `/equipment/${item.slug}` },
   ];
 
   return (
@@ -138,7 +146,7 @@ export default async function EquipmentDetailPage({
           )}
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-foreground/80">
-            {item.manufacturer} {item.model}
+            {name}
           </li>
         </ol>
       </nav>
@@ -147,7 +155,7 @@ export default async function EquipmentDetailPage({
         {/* Main column */}
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <ConditionBadge conditionKey={item.conditionKey} />
+            {!rfq && <ConditionBadge conditionKey={item.conditionKey} />}
             {item.isSample && (
               <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
                 Demo listing — sample record
@@ -157,7 +165,8 @@ export default async function EquipmentDetailPage({
           </div>
 
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {item.manufacturer} <span className="text-part font-medium">{item.model}</span>
+            {item.manufacturer ? `${item.manufacturer} ` : null}
+            <span className="text-part font-medium">{item.model}</span>
           </h1>
           {item.partNumber && (
             <p className="mt-2 text-sm text-muted-foreground">
@@ -173,7 +182,7 @@ export default async function EquipmentDetailPage({
               </Link>
             </Button>
             <a
-              href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${item.reference} ${item.manufacturer} ${item.model}`)}`}
+              href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${item.reference} ${name}`)}`}
               className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
               <Mail className="size-4" aria-hidden="true" />
@@ -186,7 +195,7 @@ export default async function EquipmentDetailPage({
               {item.image && (
                 <Image
                   src={item.image}
-                  alt={item.imageCaption || `${item.manufacturer} ${item.model}`}
+                  alt={item.imageCaption || name}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 60vw"
@@ -224,7 +233,10 @@ export default async function EquipmentDetailPage({
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   <ConditionBadge conditionKey={item.conditionKey} className="mb-2" />
-                  {item.conditionNote ?? "Condition verified by Zuronix before quoting. Ask for photos of this unit."}
+                  {item.conditionNote ??
+                    (rfq
+                      ? RFQ_CONDITION_NOTE
+                      : "Condition verified by Zuronix before quoting. Ask for photos of this unit.")}
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-card p-5">
@@ -233,7 +245,10 @@ export default async function EquipmentDetailPage({
                   Testing
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {item.testSummary ?? "Not tested — ask us what is known about this asset and we will find out."}
+                  {item.testSummary ??
+                    (rfq
+                      ? RFQ_TESTING_NOTE
+                      : "Not tested — ask us what is known about this asset and we will find out.")}
                 </p>
                 {item.testSummary && (
                   <Button asChild variant="link" size="sm" className="mt-1 h-auto p-0 text-primary">
@@ -263,8 +278,9 @@ export default async function EquipmentDetailPage({
                 ))}
               </dl>
               <p className="mt-2 text-xs text-muted-foreground">
-                Manufacturer specifications. Your quote confirms the exact configuration and
-                serial numbers before you commit.
+                {rfq
+                  ? "Your quote confirms the exact configuration before you commit."
+                  : "Manufacturer specifications. Your quote confirms the exact configuration and serial numbers before you commit."}
               </p>
             </section>
           )}

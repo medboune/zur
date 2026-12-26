@@ -77,7 +77,8 @@ export async function getEquipmentBySlug(slug: string) {
 
 export async function featuredEquipment(limit = 3) {
   return db.equipment.findMany({
-    where: equipmentVisibilityFilter(),
+    // RFQ parts are never featured: the homepage keeps showing equipment listings.
+    where: { ...equipmentVisibilityFilter(), conditionKey: { not: "RFQ" } },
     orderBy: { updatedAt: "desc" },
     take: limit,
   });

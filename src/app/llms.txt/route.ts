@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { SITE } from "@/lib/site";
 import { equipmentVisibilityFilter } from "@/lib/equipment";
+import { equipmentName } from "@/lib/listing";
 
 // /llms.txt — a plain-text map of the site for AI assistants and agents
 // (https://llmstxt.org): who Zuronix is, how to request a quote, and every
@@ -17,7 +18,7 @@ export async function GET() {
 
   const byCategory = new Map<string, string[]>();
   for (const i of items) {
-    const name = `${i.manufacturer} ${i.model}${i.partNumber && !i.model.includes(i.partNumber) ? ` (${i.partNumber})` : ""}`;
+    const name = `${equipmentName(i)}${i.partNumber && !i.model.includes(i.partNumber) ? ` (${i.partNumber})` : ""}`;
     const list = byCategory.get(i.category) ?? [];
     list.push(`- [${name}](${base}/equipment/${i.slug})`);
     byCategory.set(i.category, list);

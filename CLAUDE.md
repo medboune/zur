@@ -149,6 +149,13 @@ routes live under `src/app/api`, static assets are served from
   emits Product JSON-LD without an Offer. An Offer (price + InStock) is
   emitted only with a confirmed price AND `lastVerifiedAt`.
 - `description` splits into paragraphs on blank lines (`\n\n`).
+- RFQ mode (2026-12-26): `conditionKey = "RFQ"` marks parts quoted to order.
+  The template then shows no condition grade (card: no badge; page:
+  "Confirm on request"), neutral condition/testing notes instead of the
+  defaults, no "Manufacturer specifications" note, and never features the
+  listing on the homepage. `manufacturer` may be `""` for compatible or
+  unbranded parts (name = model; JSON-LD omits brand). Use
+  `location = "Sourced on request"`. Helpers: `src/lib/listing.ts`.
 - `gh`: the GraphQL API is blocked here; use `gh api repos/medboune/zur/...` (REST).
 
 ## 7. Current infrastructure state (verify before acting — it may have changed)

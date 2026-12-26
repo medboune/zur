@@ -79,7 +79,7 @@ export default async function EquipmentPage({
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             {total > 0
-              ? "Every listing states condition, quantity, location and the date availability was last confirmed. Anything without a price is quoted within one business day."
+              ? "Browse equipment, server components and networking hardware. Request pricing and lead time directly from Zuronix. Availability, condition, quantities and shipping details are confirmed in your quote."
               : "Nothing listed here right now — tell us what you need. Much of what we supply is sourced to order before it is ever listed."}
           </p>
         </div>

@@ -19,6 +19,7 @@ const CONDITIONS = [
   { value: "REFURBISHED", label: "Refurbished" },
   { value: "AS_IS", label: "As-is" },
   { value: "FOR_PARTS", label: "For parts" },
+  { value: "RFQ", label: "RFQ — condition confirmed in the quote" },
 ];
 
 const PRICE_TYPES = [
@@ -95,8 +96,8 @@ export function EquipmentForm({ item }: { item: Equipment | null }) {
       <section className="rounded-xl border border-border bg-card p-6 shadow-sm">
         <h2 className="font-semibold">Item</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <Field label="Manufacturer *">
-            <input name="manufacturer" required defaultValue={d?.manufacturer ?? ""} className={inputCls} placeholder="DISCO" />
+          <Field label="Manufacturer * (optional for RFQ)">
+            <input name="manufacturer" defaultValue={d?.manufacturer ?? ""} className={inputCls} placeholder="DISCO" />
           </Field>
           <Field label="Model *">
             <input name="model" required defaultValue={d?.model ?? ""} className={inputCls} placeholder="DFD6361" />

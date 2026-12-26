@@ -1,4 +1,5 @@
 import { SITE, conditionLabel } from "@/lib/site";
+import { equipmentName, isRfqListing } from "@/lib/listing";
 
 // Central SEO helpers: metadata builders and Schema.org JSON-LD.
 //
@@ -51,9 +52,14 @@ export interface SeoEquipmentLike {
  */
 export function equipmentSeoTitle(item: SeoEquipmentLike): string {
   if (item.seoTitle) return clampText(item.seoTitle, TITLE_MAX + 10);
-  const base = `${item.manufacturer} ${item.model}`;
-  const condition = item.conditionKey.startsWith("USED_") ? "Used" : conditionLabel(item.conditionKey);
-  const tail = [condition, item.location].filter(Boolean).join(", ");
+  const base = equipmentName(item);
+  // RFQ listings have no condition grade or stock location to show.
+  const condition = isRfqListing(item)
+    ? ""
+    : item.conditionKey.startsWith("USED_")
+      ? "Used"
+      : conditionLabel(item.conditionKey);
+  const tail = isRfqListing(item) ? "" : [condition, item.location].filter(Boolean).join(", ");
   return clampText(tail ? `${base} — ${tail}` : base, TITLE_MAX + 10);
 }
 
@@ -131,12 +137,13 @@ export function productJsonLd(
   const product: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${item.manufacturer} ${item.model}`,
+    name: equipmentName(item),
     sku: item.reference,
     description: equipmentSeoDescription(item),
     category: item.category ?? undefined,
-    brand: { "@type": "Brand", name: item.manufacturer },
   };
+  // No brand when the listing records no manufacturer (compatible parts).
+  if (item.manufacturer.trim()) product.brand = { "@type": "Brand", name: item.manufacturer };
   if (item.partNumber) product.mpn = item.partNumber;
   if (item.image) product.image = absoluteUrl(item.image);
 

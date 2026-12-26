@@ -8,7 +8,6 @@ import { emailTaken, usernameTaken } from "@/lib/admin-users";
 import { hashPassword, isValidEmail, isValidUsername, passwordIssues, verifyPassword } from "@/lib/password";
 import { REQUEST_STATUSES, conditionLabel } from "@/lib/site";
 import { buildSearchKey } from "@/lib/equipment";
-import { resolveListingSlug } from "@/lib/listing";
 import { isLegacyReference, listingReference } from "@/lib/reference";
 import {
   MAX_IMAGE_BYTES,
@@ -186,6 +185,14 @@ const CONDITION_KEYS = [
 ] as const;
 const PRICE_TYPES = ["QUOTE", "UNIT", "LOT"] as const;
 
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
 /** Parse "Label: value" lines from the admin textarea into specs JSON. */
 function parseSpecsInput(raw: string): string {
   const specs = raw
@@ -332,19 +339,10 @@ export async function saveEquipment(
     updatedAt: new Date(),
   };
 
-  // ── Slug: generated once at creation; edits never change a listing's URL ──
-  const slugResult = await resolveListingSlug(
-    {
-      slugOf: async (listingId) =>
-        (await db.equipment.findUnique({ where: { id: listingId }, select: { slug: true } }))?.slug ?? null,
-      slugTaken: async (s) => !!(await db.equipment.findFirst({ where: { slug: s }, select: { id: true } })),
-    },
-    id,
-    manufacturer,
-    model
-  );
-  if (!slugResult.ok) return { ok: false, error: slugResult.error };
-  const slug = slugResult.slug;
+  // ── Slug: stable, unique ──
+  const baseSlug = slugify(`${manufacturer} ${model}`) || `listing-${Date.now()}`;
+  const existingBySlug = await db.equipment.findFirst({ where: { slug: baseSlug } });
+  const slug = existingBySlug && existingBySlug.id !== id ? `${baseSlug}-${Date.now().toString(36)}` : baseSlug;
 
   // ── Reference: random public stock number (lib/reference.ts) ──
   // New listings — and any listing still on the old sequential EQ-####

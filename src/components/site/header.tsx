@@ -12,7 +12,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Logo } from "@/components/site/logo";
-import { ListingQuoteLink } from "@/components/site/listing-quote";
 import { SECTORS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -97,7 +96,7 @@ export function Header() {
             {SITE.email}
           </a>
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <ListingQuoteLink>Get Pricing &amp; Lead Time</ListingQuoteLink>
+            <Link href="/request-equipment">Get Pricing &amp; Lead Time</Link>
           </Button>
 
           {/* Mobile menu toggle */}
@@ -147,9 +146,9 @@ export function Header() {
           ))}
           <div className="mt-4 grid gap-2 px-3">
             <Button asChild>
-              <ListingQuoteLink onClick={() => setOpen(false)}>
+              <Link href="/request-equipment" onClick={() => setOpen(false)}>
                 Get Pricing &amp; Lead Time
-              </ListingQuoteLink>
+              </Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/sell" onClick={() => setOpen(false)}>

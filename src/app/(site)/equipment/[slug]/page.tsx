@@ -22,15 +22,12 @@ import { Separator } from "@/components/ui/separator";
 import { ConditionBadge } from "@/components/site/condition-badge";
 import { VerifiedDate } from "@/components/site/equipment-card";
 import { BUYER_ASSURANCES, SITE, getSector } from "@/lib/site";
-import { getEquipmentBySlug, getRelatedEquipment, parseSpecs } from "@/lib/equipment";
-import { EquipmentIllustration } from "@/components/site/equipment-illustration";
-import { ListingQuoteTarget } from "@/components/site/listing-quote";
+import { getEquipmentBySlug, parseSpecs } from "@/lib/equipment";
 import {
   RFQ_CONDITION_NOTE,
   RFQ_TESTING_NOTE,
   equipmentName,
   isRfqListing,
-  listingQuoteHref,
 } from "@/lib/listing";
 import {
   breadcrumbJsonLd,
@@ -103,8 +100,9 @@ export default async function EquipmentDetailPage({
   const price = priceDisplay(item);
   const name = equipmentName(item);
   const rfq = isRfqListing(item);
-  const requestHref = listingQuoteHref(item);
-  const related = await getRelatedEquipment(item.slug);
+  const requestHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
+    name
+  )}${item.lastVerifiedAt && item.quantity > 1 ? `&qty=${item.quantity}` : ""}`;
   const testReportHref = `/request-equipment?ref=${encodeURIComponent(item.reference)}&model=${encodeURIComponent(
     name
   )}&note=${encodeURIComponent("Please send the test report and full configuration details.")}`;
@@ -118,7 +116,6 @@ export default async function EquipmentDetailPage({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-      <ListingQuoteTarget path={`/equipment/${item.slug}`} href={requestHref} />
       <script {...jsonLdScript(productJsonLd(item))} />
       <script {...jsonLdScript(breadcrumbJsonLd(breadcrumbEntries))} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
@@ -195,7 +192,7 @@ export default async function EquipmentDetailPage({
 
           <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
             <div className="relative aspect-[4/3] w-full bg-muted">
-              {item.image ? (
+              {item.image && (
                 <Image
                   src={item.image}
                   alt={item.imageCaption || name}
@@ -204,8 +201,6 @@ export default async function EquipmentDetailPage({
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover"
                 />
-              ) : (
-                <EquipmentIllustration item={item} variant="page" />
               )}
             </div>
             {item.imageCaption && (
@@ -287,30 +282,6 @@ export default async function EquipmentDetailPage({
                   ? "Your quote confirms the exact configuration before you commit."
                   : "Manufacturer specifications. Your quote confirms the exact configuration and serial numbers before you commit."}
               </p>
-            </section>
-          )}
-
-          {related.length > 0 && (
-            <section aria-labelledby="related-heading" className="mt-8">
-              <h2 id="related-heading" className="text-xl font-semibold">
-                Related Equipment &amp; Components
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Listed for reference. Fit and compatibility are confirmed in your quote.
-              </p>
-              <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link
-                      href={`/equipment/${r.slug}`}
-                      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3.5 text-sm transition-colors hover:bg-secondary/40"
-                    >
-                      <span className="font-medium text-foreground">{equipmentName(r)}</span>
-                      <span className="text-xs text-muted-foreground">{r.category}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </section>
           )}
         </div>

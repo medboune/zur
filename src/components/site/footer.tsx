@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ListingQuoteLink } from "@/components/site/listing-quote";
 import { Clock, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Logo } from "@/components/site/logo";
 import { BRAND_DISCLAIMER, SECTORS, SITE, SITE_ADDRESS_ONE_LINE } from "@/lib/site";
@@ -86,12 +87,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/request-equipment"
-                  className="text-brand-ink-foreground/70 underline-offset-4 hover:text-brand-ink-foreground hover:underline"
-                >
+                <ListingQuoteLink className="text-brand-ink-foreground/70 underline-offset-4 hover:text-brand-ink-foreground hover:underline">
                   Request a quote
-                </Link>
+                </ListingQuoteLink>
               </li>
               <li>
                 <Link

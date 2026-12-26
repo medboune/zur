@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { showSampleListings } from "@/lib/site";
 import type { Prisma } from "@prisma/client";
 import { normalizeReference } from "@/lib/reference";
+import { relatedListingSlugs, sortCatalogDefault } from "@/lib/listing";
 
 // Normalization makes search tolerant to spaces, dashes, casing and
 // punctuation: "dfd 6361", "DFD-6361" and "DFD6361" all match.
@@ -58,6 +59,28 @@ export async function listEquipmentPaged(opts: {
     db.equipment.count({ where }),
   ]);
   return { items, total };
+}
+
+/**
+ * Unfiltered catalog (/equipment without a search or category): the curated
+ * lead listings first, then everything else in a stable order. Sorted over
+ * the full result before paging, so no listing is skipped or repeated.
+ */
+export async function listEquipmentCatalogDefault(opts: { skip: number; take: number }) {
+  const all = await db.equipment.findMany({ where: equipmentVisibilityFilter() });
+  const sorted = sortCatalogDefault(all);
+  return { items: sorted.slice(opts.skip, opts.skip + opts.take), total: sorted.length };
+}
+
+/** Published related listings for a listing page, in the configured order. */
+export async function getRelatedEquipment(slug: string) {
+  const slugs = relatedListingSlugs(slug);
+  if (!slugs.length) return [];
+  const rows = await db.equipment.findMany({
+    where: { ...equipmentVisibilityFilter(), slug: { in: slugs } },
+    select: { slug: true, manufacturer: true, model: true, category: true },
+  });
+  return slugs.map((s) => rows.find((r) => r.slug === s)).filter((r) => r !== undefined);
 }
 
 export async function listEquipment(limit = 60) {

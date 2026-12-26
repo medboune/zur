@@ -4,6 +4,7 @@ import { ArrowRight, CalendarCheck, MapPin } from "lucide-react";
 import { ConditionBadge } from "@/components/site/condition-badge";
 import type { Equipment } from "@prisma/client";
 import { equipmentName, isRfqListing } from "@/lib/listing";
+import { EquipmentIllustration } from "@/components/site/equipment-illustration";
 
 function priceParts(item: Equipment): { amount: string; unit: string } | null {
   if (item.priceType === "QUOTE" || !item.price) return null;
@@ -42,7 +43,7 @@ export function EquipmentCard({ item }: { item: Equipment }) {
         className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"
         aria-label={`${name} — view details`}
       >
-        {item.image && (
+        {item.image ? (
           <Image
             src={item.image}
             alt={item.imageCaption || name}
@@ -50,6 +51,8 @@ export function EquipmentCard({ item }: { item: Equipment }) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
+        ) : (
+          <EquipmentIllustration item={item} variant="card" />
         )}
         {/* Price badge — first thing the eye lands on */}
         {price ? (

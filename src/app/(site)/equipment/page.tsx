@@ -8,7 +8,7 @@ import { EquipmentCard } from "@/components/site/equipment-card";
 import { PaginationControls } from "@/components/site/pagination-controls";
 import { PageSizeSelect } from "@/components/site/page-size-select";
 import { SECTORS } from "@/lib/site";
-import { listEquipmentPaged } from "@/lib/equipment";
+import { listEquipmentCatalogDefault, listEquipmentPaged } from "@/lib/equipment";
 import { buildPageHref, pageWindow, parsePagination, totalPages } from "@/lib/pagination";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript } from "@/lib/seo";
 
@@ -38,7 +38,12 @@ export default async function EquipmentPage({
   const { page, size } = parsePagination(sp);
 
   const { skip, take } = pageWindow(page, size);
-  const { items, total } = await listEquipmentPaged({ query, category: cat, skip, take });
+  // Search and category views keep their existing order; only the unfiltered
+  // catalog uses the curated default order.
+  const { items, total } =
+    query || cat
+      ? await listEquipmentPaged({ query, category: cat, skip, take })
+      : await listEquipmentCatalogDefault({ skip, take });
 
   // Out-of-range page (stale link after listings were removed): go to the
   // last real page rather than showing an empty catalog.

@@ -40,7 +40,7 @@ async function inspect(page, path) {
   for (const t of await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent))) {
     try { const j = JSON.parse(t); for (const n of Array.isArray(j) ? j : j["@graph"] ?? [j]) if (n["@type"] === "Product") o.ld.push(n); } catch {}
   }
-  o.cta = await page.$$eval("a", (as) => as.filter((a) => a.textContent.includes("Get Pricing")).map((a) => a.getAttribute("href")));
+  o.cta = await page.$$eval("main a", (as) => as.filter((a) => a.textContent.includes("Get Pricing")).map((a) => a.getAttribute("href")));
   o.overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   o.brokenImages = await page.$$eval("main img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
   return o;
@@ -106,7 +106,7 @@ for (const n of LIVE_NEW) {
         form = (vals.includes(n.name) ? "model✓" : "model✗") + (about ? " ref✓" : " ref✗");
         if (!vals.includes(n.name) || !about) f.push("form");
       }
-      out(`N${n.n} ${dev} ${o.status} ${f.length ? "FAIL " + f.join(" ; ") : "ok"} | form:${form} | badges:${o.badges.join("/") || "-"}`);
+      out(`N${n.n} ${dev} ${o.status} ${f.length ? "FAIL " + f.join(" ; ") : "ok"} | form:${form} | ctas:${o.cta.length}${dev === "d" && STAGE === 2 ? " " + cta : ""} | badges:${o.badges.join("/") || "-"}`);
     } catch (e) { out(`N${n.n} ${dev} ERR ${String(e).slice(0, 120)}`); }
     await page.close();
   }
